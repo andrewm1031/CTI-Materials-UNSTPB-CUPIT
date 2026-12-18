@@ -1,0 +1,28 @@
+IAR MakeApp for Ateml megaAVR (MPmegaAVR) v4.00A [Full]
+
+0. run IAR.reg first if you never install any official IAR's product before!
+1. copy and replace makeapp.exe to ...\IAR Systems\MakeApp\
+2. enjoy!
+
+YgH
+
+
+
+   Installation Date: 2003-03-28
+   Installation Path: C:\Program Files\IAR Systems\MakeApp
+        Product Name: IAR MakeApp for Atmel megaAVR
+        Product Type: 
+              Target: MPMEGAAVR
+      License Number: 
+    License Key Type: Node License
+   Installed Feature:  
+     Product Version: 4.00A
+Product Release Date: 2003-03-28
+ Product GUI Version: 4.0
+Installed Components: 
+                      Base Component
+                      IAR MakeApp
+                      IAR MakeApp User Guide
+                      Atmel megaAVR database
+                      IAR License Manager
+                      IAR Launcher

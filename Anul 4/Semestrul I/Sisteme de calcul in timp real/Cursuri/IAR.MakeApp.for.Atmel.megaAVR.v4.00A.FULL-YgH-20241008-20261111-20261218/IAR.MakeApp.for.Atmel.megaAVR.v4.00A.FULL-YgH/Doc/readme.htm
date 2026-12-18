@@ -1,0 +1,151 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>Readme file for IAR MakeApp for Atmel megaAVR</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="Microsoft FrontPage 4.0" name=GENERATOR></HEAD>
+
+<BODY bgColor=#ffde00>&nbsp;<a href="http://www.iar.com/"><img src="file:///Z:/Users/JEVJ/MAG4/Targets/Atmel/megaAVR/Pack%20files/MakeApp/IAR_Systems.jpg" align="right" border="0" width="136" height="83"></a> 
+
+<H2>Readme file for IAR MakeApp for Atmel megaAVR V4.00A</H2><FONT 
+size=-1>Updated: 27/Mar/2003 [JSAE] <BR>Archived: $Revision: 2.0 $ </FONT>
+
+<P>This is the readme file for the complete product package. Here you will find 
+links to individual readme files for each component, such as IAR MakeApp,
+component database etc. It is highly recommended that you read these files as they contain 
+information about new features, program corrections, known problems and various 
+information issued after release of the user guides. 
+
+<P>The date format used throughout these files is: dd/Mmm/YYYY. 
+<P>
+
+<H3>Contents</H3>
+<UL>
+  <LI><a href="#highlights">Highlights</a> 
+  <LI><a href="#demo">Demo Information</a> 
+  <LI><a href="#components">Readme files for individual components</a> 
+  <LI><a href="#installation">Installation and license activation</a> 
+  <LI><a href="#general">General information</a> 
+  <LI><a href="#contents">Product contents</a> 
+  <LI><a href="#manuals">Manuals</a> 
+  <LI><a href="#trademarks">Trademarks</a> 
+
+  </LI></UL><!-- Highlights are optional!!! -->
+<H3><a name="highlights"></a>Highlights</H3>
+<ul>
+  <li>IAR MakeApp is a graphical platform for configuration of
+    microcontrollers, external devices, and IP blocks. Customized output files
+    are automatically generated according to the configuration.</li>
+  <LI>The internals of microcontrollers and external devices can be browsed in a tree-structured<b> 
+    </b><i> component browser</i>. 
+  <LI>The configuration of the components is done in a graphical interface. 
+  <LI>Resource conflicts, with for example port pins, are prevented by IAR
+    MakeApp. 
+  <LI>Initializations, run-time control and interrupt handling functions for microcontrollers, and source code
+    for IP blocks are automatically generated. 
+  <LI><i>Support files</i>, for example an SFR definition file and access macros
+    for microcontrollers, are automatically generated. 
+  <LI>The <i>project report</i> contains detailed information about the settings
+    made, used component resources, and generated output files.
+</ul>
+
+
+<H3><a name="demo"></a>Demo Information</H3>
+<UL>The Demo version has restrictions compared to the full version. If you 
+  have a Demo product, please read <a href="Demo.htm">Demo information</a> for 
+  further information. </UL>
+
+
+<H3><A name=components></A>Readme files for individual components</H3>
+<UL>
+  <LI><a href="mpgui.htm">IAR MakeApp application</a> 
+  <LI><a href="MPmegaAVR.htm">IAR MakeApp component database for Atmel megaAVR</a>
+  <LI><a href="Demo.htm">MPmegaAVR Demo version</a></LI></UL>
+
+<H3><A name=installation></A>Installation and license activation</H3>
+<UL>Information about the installation and the license activation procedure 
+  can be found in the following documents that can be downloaded from the IAR
+  MakeApp page on the IAR site <a href="http://www.iar.com/Products/MP/">www.iar.com/Products/MP/</a>: </UL>
+<UL>
+  <LI>QuickStart cards 
+  <UL>
+    <LI>Stand-alone license installation 
+    <LI>Network 
+    license installation 
+    <LI>Upgrade 
+    installation </LI></UL>
+  <LI style="margin-top: 18">Installation and Licensing Guide for the
+    IAR MakeApp </LI></UL>
+
+<H3><A name=general></A>General information</H3>
+<UL>
+  <H4>License management system</H4>
+  <p>The IAR MakeApp for Atmel megaAVR product will run as a Demo product until it
+  has been fully licensed and the permanent key has been installed into the
+  license manager system.</p>
+ 
+ <p>You need to register
+  the product with IAR Systems, either at the end of the installation or by
+  using the IAR Systems License Activation program, found in the <b> IAR
+  Systems</b> group on the <b> Start</b> menu. After 
+  registration, a permanent key will be sent to you which opens up the product(s) 
+  for which you have a valid license. The product will be locked to the computer 
+  on which it has been installed, unless a <i>license server</i> or <i> dongle</i> is used. A 
+  stand-alone license can be transferred to a different PC by using the license 
+  transfer functionality. For more information, see <a href="#installation"> Installation and license 
+  activation</a> above.</p>
+  <p>More information about the Demo mode can be found in <a href="Demo.htm">Demo
+  information</a>.</p>
+ 
+  <h4>A brief instruction in running the product</h4>
+  <p>We suggest that you start IAR MakeApp and open the IAR MakeApp User guide
+  from the <b>Help</b> menu. The guide includes a tutorial chapter that gives a good
+  introduction to the product.</p>
+  <p>1. Double-click on of the chip symbols in the <b>Component library</b> to the
+  right. The component browser displays chip information.</p>
+  <p>2. Close the <b>Component browser</b> window. Drag a chip from the
+  <b>Component library</b> to the <b>Drawing editor</b>, located at the center
+  of the IAR MakeApp window.</p>
+  <p>3. Click the chip figure in the <b>Drawing editor</b> to display the <b>Module
+  toolbox</b>. This toolbox contains buttons for all modules in the chip. Click
+  the buttons to configure the device.</p>
+  <p>4. The <b>Project explorer</b> window, at the left, displays a tree view with a detailed project structure. Double-click
+  the <b>Project report</b> to view the
+  report. Double-click file names to preview the files. The files include device
+  driver source code. The <kbd>.c</kbd> and <kbd>.h</kbd> files are tuned according to the current peripheral
+  settings. The support files include the files <kbd>ma_sfr.h</kbd> (autogenerated sfr
+  definitions) and <kbd> ma_acc.h</kbd> (autogenerated bitfield access macros).</p>
+ 
+ </UL>
+
+
+<H3><A name=contents></A>Product contents</H3>
+<ul>
+  <H4>MPmegaAVR V4.00A</H4><PRE>
+IAR MakeApp   V4.01A  IAR MakeApp application
+MPmegaAVR     V4.00A  IAR MakeApp component database for Atmel megaAVR
+HTMLViewer    V1.00   IAR MakeApp report previewer application
+IarEdit               IAR Editor application</pre>
+
+<H4><A name=manuals>Manuals</H4>
+<pre>IAR MakeApp User Guide&nbsp; UMA-3&nbsp;&nbsp;Aug-01</a> &nbsp;</pre>
+
+  <H4>Miscellaneous</H4>
+  <pre>IAR Launcher          V1.0     Application that displays installed IAR products in a menu for quick access
+IAR LicenseManager&nbsp;&nbsp;  V1.22A&nbsp;&nbsp; Program to manage IAR licenses&nbsp;
+IAR ProductManager&nbsp;&nbsp;  V1.10D&nbsp;&nbsp; License activation and registration program&nbsp;
+IAR Product Setup     V2.13A&nbsp;&nbsp; Installation program</pre>
+</ul>
+
+<H3><A name=trademarks>Trademarks</H3>
+<UL>
+  <P align=justify><FONT size=-1>IAR, IAR Embedded Workbench, IAR XLINK Linker,
+  IAR XLIB Librarian, IAR MakeApp and IAR PreQual are trademarks owned by IAR
+  Systems. C-SPY is a trademark registered in Sweden by IAR Systems. IAR
+  visualSTATE is a registered trademark owned by IAR Systems. All other products
+  are registered trademarks or trademarks of their respective owners. Product
+  features, availability, pricing and other terms and conditions are subject to
+  change by IAR Systems without prior notice. </FONT></P></UL>
+<P></P>
+<CENTER></a><a href="http://www.iar.com/"><img src="file:///Z:/Users/JEVJ/MAG4/Targets/Atmel/megaAVR/Pack%20files/MakeApp/IAR_Systems.jpg" border="0" width="136" height="83"></a><BR><A 
+href="http://www.iar.com/">http://www.iar.com/</A></CENTER><BR><FONT 
+size=-1>Copyright 2001-2003 IAR Systems. All rights reserved.</FONT> 
+</BODY></HTML>

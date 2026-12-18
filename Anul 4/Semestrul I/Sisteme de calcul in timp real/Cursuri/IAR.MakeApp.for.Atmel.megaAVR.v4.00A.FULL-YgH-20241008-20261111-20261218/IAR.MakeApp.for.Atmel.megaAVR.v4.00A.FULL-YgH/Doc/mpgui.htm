@@ -1,0 +1,158 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD><TITLE>Readme file for IAR MakeApp</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<META content="Microsoft FrontPage 4.0" name=GENERATOR>
+</head>
+
+<BODY bgColor=#ffde00>
+<H2>Readme file for IAR MakeApp application V4.01A</H2><FONT size=-1>Updated: 12/Sep/2002 [JSAE]<BR>Archived: $Revision:
+1.6 $ </FONT>
+<H2>Contents</H2>
+<UL>
+  <LI><a href="#important">Important 
+  information</a> 
+    <ul>
+      <li><a href="#upgrade">Upgrade 
+    information</a> </li>
+    </ul>
+  <LI><a href="#feature">New features</a>
+  <LI><a href="#problems">Known problems</a> 
+  <LI><a href="#pcorr">Program 
+  corrections</a> 
+  <LI><a href="#mcorr">Manual 
+  corrections</a> 
+  <LI><a href="#misc">Miscellaneous</a> 
+
+  <LI><a href="#history">Release 
+  history</a> </LI></UL><!--------------------------------------------------><!-- IMPORTANT INFORMATION                        --><!-------------------------------------------------->
+<H3><A name=important></A>Important information
+</H3>
+<ul>
+  <li>This product has been designed to work with the MS-Windows 98,
+    2000 and ME operating systems.</li>
+</ul>
+<blockquote>
+<h4>&nbsp; <A name=upgrade></A>Upgrade information
+</h4>
+<ul type="circle">
+  <li>None</li>
+</ul>
+</blockquote>
+<H3><A name=feature></A>New features</H3>
+<ul>
+  <LI>
+    <p align="left">Improved performance when leaving a property dialog box by
+    clicking the <b>OK</b> button. The time the hourglass is shown is now down
+    to approximately the same time as when dropping the component into the
+    drawing area.
+</ul>
+<!--------------------------------------------------><!-- NEW FEATURES                                 --><!-------------------------------------------------->
+<!--------------------------------------------------><!-- KNOWN PROBLEMS                               --><!-------------------------------------------------->
+<H3><A name=problems></A>Known problems</H3>
+<ul>
+  <li><b>MP16:</b> It is not possible to change to IAR MakeApp
+    with Alt + Tab when a property dialog box is opened, but Alt + Esc works.</li>
+  <li><b>MP37:</b> When a previously saved project is
+    open, the Z-order of the objects in the drawing editor is not restored to
+    the state it had when it was saved.</li>
+  <LI><b>MP93:</b> Connection lines are not saved. 
+  <LI><b>MP122:</b>  Shortcuts to saved projects on
+    the <b> File</b> menu disappear if you try to use them when a project is already
+    open. 
+  <LI><b>MP144:</b> There is a problem starting IAR
+    MakeApp in the Windows NT4 operating system if the old version of <kbd>msvcrt.dll</kbd>&nbsp;is
+    used. 
+  <LI><b>MP165:</b> There is sometimes problems when scrolling a property dialog
+    box containing more settings than can be visualised at the same time. When
+    clicking in a scrolled list, several settings are marked and not only the
+    wanted one. 
+  <LI><b>MP167:</b> IAR MakeApp may crash if you try to save a project to an
+    existing <kbd> PMA</kbd> file's name that has attribute read-only.
+</ul>
+<!--------------------------------------------------><!-- PROGRAM CORRECTIONS                          --><!-------------------------------------------------->
+<H3><a name="pcorr"></a>Program corrections</H3>
+<ul>
+  <li><b>MP173: </b>Improved behavior when the <b>Cancel</b> button in the
+    property dialog boxes is pressed. This prevents inconsistencies in the
+    project explorer.</li>
+</ul>
+<!--------------------------------------------------><!-- MANUAL CORRECTIONS                           --><!-------------------------------------------------->
+<H3><a name="mcorr"></a>Manual corrections</H3>
+<ul>
+  <li>The IAR MakeApp User Guide is not yet
+    updated with the change of the project directory to <kbd>$PROJ_DIR$</kbd>.</li>
+</ul>
+<!--------------------------------------------------><!-- MISCELLANEOUS                                --><!-------------------------------------------------->
+<H3><A name=misc></A>Miscellaneous</H3>
+<UL>
+  <LI>The output files are by default generated in a folder (named as the component) at the
+    saved project location. If the output files are generated before the IAR MakeApp project has been
+    saved, it is not sure where the files are saved. If you want the files to be
+    generated to a specific location, please specify an output directory in the
+    project settings dialog box.&nbsp; </LI></UL><!--------------------------------------------------><!-- RELEASE HISTORY                              --><!-------------------------------------------------->
+<H3><A name=history></A>Release history</H3>
+<UL>
+  <h4>IAR MakeApp V4.01 - 25/Jan/2002</h4>
+  <ul type="circle">
+  <LI>
+    <p align="left">Lite version functionality has been implemented.
+    Unlicensed Lite version products can save the component
+    configuration in a project file. 
+  <LI>
+    <p align="left">When adding a component into the drawing area, a wait cursor is  displayed from when
+    <b> OK</b> is selected in the <b>Insert</b> dialog
+    box until  the component is drawn.
+  <li><b>MP159:</b>  Any of the compilers in the <b> compiler</b> setting can now be
+      selected.</li>
+  <li><b>MP162:</b>  The property dialog boxes will open faster, because
+      memory is no longer allocated when the <b> Cancel</b> button in the property
+      dialog boxes is clicked.</li>
+  <li><b>MP163:</b> Spaces can now be used in the output directory that is
+      given in the <b> Project</b> settings.</li>
+  </ul>
+  <h4>IAR MakeApp V4.00D - 12/Oct/2001</h4>
+  <ul type="circle">
+    <li><b>MP155:</b> It is now possible to install IAR MakeApp in more than one
+      location on a computer.</li>
+  </ul>
+  <H4>IAR MakeApp V4.00C - 03/Oct/2001</H4>
+</UL>
+<blockquote>
+  <ul>
+    <li type="circle"><b>MP148:</b> The project directory is now <kbd> $PROJ_DIR$</kbd> in
+      accordance with Embedded Workbench.</li>
+  </ul>
+</blockquote>
+<UL>
+  <H4>IAR MakeApp V4.00B - 31/Aug/2001</H4>
+</UL>
+<blockquote>
+  <ul>
+    <li type="circle"><b>MP136:</b> All installed and licensed databases can now
+      be opened simultaneously in licensed mode. New CopyProtection lib in the
+      license manager system.</li>
+    <li type="circle"><b>MP145:</b> The <b> Cancel</b> button in the property dialog
+      boxes now cancels all types of settings.</li>
+  </ul>
+</blockquote>
+<UL>
+  <H4>IAR MakeApp V4.00A - 23/Aug/2001</H4>
+</UL>
+<blockquote>
+  <ul>
+    <li type="circle"><b>MP139:</b> The IAR MakeApp User Guide is now opened
+      correctly from the <b> Help</b> menu.</li>
+    <li type="circle"><b>MP141:</b>  Resources used by default are now allocated when a new component is inserted.</li>
+    <li type="circle"><b>MP142:</b>  Interrupts used by default are now allocated              when a new component is inserted.</li>
+  </ul>
+</blockquote>
+<UL>
+  <H4>IAR MakeApp V4.00 - 13/Jul/2001</H4>
+</UL>
+<blockquote>
+  <ul>
+    <li type="circle">Initial release.</li>
+  </ul>
+</blockquote>
+<BR><FONT size=-1>Copyright 2001-2002 IAR Systems. All rights 
+reserved.<BR></FONT></BODY>

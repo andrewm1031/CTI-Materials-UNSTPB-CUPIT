@@ -1,0 +1,12 @@
+Curs 10 SCTR
+Abordarea multinivel in proiectarea software
+1. Nivelul MCU - microcontroller . Se ocupa de functiile prin care sunt accesate resursele MCU: porturi GPIO, canale timer, interfete seriale etc. Pentru acest nivel se utilizeaza la cursul SCTR IAR Make APP. 
+Fisierele generate de IAR MakeApp si adaptate: ma_io.c, ma_io.h, ma_tmr.c, ma_tmr.h, ma_tgt.h
+2. Nivelul ECU - Electronic Controller Unit. Se ocupa de functiile prin care sunt accesate toate resursele la nivel de circuit aplicatie. Circuitul aplicatiei are intrari si iesiri definite la nivelul aplicatiei. De exemplu: intrare semnalizare stanga. Nivelul acesta a fost proiectat integral.
+Fisierele create sunt: ecu.h si ecu.c
+3. Nivelul RTOS - Real Time Operating System. Se ocupa de gestionarea task-urilor: managementul taskurilor (creare task, alocare resurse memorie - structura task), comutarea contextului care se realizeaza in subrutina timer, rulare taskuri. Tot aici putem gasi functiile de comunicare intre taskuri prin canale. 
+Fisierele modificate sau create la acest nivel sunt: ma_tmr.c, ma_tmr.h pentru subrutina de tratare intrerupere timer unde se realizeaza comutarea contextului, rtos.c, rtos.h pentru administrarea taskurilor.
+4. Nivelul aplicatie. Aici sunt construite taskurile propriu zise si sunt apelate functii de initializare componente din toate nivelurile inferioare (1,2,3). In taskurile implementate aici este proiectata toata logica necesara functionarii aplicatiei.
+Fisierele create aici: main.c
+
+Fiecare nivel "inferior" furnizeaza nivelului superior (sau nivelelor superioare) functii - denumite servicii. 

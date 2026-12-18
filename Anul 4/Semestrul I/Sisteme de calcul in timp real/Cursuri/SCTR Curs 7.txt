@@ -1,0 +1,408 @@
+SCTR Curs 7
+Curs + Semninar + Proiect
+
+1. Problema semnalizarii. Rezolvare cu GPIO.
+2. Problema semnalizarii. Rezolvare cu GPIO + timer.
+3. Problema centurii de siguranta. Premize: realizarea unui BCM
+
+1. Sistem pentru tratarea semnalizarii. Avem 2 intrari: 
+SEM_LEFT - semnalizare stanga aflata pe pinul PA0
+SEM_RIGHT - semnalizare dreapta aflata pe pinul PA1
+Avem intrarea avarii:
+AVARII - activare avarii aflata pe pinul PA2
+Avem 2 iesiri:
+COM_LEFT - activare semnalizare stanga - portul PB0
+COM_RIGHT - activare semnalizare dreapta - portul PB1
+Atunci cand avem SEM_LEFT activ (1 logic) pe COM_LEFT va aparea o succesiune on-off (1 - 0) cu frecventa de 1.5Hz. Altfel este off (0 logic).
+La fel, cand pe SEM_RIGHT avem activ (1 logic) pe COM_RIGHT vom avea o succesiune on-off (1 - 0) cu aceeasi frecventa.
+Cand avem AVARII activa (1 logic) ambele iesiri COM_LEFT + COM_RIGHT sunt intermintent on - off. Prioritare sunt avariile: deci daca avariile sunt active atunci se va trata avaria ca mai sus indiferent de starea semnalizarilor.
+Implementarea se va face pe un MCU AVR ATMEGA128 care lucreaza la frecventa de 16MHz.
+
+Rezolvare fara timer (doar cu GPIO)
+a. Configurare in IAR MakeApp porturi (portul A si portul B)
+Se configureaza PA0, PA1, PA2 intrari si PB0, PB1 iesiri.
+Se compileaza IAR Make app.
+b. Construire proiect in Microchip Studio. 
+Creare proiect
+Adaugare fisiere create in IAR MakeApp la proiect.
+Pentru adaptarea fisierelor generate cu IARMakeApp trebuie facute urmatoarele:
+fisierele *.c
+- comentare/stergere linie #include "usercode.h"
+- inlocuire linie #include "iom128.h" cu #include <xc.h>
+- comentare/stergere linii care contin macrodefinitiile ce incep cu: ENTER_MA_... , EXIT_MA_... , INSIDE_MA...
+- daca se lucreaza cu intreruperi: se vor comenta/sterge liniile care incep cu #pragma ... denumirea veche a subrutinei. Se vor inlocui cu #include <avr/interrupt.h> si denumirea subrutinei ISR(<sursa intrerupere>) . De exemplu pentru timer 0 ISR(TIMER0_OVF_vect)
+fisierele *.h
+- modificari numai daca sunt intreruperi. Denumirile vechi ale subrutinelor care incep cu #pragma ... se vor inlocui cu #include <avr/interrupt.h> si denumirea subrutinei ISR(<sursa intrerupere>);
+Pentru aceasta problema se vor adauga/adapta fisierele din IAR MakeApp: ma_io.c, ma_io.h, ma_tgt.h.
+Se vor copia cele trei fisiere in acelasi director unde se afla main.c (directorul proiectului creat in Microchip Studio).
+Se vor adauga manual la proiect. Click dreapta pe numele proiectului in Microchip Studio si Add existing item...
+c. construire librarie ecu.h ecu.c
+Electronic controller unit
+Vom construi functiile urmatoare:
+initECU() - initializeaza toate resursele hardware MCU ale aplicatiei
+readInput(<input>)
+writeCom(<command>)
+Cele doua fisiere se vor construi de la 0 in Microship Studio. Click dreapta pe proiect Add new item...
+Obs C: in C toate comenzile care incep cu # se numesc directive de compilare - adica privesc compilatorul.
+#include - informeaza compilatorul sa includa fisierul care urmeaza dupa directiva
+#ifndef <nume> 
+#define <nume> - if not defined - daca nu a fost definit - defineste
+=========================
+ecu.h
+#ifndef ECU_H_
+#define ECU_H_
+//incluziuni - librarii de care avem nevoie in ecu.c sau in alta parte
+#include "ma_tgt.h"
+#include "ma_io.h"
+//definire etichete - labels
+#define SEM_LEFT 1
+#define SEM_RIGHT 2
+#define AVARII 3
+#define COM_LEFT 4
+#define COM_RIGHT 5
+
+//declaratii functii
+void initECU();
+U8 readInput(U8 input);
+void writeCom(U8 com, U8 value);
+
+
+#endif /* ECU_H_ */
+
+ecu.c
+#include "ecu.h"
+
+void initECU()
+{
+	MA_Init_IO(); //initializare GPIO
+}
+
+U8 readInput(U8 input)
+{
+	switch(input){
+		case SEM_LEFT:
+		if(MA_ReadPort_IO(MA_PORTA) & 0x01)//0000 0001
+		 return 1;
+		return 0;
+		case SEM_RIGHT:
+		if(MA_ReadPort_IO(MA_PORTA) & 0x02)//0000 0010
+		 return 1;
+		return 0;
+		case AVARII:
+		if(MA_ReadPort_IO(MA_PORTA) & 0x04)//0000 0100
+	     return 1;
+		return 0;
+		default:
+		 return 0;
+	}
+}
+
+void writeCom(U8 com, U8 value)
+{
+	switch(com)
+	{
+		case COM_LEFT:
+		if(value)
+			MA_WritePort_IO(MA_PORTB,0xFF,0x01);//0000 0001
+		else
+			MA_WritePort_IO(MA_PORTB,0x00,0x01);
+		break;
+		case COM_RIGHT:
+		if(value)
+			MA_WritePort_IO(MA_PORTB,0xFF,0x02);//0000 0010
+		else
+			MA_WritePort_IO(MA_PORTB,0x00,0x02);
+		break;
+		default:
+			MA_WritePort_IO(MA_PORTB,0x00,0x03);//0000 0011
+		break;
+	}
+}
+
+d. Construire aplicatie main - varianta fara timer
+
+#include "ecu.h"
+
+
+//functie temporizare 750ms
+void delayms(U16 ms)//U16 === unsinged int 
+{
+	for(U16 i = 0; i<ms; i++){
+		for(U16 j=0;j<16000; j++);//delay de 1 ms
+	}
+}
+
+#define NEUTRU 1
+#define LEFT 2
+#define LEFTOFF 3
+#define RIGHT 4
+#define RIGHTOFF 5
+#define STATEAVARII 6
+#define AVARIIOFF 7
+
+int main(void)
+{
+	U8 state = NEUTRU;
+	initECU();
+	
+    while(1)
+    {
+        switch(state){
+			case NEUTRU:
+				writeCom(COM_LEFT,0);
+				writeCom(COM_RIGHT,0);
+				if(readInput(SEM_LEFT))
+				 state = LEFT;
+				if(readInput(SEM_RIGHT))
+				 state = RIGHT;
+				if(readInput(AVARII))
+				 state = STATEAVARII;
+			break;
+			case LEFT:
+				writeCom(COM_LEFT,1);
+				if(readInput(AVARII))
+				 state = STATEAVARII;
+				if(!readInput(SEM_LEFT))
+				 state = NEUTRU;
+				delayms(750);
+				state = LEFTOFF;
+			break;
+			case LEFTOFF:
+				writeCom(COM_LEFT,0);
+				if(readInput(AVARII)){
+					state = STATEAVARII;
+				}
+				else{
+					delayms(750);
+					state = LEFT;				
+				}
+			break;
+			case RIGHT:
+				writeCom(COM_RIGHT,1);
+				if(readInput(AVARII))
+					state = STATEAVARII;
+				if(!readInput(SEM_RIGHT))
+					state = NEUTRU;
+				delayms(750);
+				state = RIGHTOFF;
+			break;
+			case RIGHTOFF:
+				writeCom(COM_RIGHT,0);
+				if(readInput(AVARII)){
+					state = AVARII;
+				}
+				else{
+					delayms(750);
+					state = RIGHT;				
+				}
+			break;
+			case STATEAVARII:
+				writeCom(COM_LEFT,1);
+				writeCom(COM_RIGHT,1);
+				if(!readInput(AVARII))
+				 state = NEUTRU;
+				delayms(750);
+				state = AVARIIOFF;
+			break;
+			case AVARIIOFF:
+				writeCom(COM_LEFT,0);
+				writeCom(COM_RIGHT,0);
+				delayms(750);
+				state = AVARII;
+			break;
+		} 
+    }
+}
+
+2. Problema. Varianta GPIO si timer
+a. Se va edita in MakeAPP pe acelasi proiect ca cel de la punctul 1 si partea de timer
+Timer - 16000000Hz - contorizare ms deci subrutina care se apeleaza la 1ms (cu frecventa 1000 Hz). Deci vom impartii 16000000 / 16000 = 1000.
+Pentru aceasta, vom avea un prescaler care imparte la 128 si un divizor principal (main) care imparte la 125.
+Configuram timer 0: Mode normal, Clock source internal, Prescaler 128, Overflow interrupt enable.
+b. Se va construi un nou proiect in MicrochipStudio
+se va adauga:
+- fisierele toate din proiectul anterior: main.c, ma_io.c, ma_io.h, ma_tgt.h, ecu.c, ecu.h
+- fiserele ma_tmr.c si ma_tmr.h din MakeApp generate la acest punct
+se vor adapta:
+- fisierele ma_tmr.c .h
+c. Se vor modifica :
+ma_tmr.c vom scrie functia pentru temporizare 1 ms - subrutina
+.....
+
+volatile U16 contorMs;
+ 
+#include <avr/interrupt.h>
+ISR(TIMER0_OVF_vect)
+{
+	TCNT0 = 256 - 125;
+	
+	if(contorMs)
+		contorMs--;
+	
+ 
+}
+
+ecu.h
+vom adauga 
+#include "ma_tmr.h"
+extern volatile U16 contorMs;
+ecu.c
+vom adauga partea de initializare timer si intreruperi
+la functia initECU vom adauga
+MA_Init_TMR();
+TCNT0 = 256 - 125;
+MA_Start_TMR(0,0);//timer 0 fara restart TCNT0
+//activare mecanism global de intreruperi
+sei();
+Functia completa initECU:
+void initECU()
+{
+	MA_Init_IO(); //initializare GPIO
+	MA_Init_TMR();
+	TCNT0 = 256 - 125;
+	MA_Start_TMR(0,0);//timer 0 fara restart TCNT0
+	//activare mecanism global de intreruperi
+	sei();
+}
+
+- main.c se va modifica astfel
+/*
+ * main.c
+ *
+ * Created: 11/11/2026 8:36:27 AM
+ *  Author: Laurentiu Ionescu
+ */ 
+#include "ecu.h"
+
+
+//functie temporizare 750ms
+U8 flagDelayMs = 0;
+U8 delayMs(U16 ms)
+{
+	if(!flagDelayMs){
+		contorMs = ms;
+		flagDelayMs = 1;
+		return 0;
+	}
+	if(!contorMs)
+	{
+		flagDelayMs = 0;
+		return 1;
+	}
+	return 0;
+	
+	
+}
+
+#define NEUTRU 1
+#define LEFT 2
+#define LEFTOFF 3
+#define RIGHT 4
+#define RIGHTOFF 5
+#define STATEAVARII 6
+#define AVARIIOFF 7
+
+int main(void)
+{
+	U8 state = NEUTRU;
+	initECU();
+	
+    while(1)
+    {
+        switch(state){
+			case NEUTRU:
+				writeCom(COM_LEFT,0);
+				writeCom(COM_RIGHT,0);
+				if(readInput(SEM_LEFT))
+				 state = LEFT;
+				if(readInput(SEM_RIGHT))
+				 state = RIGHT;
+				if(readInput(AVARII))
+				 state = STATEAVARII;
+			break;
+			case LEFT:
+				writeCom(COM_LEFT,1);
+				if(readInput(AVARII))
+				 state = STATEAVARII;
+				if(!readInput(SEM_LEFT))
+				 state = NEUTRU;
+
+				if(delayMs(750))
+				 state = LEFTOFF;
+			break;
+			case LEFTOFF:
+				writeCom(COM_LEFT,0);
+				if(readInput(AVARII)){
+					state = STATEAVARII;
+				}
+				else{
+					if(delayMs(750))
+						state = LEFT;				
+				}
+			break;
+			case RIGHT:
+				writeCom(COM_RIGHT,1);
+				if(readInput(AVARII))
+					state = STATEAVARII;
+				if(!readInput(SEM_RIGHT))
+					state = NEUTRU;
+				if(delayMs(750))
+					state = RIGHTOFF;
+			break;
+			case RIGHTOFF:
+				writeCom(COM_RIGHT,0);
+				if(readInput(AVARII)){
+					state = AVARII;
+				}
+				else{
+					if(delayMs(750))
+						state = RIGHT;				
+				}
+			break;
+			case STATEAVARII:
+				writeCom(COM_LEFT,1);
+				writeCom(COM_RIGHT,1);
+				if(!readInput(AVARII))
+				 state = NEUTRU;
+				if(delayMs(750))
+					state = AVARIIOFF;
+			break;
+			case AVARIIOFF:
+				writeCom(COM_LEFT,0);
+				writeCom(COM_RIGHT,0);
+				if(delayMs(750))
+					state = STATEAVARII;
+			break;
+		} 
+    }
+}
+d. Pentru simulare trebuie setat in proiect:
+Click dreapta pe proiect - Properties
+- Toolchain - XC8 C Compiler - Optimisation - None (-O0)
+- Tool - Select debugger - Simulator
+Se salveaza
+
+La laborator:
+- problema semnalizare - varianta cu timer
+
+3. Problema centura siguranta.
+Intrari: CONTACT
+CENTURA_CONECTAT
+Iesiri:
+SEMNALIZARE_BORD
+SEMNALIZARE_AUDIO
+
+Daca este CONTACT si nu este CENTURA_CONECTAT atunci
+ SEMNALIZARE_BORD
+Daca trec 30 de secunde	
+ SEMNALIZARE_BORD + SEMNALIZARE_AUDIO intermitent la 1 secunda
+Daca trec inca 30 de secunde
+ SEMNALIZARE_BORD + SEMNALIZARE_AUDIO continua
+Daca este CONTACT si este CENTURA_CONECTAT
+ toate semnalizarile sunt off
+ 
+
+
+
+
+

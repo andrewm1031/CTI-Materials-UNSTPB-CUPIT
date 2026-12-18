@@ -1,0 +1,43 @@
+Proiect
+
+Sa se proiecteze un sistem in timp real care efectueaza urmatoarele. Pe o intrare (A) se receptioneaza un vector pe (V) biti. Intrarea are o dimensiune de (B) biti. Deoarece dimensiunea vectorului este mai mare decat dimensiunea intrarii, receptia se va face sincron in mai multi pasi. Semnalul de sincronizare se va aplica pe pinul de intrare (S). Atunci cand semnalul de sincronizare este pe front crescator, inseamna ca pe intrare este disponibila o noua data care poate fi citita. Dupa ce intreg vectorul V a fost receptionat se va efectua o analiza asupra acestuia pentru a se determina (D). Raspunsul in urma analizei vectorului V se va transmite pe iesirea (I) de dimensiune (J).
+Intregul sistem se va implementa pe un MCU ATMEGA.
+(A) si (I) vor fi porturi ale MCU. Bitul cel mai putin semnificativ din (A) sau (I) va fi intodeauna bitul 0 din port.
+Implementarea se va face pe cel putin doua taskuri: taskul 1 responsabil cu citirea si asamblarea vectorului si taskul 2 responsabil cu procesarea/analiza vectorului.
+
+Exemplu: daca (V) este 8 biti si intrarea are dimensiunea (B) 4 biti. (A) este portul A iar (S) este PB0. (D) determinare numar de biti de 1. Iesirea (I) port D, dimensiune (I) 3 biti .  Atunci cand PB0 va trece din 0 in 1 inseamna ca pe A voi avea primii 4 biti din intrare. Apoi la urmatoarea trecere din 0 in 1 pe portul PB0 inseamna ca pe A voi avea urmatorii 4 biti din intrare.
+Dupa ce a fost receptionat tot vectorul V (adica toti 8 bitii) se va determina numarul de biti de 1 iar acest numar va fi scris in binar pe portul D ultimii 3 biti din port.  
+
+Predare proiect: ultima zi de proiect - saptamana 14.
+Ce trebuie predat: pe platforma vor fi depuse doua fisiere
+- documentul proiectului - doc, docx, pdf, etc
+- proiectul in IAR MakeAPP, MicrochipStudio codul sursa in C - arhiva 
+
+Documentul proiectului va contine:
+Coperta: titlul, nume
+Tema proiectului, datele de proiectare
+Capitolul 1 Analiza sistem
+Schema GRAFCET / ESM organizare proiect
+Explicatii text 
+Capitolul 2 Implementare
+2.1 Implementare nivel MCU-AL - in MakeAPP 
+Capturi din IAR MakeAPP cu setarile resurselor necesare in proiect
+Explicatii text al capturilor
+Lista cu fisierele MakeAPP care vor fi importate in proiect
+2.2 Implementare nivel ECU-AL - MicrochipStudio Cod C
+Linie de cod 
+Explicatii
+2.3 Implementare nivel RTOSEnvironment - Cod C
+Linie de cod
+Explicatii
+Organigrame logice
+Explicatii
+2.4 Implementare nivel aplicatie - Cod C
+Linie de cod
+Explicatii
+Organigrame
+Explicatii
+Capitolul 3 Rezultate si concluzii
+Capturi din Microchip Studio cu simularea
+Explicatii capturi
+Concluzii proiect

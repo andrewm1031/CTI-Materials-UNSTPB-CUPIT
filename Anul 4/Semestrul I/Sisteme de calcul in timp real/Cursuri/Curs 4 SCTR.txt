@@ -1,0 +1,302 @@
+Curs 4 SCTR
+1. Automate cu stari extinse - problema
+2. Program C pentru problema automate cu stari extinse. Canale de comunicate - implementare.
+3. Resursa timer. Alocare resursa, configurare si implementare.
+4. Implementarea temporizarii. Prima comutare de functii.
+
+1. ESM -  Extended State Machine - Automate cu stari extinse
+
+Reprezentare XVCLA task C
+
+X = {C1, C2, C3, C4, C5, C6, C7, C8, C9}
+V = {}
+C = {b, t, c}
+L = {apasat, t_on, t_off, tm, mt}
+A = {(C1, b?apasat,C3), (C1, t?t_on,C4), (C3,1,C5), (C4,1,C5),(C5,c!mt,C2), (C2,b?apasat,C6),(C2,t?t_off,C7), (C6,t?t_off,C8), (C7,1,C9), (C8,1,C9), (C9,c!tm,C1)}
+
+2. Problema - implementare in C
+
+La implementare se vor utiliza functiile de scriere pe porturi respectiv citire de pe porturi:
+BM, RASPUNS, INCHIDE: GPIO - port de intrare
+COM_MT: GPIO - port de iesire
+BT_IN: interfata seriala
+BT_OUT: interfata seriala
+
+Pentru GPIO:
+- readGPIO(<port intrare citit>) - returneaza valoarea citita
+- writeGPIO(<port de iesire>,<valoare scrisa>)
+
+Pentru portul serial:
+- readSerial(<port intrare>) - returneaza valoarea citita
+- writeSerial(<port iesire>,<valoare scrisa>)
+
+Toate aceste functii alaturi de etichete corespunzatoare porturilor (valorile scrise) se afla in libraria hardware.h
+Valorile in/out - etichetele sunt:
+- apasat (la BM, RASPUNS, INCHIDE), 
+- multimedia, telefon (la COM_MT),
+- ring, close (la BT_IN),
+- raspuns, inchide (la BT_OUT).
+
+Librarie lucru canale de comunicatie:
+
+channel.h
+-------------------
+
+typedef struct Channel{
+ int message;
+ char isWrite;
+}channel;
+
+#define true 1
+#define false 0
+
+void writeChannel(channel *c, int m);
+int readChannel(channel *c);
+
+channel.c
+-------------------
+
+#include "channel.h"
+
+void writeChannel(channel *c, int m)
+{
+ c->message = m;
+ c->isWrite = true;
+}
+
+int readChannel(channel *c)
+{
+ c->isWrite = false;
+ return c->message;
+}
+
+-------------------------------------
+
+task 1: M
+
+#include "channel.h"
+#include "hardware.h"
+
+channel b, t, c;
+
+#define mt 1
+#define tm 2
+
+#define t_on 1
+#define t_off 0
+
+#define M1 0
+#define M2 1
+
+void M(void)
+{
+ char state = M1;
+ int vButon;
+ while(1){
+  switch(state){
+  case M1 : 
+   writeGPIO(COM_MT,multimedia);
+   vButon = readGPIO(BM);
+   if(readChannel(&c) == mt)
+    state = M2;
+   if(readGPIO(BM) == apasat)
+    writeChannel(&b,vButon);
+   break;
+  case M2: 
+   writeGPIO(COM_MT,telefon);
+   vButon = readGPIO(BM);
+   if(readChannel(&c) == tm)
+    state = M1;
+   if(readGPIO(BM) == apasat)
+    writeChannel(&b,vButton);
+   break;
+  }
+ }
+}
+
+#define TOFF 0
+#define T1 1
+#define T2 2
+#define T3 3
+#define T4 4
+#define TON 5
+void T(void)
+{
+ char state = TOFF;
+ int vApel;
+ while(1){
+  switch(state){
+    case TOFF:
+     writeSerial(BT_OUT,inchide);
+     if(readSerial(BT_IN) == ring)
+      state = T1;
+     break;
+    case T1:
+     vApel = 0;
+     writeChannel(&t,t_on);
+     state = T2;
+     break;
+    case T2:
+     if(readSerial(BT_IN) == ring)
+      state = T4;
+     if(readGPIO(RASPUNS) == apasat)
+      state = TON;
+     if((readSerial(BT_IN) == close)
+      ||(vApel == 12)
+      ||(readGPIO(INCHIDE) == apasat)
+     )
+      state = T3;
+     break;
+    case T3:
+     writeChannel(&t,t_off);
+     state = TOFF;
+     break;
+    case T4:
+     vApel++;
+     state = T2;
+     break;
+    case TON:
+     writeSerial(BT_OUT, raspuns);
+     if((readGPIO(INCHIDE) == apasat) 
+      ||(readSerial(BT_IN) == close))
+      state = T3;
+  }
+ }
+}
+
+#define C1 1
+#define C2 2
+#define C3 3
+#define C4 4
+#define C5 5
+#define C6 6
+#define C7 7
+#define C8 8
+#define C9 9
+
+void C(void)
+{
+ char state = C1;
+ while(1)
+ {
+  switch(state){
+   case C1:
+    if(readChannel(&b) == apasat)
+     state = C3;
+    if(readChannel(&t) == t_on)
+     state = C4;
+    break;
+   case C2:
+    if(readChannel(&b) == apasat)
+     state = C6;
+    if(readChannel(&t) == t_off)
+     state = C7;
+    break;
+   case C3:
+     state = C5;
+     break;
+   case C4:
+     state = C5;
+     break;
+   case C5: 
+     writeChannel(&c,mt);
+     state = C2;
+     break;
+   case C6:
+     if(readChannel(&t) == t_off)
+      state = C8;
+     break;
+   case C7:
+     state = C9;
+     break;
+   case C8:
+     state = C9;
+     break;
+   case C9:
+     writeChannel(&c,tm);
+     state = C1;
+     break;
+  }
+ }
+}  
+
+3. Resursa timer
+
+La familia AVR, MCU AVR ATMEGA128 exista 4 canale timer.
+2 canale timer sunt pe 8 biti: TMR0 si TMR2
+2 canale timer sunt pe 16 biti: TMR1 si TMR3
+
+Timer-ul realizeaza divizarea in frecventa a unui semnal de ceas de intrare. De obicei, acesta este semnalul de ceas care asigura functionarea procesorului. Frecventa acestuia poate fi 16MHz, 8MHz, 4MHz.
+Prescalerul are niste valori implicite de divizare - se vor selecta din MakeAPP. De exemplu: %2, %4, %8, %256 ...
+Divizorul princial (main) poate fi: 
+- de la %1 .. %256 (2^8) daca timerul este pe 8 biti, 
+- de la %1 .. %65536 (2^16) daca timerul este pe 16 biti.
+
+Mod de lucru in MakeAPP: 
+1. Se selecteaza TMR - din toolbox-ul de resurse.
+2. Din TMR se selecteaza tag-ul cu timer-ul care se doreste configurat. 
+3. La Mode: se selecteaza Normal.
+4. La Prescaller se selecteaza cat se doreste impartirea la prescaller.
+5. Clock source se pastreaza Internal synchronous
+6. Se selecteaza Overflow interrupt : Enabled
+
+4. Exemplu timer. Primul proiect in Microchip Studio
+
+Sa se realizeze un program prin care sa le oscileze un pin de iesire al portului A.2 cu o frecventa de 10Hz. Deci la 100ms pinul isi va schimba starea. Frecventa de lucru a MCU Avr ATMEGA pe care se face implementarea este de 16MHz.
+
+1. Configurare MakeAPP
+Configurare GPIO - port A.2 iesire
+Configurare canal timer. 16 000 000 --> 10 deci trebuie impartit la 1600000. Configuram TMR1, prescaler %256 iar divizorul principal 6250. 
+Pentru configurarea divizorului principal exista registrii pentru fiecare timer: TCNT0, TCNT1, TCNT2, TCNT3 pentru timerul 0, 1, 2 sau 3.
+TCNT0 si TCNT2 sunt pe 8 biti.
+TCNT1 si TCNT3 sunt pe 16 biti.
+La registrii (timerele) pe 8 biti in registru se depune 256 - <cat vreau sa divizez>
+La registrii (timerele) pe 16 biti in registru se depune 65536 - <cat vreau sa divizez>
+In exemplu: TCNT1 = 65536 - 6250 = 59286
+Registrul TCNTx trebuie incarcat la initializare dar si in intrerupere.
+
+Se genereaza fisierele in MakeAPP.
+Se vor utiliza: ma_tmr.c/h , ma_io.c/h, ma_tgt.h
+Se deschide Microchip Studio:
+New project - AVR X8 C App
+Se selecteaza platforma AVR ATMEGA128
+Fisierele ma_xx se vor muta in directorul proiectului unde se afla si main.c
+Fisierele ma_xx trebuie incluse in proiect. Pentru aceasta click dreapta pe proiect - Add - Add Existing Items - se selecteaza fisirele ma_xx si se adauga.
+Modificari fisiere ma_xx
+In fisierele cu extensia c
+1. Se elimina linia #include "usercode.h"   /* Usercode macros (see <template.h>) */
+2. Se inlocuieste #include "iom128.h" cu #include <xc.h>
+3. Toate macrodefinitiile de forma ENTER_MA... , EXIT_MA..., INSIDE_MA... se elimina.
+4. Denumirea subrutinei
+ 
+#pragma vector=MA_TIMER1_OVF_vect 
+__interrupt void MA_IntHandler_OVF1_TMR( void ) 
+
+se sterge si se pune in schimb:
+#include <avr/interrupt.h>
+
+ISR(TIMER1_OVF_VECT)
+
+In fisierele cu extensia h (ma_tmr.h) unde exista subrutine
+Declaratia #pragma vector=MA_TIMER1_OVF_vect 
+__interrupt void MA_IntHandler_OVF1_TMR( void ) 
+se schimba cu 
+#include <avr/interrupt.h>
+
+ISR(TIMER1_OVF_VECT)
+
+La laborator:
+1. de scris si simulat problema rezolvata
+2. de facut urmatoarea problema: PA1 iesire, PB1 iesire. Sa se comute alternativ cele doua porturi astfel: PA1 - 1 si PB1 - 0 repsectiv PA1 - 0 si PB1 - 1 . Comutarea se face la o secunda.
+Frecventa initiala este de 16MHz.
+
+
+
+
+
+
+
+
+
+
+

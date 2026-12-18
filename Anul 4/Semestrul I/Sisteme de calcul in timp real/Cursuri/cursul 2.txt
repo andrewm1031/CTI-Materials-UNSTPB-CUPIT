@@ -1,0 +1,185 @@
+Analiza si modelarea sistemelor in timp real
+
+1. Terminologie STR
+2. Algebra proceselor
+3. Reprezentari GRAFCET
+
+4. Bazele C - limbaj de programare pentru MCU aplicatii in timp real
+
+1. Terminologie
+
+Eveniment: reprezinta o schimbare pe intrari care determina un raspuns al sistemului.
+Exemplu - daca avem un senzor de temperatura pe intrare pentru un sistem care de la 25 grade Celsius trebuie sa activeze un ventilator evenimentul este atingerea temperaturii de 25 de grade.
+
+Timpii prezenti in grafic (1):
+Tsetup : timpul de setup in care sistemul se pregateste pentru a raspunde - isi initializeaza resursele pe care le utilizeaza sa raspunda la eveniment.
+Tstart : timpul la care sistemul a inceput sa raspunda efectiv la eveniment
+Tstop : timpul la care sistemul a terminat de raspuns la eveniment
+Trulare - C - Computation time: intervalul de timp in care resursele sistemului sunt utilizate pentru a trata evenimentul
+R - Response time: interval de timp in care sistemul raspunde la eveniment, poate include si perioade de pauza Idle.
+T - Deadline time: timpul maxim admis de raspuns
+
+Resurse: reprezinta componentele necesare pentru a se putea raspunde la un eveniment. Pot fi reprezentate de: procesor, memorie, circuite periferice, etc.
+
+Procesul (task): reprezinta secventa necesara pentru a trata raspunsul la un eveniment.
+In Algebra proceselor, procesul este reprezentat ca o multime de actiuni: P : {a1, a2, ...}. O actiune reprezinta utilizarea unei resurse intr-un pas de raspuns la eveniment.
+
+Timp la sistemele in timp real:
+
+Dupa natura lui:
+- timp fizic (se masoara in s) De obicei exista o referinta de timp fizic - semnalul de ceas care asigura functionarea MCU. Masurarea lui se face cu ajutorul canalului timer. 
+- timp logic (adimensional) Acesta este corelat cu un anumit eveniment de referinta (de exemplu apasarea unui buton). Aparitia acestui eveniment este contorizata si astfel se obtine timpul logic.
+
+Dupa referinta lui:
+- timp absolut. Timpul masurat de la un eveniment major - de exemplu pornirea sistemului sau chiar de la o referinta globala, standardizata - de ex. anul 1990
+- timp relativ. Timpul masurat de la un anumit eveniment, oarecare.
+
+Cerinte de timp real - clasificarea sistemelor:
+- sisteme in timp real cu cerinte soft (moale) : neindeplinirea cerintei de timp real duce la invalidarea iesirilor pe care sistemul le ofera
+- sisteme in timp real cu cerinte ferme: neindeplinirea cerintei de timp real duce la pagube materiale
+- sisteme in timp real cu cerinte hard: neindeplinirea cerintei de timp real duce la pagube materiale majore, punerea in pericol a vietii
+
+Cerinta de timp real: R <= T
+
+2. Algebra proceselor
+
+2.1 Obiecte:
+Procese: litere mari A, B, P1, P2 ...
+Actiuni: litere mici a, b, c, a1, a2 ...
+Evenimente: litere mici e1, e2, s1, s2 ...
+Resursa: operatorul subscript 
+Timp: operatorul superscript
+
+2.2 Operatori:
+
+SI: |    ||   Exemplu: A||B se executa in paralel procesul A si B
+SAU: +         Exemplu: A+B se executa procesul A sau procesul B
+Prefix: .      Exemplu: e.P evenimentul e declanseaza executarea procesului P
+Succesiune: :  Exemplu: a:b a:A se executa actiunea a urmata de actiunea b, se executa actiunea a urmata de procesul A
+P : {a, b, c, ...} procesul o multime de actiuni
+Procesul nul sau actiunea nula se noteaza cu 0
+ECHIVALENTA: = Exemplu A=B procesele A si B sunt la fel - identice
+Excludere:  /  Exemplu A/{a,b} S-a executat procesul A cu exceptia actiunilor componente a, b
+
+2.3 Prioritati:
+Prioritatea reprezinta un numar natural, nenul, prin care se arata ordinea in care se executa actiuni, procese. In algebra proceselor se reprezinta ca o valoare asociata unei actiuni / proces. 
+(a,p) a actiunea, p prioritatea
+(A,p) A proces, p prioritate.
+Prioritatea 0: subrutinele de intrerupere
+Prioritatea 1: procesul sau actiunea cea mai prioritara
+Prioritatea 2: procesul sau actiunea prioritara dupa cea cu prioritatea 1
+
+2.4 Axiome
+
+Comutativitatea
++	A+B = B+A
+||	A||B = B||A
+
+Asociativitatea
++	A+(B+C)=(A+B)+C=A+B+C
+||	A||B||C=(A||B)||C=A||(B||C)
+
+Distributivitate
++ ||    A||(B+C)=A||B+A||C
+	A+(B||C)=A+B||A+C
+.	e.(A+B)=e.A+e.B
+	e.(A||B)=e.A||e.B
+
+Elementul neutru
++	A+0=A
+||	A||0=0
+
+Repetabilitatea ?
+	A+A = A
+	A||A = A
+
+
+3. GRAFCET
+Vezi grafic
+
+Exemplul 1 : Sa se reprezinte in GRFCET un bistabil D
+Exemplul 2 : Problema bazinelor
+
+4. C basic
+
+Lucru cu pointeri:
+
+int a; se aloca in memorie un spatiu pe 16 biti pentru a - 2 locatii
+
+a = 2; in spatiul de memorie respectiv s-a plasat valoarea 2		00 02
+
+&a ; adresa variabilei a 0x1234
+
+int V[10]; in spatiul de memorie se aloca 10 locatii x 16 biti fiecare
+
+V[0] = 2; in spatiul de memorie care corespunde elementului 0 din vector se plaseaza valoarea 2
+
+V ; adresa primului element din vector 
+V == &V[0]
+V + 1 == &V[1]
+int a;
+*(&a) = 2 == a = 2
+*V = 2 == V[0] = 2
+*(V+1) = 2 == V[1] = 2
+
+int a;
+int *p; p este de tipul pointer int  == p va contine o adresa catre un int
+p = &a; //exemplu p = 0x1234
+p++; //0x1235
+*p = 3;
+
+int a;
+a = 2;
+int *p;
+p = &a;
+*p = 3;
+a va fi 3
+
+Problema: sa se construiasca o functie care interschimba doua numere primite ca parametrii
+
+Varianta gresita:
+void schimba(int a, int b)
+{
+ int t;
+ t = a;
+ a = b;
+ b = t;
+}
+
+int main()
+{
+ int x,y;
+ x = 5;
+ y = 6;
+ schimba(x,y);
+// x = 5 y =6
+}
+
+a si b din functie variabile au spatii alocate   6,5
+x si y din main variabile care au spatii alocate 5,6
+
+schimba(x,y) trasferam valoarea lui x catre a si valoarea lui y catre b
+
+ CORECT
+void schimba(int *a, int *b)
+{
+  int t;
+  t = *a;
+  *a = *b;
+  *b = t;
+}
+
+int main()
+{
+ int x,y;
+ x = 5;
+  y = 6;
+ schimba(&x,&y);
+}
+
+
+in a se incarca &x in b se incarca &y
+
+ 
+
+

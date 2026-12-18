@@ -1,0 +1,130 @@
+SCTR Cursul 3
+1. Automate cu stari extinse
+2. Exemplu problema SCTR - implementare C
+3. Formulare tema proiect
+
+1. Automate
+Cursul 1: Introducere
+Cursul 2: Analiza si modelare sisteme in timp real
+
+Automat cu stari finite: este o reprezentare in care starea se simbolizeaza printr-un nod iar tranzitia printr-un arc intre noduri.
+
+Automate cu stari extinse: sunt mai multe automate cu stari finite - fiecare dintre ele reprezinta un proces. Acestea comunica intre ele prin intermediul canalelor de comunicatie.
+Canalele de comunicatie reprezinta entitati software care asigura comunicatia intre procese. De obicei sunt unidirectionale: procesul A transmite prin canalul c un mesaj catre procesul B.
+Din punct de vedere simbolic, cand un proces transmite mesajul m pe canalul c se reprezinta c!m
+Cand un proces receptioneaza (daca receptioneaza) un mesaj m pe canalul c se reprezinta c?m
+
+Automatele cu stari extinse se reprezinta prin formalismul XVCLA. 
+X : multimea starilor unui proces. Ex. : X :{A,B,C}
+V : multimea variabilelor. O variabila reprezinta o entitate care permite stocarea unei valori in interiorul procesului (taskului). Are vizibilitate doar in interiorul procesului. Poate fi scrisa prin atribuire variabila : valoare si poate fi citita si testata (ca si o intrare). Variabile exista in reprezentarile GRAFCET si ESM (automate cu stari extinse). 
+In reprezentarile sistemelor in timp real, GRAFCET si ESM, avem:
+- intrari :  care pot fi citite si testate
+- iesiri: care pot fi scrise
+- variabile: care pot fi si citite si scrise vizibile doar in interiorul procesului
+In plus in reprezentarea ESM exista si canale de comunicatie care pot fi scrise c!m sau citite c?m
+C : multimea canalelor de comunicatie utilizate de un proces
+L : multimea etichetelor (label) - reprezinta toate constantele pe care le utilizam in ESM. De exemplu, o iesire poate fi ON (deschis) sau OFF (inchis). L : {ON, OFF}
+A : multimea actiunilor - reprezinta toate tranzitiile care apar in automatul cu stari finite al procesului. Actiuni reprezinta si transmisiile si receptiile pe canalele de comunicatie.
+O "actiune" - tranzitie - se reprezinta astfel: (<starea initiala>, <ce se intampla pe tranzitie>, <starea finala>)
+
+2. Exemplu. 
+Sistem de comanda multimedia / telefon
+Sa se reprezinte in ESM si XVCLA urmatorul sistem de comanda multimedia / telefon:
+Multimedia se poate porni si opri de la un buton BM, o apasare inseamna ON si a doua apasare inseamna OFF. Daca multimedia este pornita atunci, in cazul in care pe o intrare de tip receptor bluetooth se primeste o stare de tip RING (apel) se va opri temporar multimedia si se va comuta audio pe telefon. In cazul in care se apasa butonul RASPUNS se va auzi convorbirea telefonica. In cazul in care se va apasa butonul INCHIDE atunci convorbirea telefonica se va anula si sistemul va comuta din nou pe multimedia. In cazul in care vor fi mai mult de 12 apeluri si nu se va apasa niciun buton atunci convorbirea telefonica se va anula si sistemul va comuta din nou pe multimedia. Daca se va apasa butonul RASPUNS convorbirea se va inchide la apasarea butonului INCHIDE sau la receptia pe bluetooth a starii CLOSE (inchis de la distanta).
+
+Intrari:
+BM: buton micro switch - apasat, neapasat
+BT_IN: intrare seriala bluetooth pe care se primesc mesaje - RING, CLOSE
+RASPUNS: buton "verde" apel acceptat - apasat, neapsat
+INCHIDE: buton "rosu" apel terminat - apasat, neapasat
+
+Iesiri:
+COM_MT: comanda care transmite sursa media catre sistemul audio - multimedia, telefon
+BT_OUT: comanda prin care se transmite prin bluetooth daca se raspunde la apel sau se inchide - RASPUNS, INCHIDE
+
+BM: GPIO - port de intrare
+BT_IN: interfata seriala
+
+COM_MT: GPIO - port de iesire
+BT_OUT: interfata seriala
+
+Variabile:
+vButon: variabila in care se memoreaza starea BM cand este apasat
+vApel: variabila in care se contorizeaza apelurile
+
+Canale de comunicatie:
+b: de la M la C se transmite vButon
+c: de la C la M se transmite mt (multimedia telefon) tm (telefon multimedia)
+
+t: de la T la C se transmite t_on (apel raspuns), t_off (apel inchis)
+
+XVCLA Procesul M (multimedia)
+X : {M1, M2}
+V : {vButon}
+C : {b, c}
+L : {mt, tm, multimedia, telefon}
+A : {(M1, BM=apasat & b!vButon,M1), (M2,BM=apasat & b!vButon,M2), (M1,c?mt,M2), (M2,c?tm,M1)}
+
+
+XVCLA Procesul T (telefon)
+X : {TOFF, TON, T1, T2, T3, T4}
+V : {vApel}
+C : {t}
+L : {RING, CLOSE, RASPUNS, INCHIDE, apasat, t_on, t_off}
+A : {(TOFF, BT_IN=RING, T1), (T1, t!t_on, T2), (T2, BT_IN=CLOSE|vApel=12|INCHIDE=apasat,T3), (T2, RASPUNS=apasat, TON), (TON, INCHIDE=apasat, T3), (T3, t!t_off, TOFF)}
+
+
+Proiect
+
+Sa se proiecteze un sistem in timp real care efectueaza urmatoarele. Pe o intrare (A) se receptioneaza un vector pe (V) biti. Intrarea are o dimensiune de (B) biti. Deoarece dimensiunea vectorului este mai mare decat dimensiunea intrarii, receptia se va face sincron in mai multi pasi. Semnalul de sincronizare se va aplica pe pinul de intrare (S). Atunci cand semnalul de sincronizare este pe front crescator, inseamna ca pe intrare este disponibila o noua data care poate fi citita. Dupa ce intreg vectorul V a fost receptionat se va efectua o analiza asupra acestuia pentru a se determina (D). Raspunsul in urma analizei vectorului V se va transmite pe iesirea (I) de dimensiune (J).
+Intregul sistem se va implementa pe un MCU ATMEGA.
+(A) si (I) vor fi porturi ale MCU. Bitul cel mai putin semnificativ din (A) sau (I) va fi intodeauna bitul 0 din port.
+Implementarea se va face pe cel putin doua taskuri: taskul 1 responsabil cu citirea si asamblarea vectorului si taskul 2 responsabil cu procesarea/analiza vectorului.
+
+Predare proiect: ultima zi de proiect - saptamana 14.
+Ce trebuie predat: pe platforma vor fi depuse doua fisiere
+- documentul proiectului - doc, docx, pdf, etc
+- proiectul in IAR MakeAPP, MicrochipStudio codul sursa in C - arhiva 
+
+Documentul proiectului va contine:
+Coperta: titlul, nume
+Tema proiectului, datele de proiectare
+Capitolul 1 Analiza sistem
+Schema GRAFCET / ESM organizare proiect
+Explicatii text 
+Capitolul 2 Implementare
+2.1 Implementare nivel MCU-AL - in MakeAPP 
+Capturi din IAR MakeAPP cu setarile resurselor necesare in proiect
+Explicatii text al capturilor
+Lista cu fisierele MakeAPP care vor fi importate in proiect
+2.2 Implementare nivel ECU-AL - MicrochipStudio Cod C
+Linie de cod 
+Explicatii
+2.3 Implementare nivel RTOSEnvironment - Cod C
+Linie de cod
+Explicatii
+Organigrame logice
+Explicatii
+2.4 Implementare nivel aplicatie - Cod C
+Linie de cod
+Explicatii
+Organigrame
+Explicatii
+Capitolul 3 Rezultate si concluzii
+Capturi din Microchip Studio cu simularea
+Explicatii capturi
+Concluzii proiect
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,168 @@
+Curs 11 Exemplu aplicatie 2 taskuri - BCM. Problema cu semnalizare usi deschise si avarii
+
+Proiectarea aplicatiilor in timp real - nivelele aplicatiei
+1. Nivel MCU (microcontroler) - IAR MakeApp
+2. Nivel ECU (placa) - se va construi
+3. Nivel RTOS - este deja proiectat in cursurile anterioare
+4. Nivel aplicatie - se va construi
+
+Cuprins curs 11:
+1. Exemplu problema cu semnalizare usi deschise si avarii
+2. Prezentare AUTOSAR
+3. Discutii proiect
+
+1. Sa se construiasca - sa se proiecteze software - un sistem BCM responsabil cu avertizare usi deschise si semnalizare avarii.
+Pentru avertizarea usi deschise la 10 ms se citeste un senzor contact usi deschise. Daca contactul este inchis (pe intrare avem 1 logic) atunci usa este inchisa. In acest caz, martorul de bord usi deschise este inactiv (0 logic). Daca contactul este deschis (pe intrare avem 0 logic) atunci usa este deschisa. In acest caz iesirea martor bord usi deschise trebuie sa fie activa (1 logic).  Pentru intrare senzor contact avem pinul PA3 iar pentru martor bord avem iesirea PA5.
+Pentru semnalizare avarii se citeste la 50 ms butonul de avarii. Daca butonul este apasat (1 logic) atunci cele doua iesiri semnalizare avarii trebuie sa fie consecutiv, la un interval de 500 ms pornite (1 logic) si apoi oprite (0 logic) cat timp butonul este apasat. Cand butonul avarii nu este apasat iesirile vor fi oprite. Intrarea buton avarii este pe pinul PB1 iar cele doua iesiri se vor afla pe pinii PB7 si PB6.
+MCU este un AVR ATMega128, frecventa de lucru este 8MHz.
+
+Se va proceda la abordarea multi-nivel
+1. Nivelul MCU - este proiectat in intregime in IAR Make App. Aici se vor realiza
+- configurare intrari si iesiri: PA3 - contact usi: intrare, PA5 - martor bord: iesire, PB1 - buton avarii: intrare, PB7, PB6 - semnalizari: iesiri. Initial toate iesirile trebuie sa fie inactive - 0 logic.
+- configurare timer: trebuie sa genereze intreruperi la 1 ms. Taskul 1 va avea running time (citire senzor si tratare eveniment) il facem de 10 ms. Taskul 2 running time 5 ms. Pentru intreruperi la 1 ms avem nevoie de 8 000 000 : 1 000 = 8 000 - divizare cu 8000. Vom utiliza timer pe 8 biti: TMR0 cu prescaler %32 si main divider %250.
+In MakeAPP: 
+La TMR: Timer 0, Mode: Normal, Clk source: internal, Prescaller: /32, Overflow interrupt: Enable
+La I/O: PA3 - Input, PA5- Output Outputdata: Low, PB1 - Input, PB7, PB6 : Output Outputdata: Low
+
+Se construieste proiectul si sunt adaugate fisierele ma_io.c/.h, ma_tmr.c/.h, ma_tgt.h la proiect si sunt adaptate la proiect. 
+Adaptare la proiect inseamna:
+- inlocuire #include "iom128.h" cu #include <xc.h> 
+- indepartare #include "usercode.h"
+- indepartare linii care incep cu Enter_MA, Exit_MA si Inside_MA
+- inlocuire subrutina tratare intrerupere #pragma vector ... cu 
+#include <avr/interrupt.h> 
+ISR(TIMERx_OVF_VECT) 
+atat in ma_tmr.h cat si in ma_tmr.c
+In subrutina Timer se adauga TCNT0 = 256 - 250; De asemenea se adauga acelasi calcul si setare registru TCNT0 si in MA_Init_Tmr
+
+2. Nivelul ECU
+Se construieste de la 0.
+Functii:
+void initECU() - initializeaza toate resursele I/O, timere, intrerupere
+U8 readContact() - citeste contact usi si returneaza 0 contact deschis (usa deschisa) 1 contact inchis (usa inchisa)
+U8 readAvarii() - citeste buton avarii, daca este 1 buton apasat
+void writeAvarii(U8 status) - seteaza iesirile de avarii cu status = 0 oprite si status = 1 pornite
+void writeMartor(U8 status) - seteaza martorul usi deschise cu status = 0 oprit si status = 1 pornit
+Vom realiza ecu.h si ecu.c
+ecu.h
+#ifndef ECU_H_
+#define ECU_H_
+
+#include <ma_io.h>
+#include <ma_tmr.h>
+#include <ma_tgt.h>
+
+#include <xc.h>
+
+void initECU();
+U8 readContact();
+U8 readAvarii();
+void writeAvarii(U8 status);
+void writeMartor(U8 status);
+
+
+
+#endif /* ECU_H_ */
+
+ecu.c
+#include "ecu.h"
+
+void initECU()
+{
+	MA_Init_IO();
+	MA_Init_TMR();
+	MA_Start_TMR(0,0);
+	
+	sei();
+}
+
+U8 readContact()
+{
+	if(MA_ReadPort_IO(MA_PORTA) & 0x08) //0000 1000
+		return 1;
+	return 0;
+}
+
+U8 readAvarii()
+{
+	if(MA_ReadPort_IO(MA_PORTB) & 0x02) //0000 0010
+		return 1;
+	return 0;
+}
+
+void writeAvarii(U8 status)
+{
+	if(status)
+		MA_WritePort_IO(MA_PORTB,0xFF,0xC0); //1100 0000
+	else
+		MA_WritePort_IO(MA_PORTB,0,0xC0);
+}
+
+void writeMartor(U8 status)
+{
+	if(status)
+		MA_WritePort_IO(MA_PORTA,0xFF,0x20); //0010 0000
+	else
+		MA_WritePort_IO(MA_PORTA,0,0x20);	
+}
+
+3. Nivelul RTOS - se vor prelua rtos.c, rtos.h si partea de context switching din subrutina
+4. Nivelul aplicatie - 
+main.c
+#include "ecu.h"
+#include "rtos.h"
+
+void task1()
+{
+	while(1){
+		if(readContact())
+			writeMartor(0);
+		else
+			writeMartor(1);
+	}
+}
+
+void task2()
+{
+	U8 flagDelay = 0;
+	//aici declaram variabile
+	while(1){
+		if(readAvarii())
+		{
+			writeAvarii(1);
+			delayMs(&flagDelay,500);
+			writeAvarii(0);
+			delayMs(&flagDelay,500);
+		}
+		else{
+			writeAvarii(0);
+		}
+	}
+}
+extern volatile U16 contorMs;
+U8 delayMs(U8 *startDelay, U16 value)
+{
+	if(!startDelay)
+	{
+		*startDelay = 1;
+		contorMs = value;
+		return 0;
+	}
+	if(!contorMs){
+		*startDelay = 0;
+		return 1;
+	}
+	return 0;
+}
+int main(void)
+{
+	initECU();
+	initRTOS();
+	//initializare stiva pentru lucru cu rtos
+	SP = VTasks[0].V + DIM_STACK-1;
+    task1();
+}
+
+
+
+

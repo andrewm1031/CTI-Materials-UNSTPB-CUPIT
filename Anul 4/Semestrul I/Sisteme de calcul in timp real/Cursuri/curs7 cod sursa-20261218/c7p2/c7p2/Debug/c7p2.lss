@@ -1,0 +1,1463 @@
+
+c7p2.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .data         00000000  00800100  00800100  000008cc  2**0
+                  ALLOC, LOAD, DATA
+  1 .text         00000114  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .bss          00000002  00800100  00800100  000008cc  2**0
+                  ALLOC
+  3 .comment      0000002f  00000000  00000000  000008cc  2**0
+                  CONTENTS, READONLY
+  4 .stack.descriptors.hdr 0000001c  00000000  00000000  000008fb  2**0
+                  CONTENTS, READONLY
+  5 .debug_aranges 000000e8  00000000  00000000  00000917  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   0000147f  00000000  00000000  000009ff  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 000009d2  00000000  00000000  00001e7e  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   00000a88  00000000  00000000  00002850  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  00000290  00000000  00000000  000032d8  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    0000028d  00000000  00000000  00003568  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    000004d4  00000000  00000000  000037f5  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 000000a8  00000000  00000000  00003cc9  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 13 .text         00000004  0000082a  0000082a  000008be  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 14 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00003d74  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 15 .text.initECU 0000002c  000007bc  000007bc  00000850  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 16 .text.readInput 00000080  000005dc  000005dc  00000670  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 17 .text.writeCom 00000074  0000065c  0000065c  000006f0  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 18 .bss.flagDelayMs 00000001  00800102  00800102  000008cc  2**0
+                  ALLOC
+ 19 .text.delayMs 0000004c  00000736  00000736  000007ca  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 20 .text.main    000001ae  000002ec  000002ec  00000380  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 21 .text.MA_Init_IO 0000001a  000007e8  000007e8  0000087c  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 22 .text.MA_ReadPort_IO 0000009a  00000542  00000542  000005d6  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 23 .text.MA_WritePort_IO 000001d8  00000114  00000114  000001a8  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 24 .text.MA_Init_TMR 0000003a  00000782  00000782  00000816  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 25 .text.MA_Start_TMR 000000a8  0000049a  0000049a  0000052e  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 26 .text.__vector_16 00000066  000006d0  000006d0  00000764  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 27 .text.libgcc  00000012  00000818  00000818  000008ac  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 28 .text.__dummy_fini 00000002  00000832  00000832  000008c6  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 29 .text.__dummy_funcs_on_exit 00000002  00000834  00000834  000008c8  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 30 .text.__dummy_simulator_exit 00000002  00000836  00000836  000008ca  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 31 .text.exit    00000016  00000802  00000802  00000896  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+ 32 .text._Exit   00000004  0000082e  0000082e  000008c2  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 5e 00 	jmp	0xbc	; 0xbc <__ctors_end>
+   4:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+   8:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+   c:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  10:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  14:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  18:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  1c:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  20:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  24:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  28:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  2c:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  30:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  34:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  38:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  3c:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  40:	0c 94 68 03 	jmp	0x6d0	; 0x6d0 <__vector_16>
+  44:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  48:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  4c:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  50:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  54:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  58:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  5c:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  60:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  64:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  68:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  6c:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  70:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  74:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  78:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  7c:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  80:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  84:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  88:	0c 94 15 04 	jmp	0x82a	; 0x82a <__bad_interrupt>
+  8c:	94 01       	movw	r18, r8
+  8e:	b3 01       	movw	r22, r6
+  90:	cf 01       	movw	r24, r30
+  92:	e5 01       	movw	r28, r10
+  94:	01 02       	muls	r16, r17
+  96:	16 02       	muls	r17, r22
+  98:	2e 02       	muls	r18, r30
+  9a:	bc 02       	muls	r27, r28
+  9c:	c2 02       	muls	r28, r18
+  9e:	c8 02       	muls	r28, r24
+  a0:	ce 02       	muls	r28, r30
+  a2:	d4 02       	muls	r29, r20
+  a4:	da 02       	muls	r29, r26
+  a6:	e0 02       	muls	r30, r16
+  a8:	a9 00       	.word	0x00a9	; ????
+  aa:	c5 00       	.word	0x00c5	; ????
+  ac:	e1 00       	.word	0x00e1	; ????
+  ae:	fd 00       	.word	0x00fd	; ????
+  b0:	19 01       	movw	r2, r18
+  b2:	35 01       	movw	r6, r10
+  b4:	51 01       	movw	r10, r2
+
+000000b6 <.dinit>:
+  b6:	01 00       	.word	0x0001	; ????
+  b8:	01 03       	mulsu	r16, r17
+  ba:	80 00       	.word	0x0080	; ????
+
+000000bc <__ctors_end>:
+  bc:	11 24       	eor	r1, r1
+  be:	1f be       	out	0x3f, r1	; 63
+  c0:	cf ef       	ldi	r28, 0xFF	; 255
+  c2:	d0 e1       	ldi	r29, 0x10	; 16
+  c4:	de bf       	out	0x3e, r29	; 62
+  c6:	cd bf       	out	0x3d, r28	; 61
+
+000000c8 <__do_copy_data>:
+  c8:	e6 eb       	ldi	r30, 0xB6	; 182
+  ca:	f0 e0       	ldi	r31, 0x00	; 0
+  cc:	40 e0       	ldi	r20, 0x00	; 0
+  ce:	19 c0       	rjmp	.+50     	; 0x102 <__do_clear_bss+0x8>
+  d0:	b7 91       	elpm	r27, Z+
+  d2:	a7 91       	elpm	r26, Z+
+  d4:	37 91       	elpm	r19, Z+
+  d6:	27 91       	elpm	r18, Z+
+  d8:	07 91       	elpm	r16, Z+
+  da:	07 fd       	sbrc	r16, 7
+  dc:	0e c0       	rjmp	.+28     	; 0xfa <__do_clear_bss>
+  de:	97 91       	elpm	r25, Z+
+  e0:	87 91       	elpm	r24, Z+
+  e2:	ef 01       	movw	r28, r30
+  e4:	f9 2f       	mov	r31, r25
+  e6:	e8 2f       	mov	r30, r24
+  e8:	0b bf       	out	0x3b, r16	; 59
+  ea:	07 90       	elpm	r0, Z+
+  ec:	0d 92       	st	X+, r0
+  ee:	a2 17       	cp	r26, r18
+  f0:	b3 07       	cpc	r27, r19
+  f2:	d9 f7       	brne	.-10     	; 0xea <__do_copy_data+0x22>
+  f4:	fe 01       	movw	r30, r28
+  f6:	1b be       	out	0x3b, r1	; 59
+  f8:	04 c0       	rjmp	.+8      	; 0x102 <__do_clear_bss+0x8>
+
+000000fa <__do_clear_bss>:
+  fa:	1d 92       	st	X+, r1
+  fc:	a2 17       	cp	r26, r18
+  fe:	b3 07       	cpc	r27, r19
+ 100:	e1 f7       	brne	.-8      	; 0xfa <__do_clear_bss>
+ 102:	eb 3b       	cpi	r30, 0xBB	; 187
+ 104:	f4 07       	cpc	r31, r20
+ 106:	21 f7       	brne	.-56     	; 0xd0 <__do_copy_data+0x8>
+ 108:	0e 94 76 01 	call	0x2ec	; 0x2ec <main>
+ 10c:	0c 94 01 04 	jmp	0x802	; 0x802 <exit>
+
+00000110 <_exit>:
+ 110:	f8 94       	cli
+
+00000112 <__stop_program>:
+ 112:	ff cf       	rjmp	.-2      	; 0x112 <__stop_program>
+
+Disassembly of section .text:
+
+0000082a <__bad_interrupt>:
+ 82a:	0c 94 00 00 	jmp	0	; 0x0 <__TEXT_REGION_ORIGIN__>
+
+Disassembly of section .text.initECU:
+
+000007bc <initECU>:
+ */ 
+
+#include "ecu.h"
+
+void initECU()
+{
+ 7bc:	cf 93       	push	r28
+ 7be:	df 93       	push	r29
+ 7c0:	cd b7       	in	r28, 0x3d	; 61
+ 7c2:	de b7       	in	r29, 0x3e	; 62
+	MA_Init_IO(); //initializare GPIO
+ 7c4:	0e 94 f4 03 	call	0x7e8	; 0x7e8 <MA_Init_IO>
+	MA_Init_TMR();
+ 7c8:	0e 94 c1 03 	call	0x782	; 0x782 <MA_Init_TMR>
+	TCNT0 = 256 - 125;
+ 7cc:	82 e5       	ldi	r24, 0x52	; 82
+ 7ce:	90 e0       	ldi	r25, 0x00	; 0
+ 7d0:	23 e8       	ldi	r18, 0x83	; 131
+ 7d2:	fc 01       	movw	r30, r24
+ 7d4:	20 83       	st	Z, r18
+	MA_Start_TMR(0,0);//timer 0 fara restart TCNT0
+ 7d6:	60 e0       	ldi	r22, 0x00	; 0
+ 7d8:	80 e0       	ldi	r24, 0x00	; 0
+ 7da:	0e 94 4d 02 	call	0x49a	; 0x49a <MA_Start_TMR>
+	//activare mecanism global de intreruperi
+	sei();
+ 7de:	78 94       	sei
+}
+ 7e0:	00 00       	nop
+ 7e2:	df 91       	pop	r29
+ 7e4:	cf 91       	pop	r28
+ 7e6:	08 95       	ret
+
+Disassembly of section .text.readInput:
+
+000005dc <readInput>:
+
+U8 readInput(U8 input)
+{
+ 5dc:	cf 93       	push	r28
+ 5de:	df 93       	push	r29
+ 5e0:	0f 92       	push	r0
+ 5e2:	cd b7       	in	r28, 0x3d	; 61
+ 5e4:	de b7       	in	r29, 0x3e	; 62
+ 5e6:	89 83       	std	Y+1, r24	; 0x01
+	switch(input){
+ 5e8:	89 81       	ldd	r24, Y+1	; 0x01
+ 5ea:	88 2f       	mov	r24, r24
+ 5ec:	90 e0       	ldi	r25, 0x00	; 0
+ 5ee:	82 30       	cpi	r24, 0x02	; 2
+ 5f0:	91 05       	cpc	r25, r1
+ 5f2:	99 f0       	breq	.+38     	; 0x61a <readInput+0x3e>
+ 5f4:	83 30       	cpi	r24, 0x03	; 3
+ 5f6:	91 05       	cpc	r25, r1
+ 5f8:	f1 f0       	breq	.+60     	; 0x636 <readInput+0x5a>
+ 5fa:	01 97       	sbiw	r24, 0x01	; 1
+ 5fc:	51 f5       	brne	.+84     	; 0x652 <readInput+0x76>
+		case SEM_LEFT:
+		if(MA_ReadPort_IO(MA_PORTA) & 0x01)//0000 0001
+ 5fe:	8a e0       	ldi	r24, 0x0A	; 10
+ 600:	0e 94 a1 02 	call	0x542	; 0x542 <MA_ReadPort_IO>
+ 604:	08 2e       	mov	r0, r24
+ 606:	00 0c       	add	r0, r0
+ 608:	99 0b       	sbc	r25, r25
+ 60a:	81 70       	andi	r24, 0x01	; 1
+ 60c:	99 27       	eor	r25, r25
+ 60e:	89 2b       	or	r24, r25
+ 610:	11 f0       	breq	.+4      	; 0x616 <readInput+0x3a>
+		 return 1;
+ 612:	81 e0       	ldi	r24, 0x01	; 1
+ 614:	1f c0       	rjmp	.+62     	; 0x654 <readInput+0x78>
+		return 0;
+ 616:	80 e0       	ldi	r24, 0x00	; 0
+ 618:	1d c0       	rjmp	.+58     	; 0x654 <readInput+0x78>
+		case SEM_RIGHT:
+		if(MA_ReadPort_IO(MA_PORTA) & 0x02)//0000 0010
+ 61a:	8a e0       	ldi	r24, 0x0A	; 10
+ 61c:	0e 94 a1 02 	call	0x542	; 0x542 <MA_ReadPort_IO>
+ 620:	08 2e       	mov	r0, r24
+ 622:	00 0c       	add	r0, r0
+ 624:	99 0b       	sbc	r25, r25
+ 626:	82 70       	andi	r24, 0x02	; 2
+ 628:	99 27       	eor	r25, r25
+ 62a:	89 2b       	or	r24, r25
+ 62c:	11 f0       	breq	.+4      	; 0x632 <readInput+0x56>
+		 return 1;
+ 62e:	81 e0       	ldi	r24, 0x01	; 1
+ 630:	11 c0       	rjmp	.+34     	; 0x654 <readInput+0x78>
+		return 0;
+ 632:	80 e0       	ldi	r24, 0x00	; 0
+ 634:	0f c0       	rjmp	.+30     	; 0x654 <readInput+0x78>
+		case AVARII:
+		if(MA_ReadPort_IO(MA_PORTA) & 0x04)//0000 0100
+ 636:	8a e0       	ldi	r24, 0x0A	; 10
+ 638:	0e 94 a1 02 	call	0x542	; 0x542 <MA_ReadPort_IO>
+ 63c:	08 2e       	mov	r0, r24
+ 63e:	00 0c       	add	r0, r0
+ 640:	99 0b       	sbc	r25, r25
+ 642:	84 70       	andi	r24, 0x04	; 4
+ 644:	99 27       	eor	r25, r25
+ 646:	89 2b       	or	r24, r25
+ 648:	11 f0       	breq	.+4      	; 0x64e <readInput+0x72>
+	     return 1;
+ 64a:	81 e0       	ldi	r24, 0x01	; 1
+ 64c:	03 c0       	rjmp	.+6      	; 0x654 <readInput+0x78>
+		return 0;
+ 64e:	80 e0       	ldi	r24, 0x00	; 0
+ 650:	01 c0       	rjmp	.+2      	; 0x654 <readInput+0x78>
+		default:
+		 return 0;
+ 652:	80 e0       	ldi	r24, 0x00	; 0
+	}
+}
+ 654:	0f 90       	pop	r0
+ 656:	df 91       	pop	r29
+ 658:	cf 91       	pop	r28
+ 65a:	08 95       	ret
+
+Disassembly of section .text.writeCom:
+
+0000065c <writeCom>:
+
+void writeCom(U8 com, U8 value)
+{
+ 65c:	cf 93       	push	r28
+ 65e:	df 93       	push	r29
+ 660:	00 d0       	rcall	.+0      	; 0x662 <writeCom+0x6>
+ 662:	cd b7       	in	r28, 0x3d	; 61
+ 664:	de b7       	in	r29, 0x3e	; 62
+ 666:	89 83       	std	Y+1, r24	; 0x01
+ 668:	6a 83       	std	Y+2, r22	; 0x02
+	switch(com)
+ 66a:	89 81       	ldd	r24, Y+1	; 0x01
+ 66c:	88 2f       	mov	r24, r24
+ 66e:	90 e0       	ldi	r25, 0x00	; 0
+ 670:	84 30       	cpi	r24, 0x04	; 4
+ 672:	91 05       	cpc	r25, r1
+ 674:	19 f0       	breq	.+6      	; 0x67c <writeCom+0x20>
+ 676:	05 97       	sbiw	r24, 0x05	; 5
+ 678:	81 f0       	breq	.+32     	; 0x69a <writeCom+0x3e>
+ 67a:	1e c0       	rjmp	.+60     	; 0x6b8 <writeCom+0x5c>
+	{
+		case COM_LEFT:
+		if(value)
+ 67c:	8a 81       	ldd	r24, Y+2	; 0x02
+ 67e:	88 23       	and	r24, r24
+ 680:	31 f0       	breq	.+12     	; 0x68e <writeCom+0x32>
+			MA_WritePort_IO(MA_PORTB,0xFF,0x01);//0000 0001
+ 682:	41 e0       	ldi	r20, 0x01	; 1
+ 684:	6f ef       	ldi	r22, 0xFF	; 255
+ 686:	8b e0       	ldi	r24, 0x0B	; 11
+ 688:	0e 94 8a 00 	call	0x114	; 0x114 <__data_load_end>
+		else
+			MA_WritePort_IO(MA_PORTB,0x00,0x01);
+		break;
+ 68c:	1b c0       	rjmp	.+54     	; 0x6c4 <writeCom+0x68>
+	{
+		case COM_LEFT:
+		if(value)
+			MA_WritePort_IO(MA_PORTB,0xFF,0x01);//0000 0001
+		else
+			MA_WritePort_IO(MA_PORTB,0x00,0x01);
+ 68e:	41 e0       	ldi	r20, 0x01	; 1
+ 690:	60 e0       	ldi	r22, 0x00	; 0
+ 692:	8b e0       	ldi	r24, 0x0B	; 11
+ 694:	0e 94 8a 00 	call	0x114	; 0x114 <__data_load_end>
+		break;
+ 698:	15 c0       	rjmp	.+42     	; 0x6c4 <writeCom+0x68>
+		case COM_RIGHT:
+		if(value)
+ 69a:	8a 81       	ldd	r24, Y+2	; 0x02
+ 69c:	88 23       	and	r24, r24
+ 69e:	31 f0       	breq	.+12     	; 0x6ac <writeCom+0x50>
+			MA_WritePort_IO(MA_PORTB,0xFF,0x02);//0000 0010
+ 6a0:	42 e0       	ldi	r20, 0x02	; 2
+ 6a2:	6f ef       	ldi	r22, 0xFF	; 255
+ 6a4:	8b e0       	ldi	r24, 0x0B	; 11
+ 6a6:	0e 94 8a 00 	call	0x114	; 0x114 <__data_load_end>
+		else
+			MA_WritePort_IO(MA_PORTB,0x00,0x02);
+		break;
+ 6aa:	0c c0       	rjmp	.+24     	; 0x6c4 <writeCom+0x68>
+		break;
+		case COM_RIGHT:
+		if(value)
+			MA_WritePort_IO(MA_PORTB,0xFF,0x02);//0000 0010
+		else
+			MA_WritePort_IO(MA_PORTB,0x00,0x02);
+ 6ac:	42 e0       	ldi	r20, 0x02	; 2
+ 6ae:	60 e0       	ldi	r22, 0x00	; 0
+ 6b0:	8b e0       	ldi	r24, 0x0B	; 11
+ 6b2:	0e 94 8a 00 	call	0x114	; 0x114 <__data_load_end>
+		break;
+ 6b6:	06 c0       	rjmp	.+12     	; 0x6c4 <writeCom+0x68>
+		default:
+			MA_WritePort_IO(MA_PORTB,0x00,0x03);//0000 0011
+ 6b8:	43 e0       	ldi	r20, 0x03	; 3
+ 6ba:	60 e0       	ldi	r22, 0x00	; 0
+ 6bc:	8b e0       	ldi	r24, 0x0B	; 11
+ 6be:	0e 94 8a 00 	call	0x114	; 0x114 <__data_load_end>
+		break;
+ 6c2:	00 00       	nop
+	}
+}
+ 6c4:	00 00       	nop
+ 6c6:	0f 90       	pop	r0
+ 6c8:	0f 90       	pop	r0
+ 6ca:	df 91       	pop	r29
+ 6cc:	cf 91       	pop	r28
+ 6ce:	08 95       	ret
+
+Disassembly of section .text.delayMs:
+
+00000736 <delayMs>:
+
+
+//functie temporizare 750ms
+U8 flagDelayMs = 0;
+U8 delayMs(U16 ms)
+{
+ 736:	cf 93       	push	r28
+ 738:	df 93       	push	r29
+ 73a:	00 d0       	rcall	.+0      	; 0x73c <delayMs+0x6>
+ 73c:	cd b7       	in	r28, 0x3d	; 61
+ 73e:	de b7       	in	r29, 0x3e	; 62
+ 740:	9a 83       	std	Y+2, r25	; 0x02
+ 742:	89 83       	std	Y+1, r24	; 0x01
+	if(!flagDelayMs){
+ 744:	80 91 02 01 	lds	r24, 0x0102	; 0x800102 <_end>
+ 748:	88 23       	and	r24, r24
+ 74a:	59 f4       	brne	.+22     	; 0x762 <delayMs+0x2c>
+		contorMs = ms;
+ 74c:	89 81       	ldd	r24, Y+1	; 0x01
+ 74e:	9a 81       	ldd	r25, Y+2	; 0x02
+ 750:	90 93 01 01 	sts	0x0101, r25	; 0x800101 <__DATA_REGION_ORIGIN__+0x1>
+ 754:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <__DATA_REGION_ORIGIN__>
+		flagDelayMs = 1;
+ 758:	81 e0       	ldi	r24, 0x01	; 1
+ 75a:	80 93 02 01 	sts	0x0102, r24	; 0x800102 <_end>
+		return 0;
+ 75e:	80 e0       	ldi	r24, 0x00	; 0
+ 760:	0b c0       	rjmp	.+22     	; 0x778 <delayMs+0x42>
+	}
+	if(!contorMs)
+ 762:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+ 766:	90 91 01 01 	lds	r25, 0x0101	; 0x800101 <__DATA_REGION_ORIGIN__+0x1>
+ 76a:	89 2b       	or	r24, r25
+ 76c:	21 f4       	brne	.+8      	; 0x776 <delayMs+0x40>
+	{
+		flagDelayMs = 0;
+ 76e:	10 92 02 01 	sts	0x0102, r1	; 0x800102 <_end>
+		return 1;
+ 772:	81 e0       	ldi	r24, 0x01	; 1
+ 774:	01 c0       	rjmp	.+2      	; 0x778 <delayMs+0x42>
+	}
+	return 0;
+ 776:	80 e0       	ldi	r24, 0x00	; 0
+	
+	
+}
+ 778:	0f 90       	pop	r0
+ 77a:	0f 90       	pop	r0
+ 77c:	df 91       	pop	r29
+ 77e:	cf 91       	pop	r28
+ 780:	08 95       	ret
+
+Disassembly of section .text.main:
+
+000002ec <main>:
+#define RIGHTOFF 5
+#define STATEAVARII 6
+#define AVARIIOFF 7
+
+int main(void)
+{
+ 2ec:	cf 93       	push	r28
+ 2ee:	df 93       	push	r29
+ 2f0:	0f 92       	push	r0
+ 2f2:	cd b7       	in	r28, 0x3d	; 61
+ 2f4:	de b7       	in	r29, 0x3e	; 62
+	U8 state = NEUTRU;
+ 2f6:	81 e0       	ldi	r24, 0x01	; 1
+ 2f8:	89 83       	std	Y+1, r24	; 0x01
+	initECU();
+ 2fa:	0e 94 de 03 	call	0x7bc	; 0x7bc <initECU>
+	
+    while(1)
+    {
+        switch(state){
+ 2fe:	89 81       	ldd	r24, Y+1	; 0x01
+ 300:	88 2f       	mov	r24, r24
+ 302:	90 e0       	ldi	r25, 0x00	; 0
+ 304:	09 2e       	mov	r0, r25
+ 306:	00 0c       	add	r0, r0
+ 308:	aa 0b       	sbc	r26, r26
+ 30a:	bb 0b       	sbc	r27, r27
+ 30c:	41 e0       	ldi	r20, 0x01	; 1
+ 30e:	50 e0       	ldi	r21, 0x00	; 0
+ 310:	26 e0       	ldi	r18, 0x06	; 6
+ 312:	30 e0       	ldi	r19, 0x00	; 0
+ 314:	84 1b       	sub	r24, r20
+ 316:	95 0b       	sbc	r25, r21
+ 318:	28 17       	cp	r18, r24
+ 31a:	39 07       	cpc	r19, r25
+ 31c:	80 f3       	brcs	.-32     	; 0x2fe <main+0x12>
+ 31e:	8a 5b       	subi	r24, 0xBA	; 186
+ 320:	9f 4f       	sbci	r25, 0xFF	; 255
+ 322:	fc 01       	movw	r30, r24
+ 324:	0c 94 0c 04 	jmp	0x818	; 0x818 <__tablejump2__>
+			case NEUTRU:
+				writeCom(COM_LEFT,0);
+ 328:	60 e0       	ldi	r22, 0x00	; 0
+ 32a:	84 e0       	ldi	r24, 0x04	; 4
+ 32c:	0e 94 2e 03 	call	0x65c	; 0x65c <writeCom>
+				writeCom(COM_RIGHT,0);
+ 330:	60 e0       	ldi	r22, 0x00	; 0
+ 332:	85 e0       	ldi	r24, 0x05	; 5
+ 334:	0e 94 2e 03 	call	0x65c	; 0x65c <writeCom>
+				if(readInput(SEM_LEFT))
+ 338:	81 e0       	ldi	r24, 0x01	; 1
+ 33a:	0e 94 ee 02 	call	0x5dc	; 0x5dc <readInput>
+ 33e:	88 23       	and	r24, r24
+ 340:	11 f0       	breq	.+4      	; 0x346 <main+0x5a>
+				 state = LEFT;
+ 342:	82 e0       	ldi	r24, 0x02	; 2
+ 344:	89 83       	std	Y+1, r24	; 0x01
+				if(readInput(SEM_RIGHT))
+ 346:	82 e0       	ldi	r24, 0x02	; 2
+ 348:	0e 94 ee 02 	call	0x5dc	; 0x5dc <readInput>
+ 34c:	88 23       	and	r24, r24
+ 34e:	11 f0       	breq	.+4      	; 0x354 <main+0x68>
+				 state = RIGHT;
+ 350:	84 e0       	ldi	r24, 0x04	; 4
+ 352:	89 83       	std	Y+1, r24	; 0x01
+				if(readInput(AVARII))
+ 354:	83 e0       	ldi	r24, 0x03	; 3
+ 356:	0e 94 ee 02 	call	0x5dc	; 0x5dc <readInput>
+ 35a:	88 23       	and	r24, r24
+ 35c:	09 f4       	brne	.+2      	; 0x360 <main+0x74>
+ 35e:	8f c0       	rjmp	.+286    	; 0x47e <__LOCK_REGION_LENGTH__+0x7e>
+				 state = STATEAVARII;
+ 360:	86 e0       	ldi	r24, 0x06	; 6
+ 362:	89 83       	std	Y+1, r24	; 0x01
+			break;
+ 364:	8c c0       	rjmp	.+280    	; 0x47e <__LOCK_REGION_LENGTH__+0x7e>
+			case LEFT:
+				writeCom(COM_LEFT,1);
+ 366:	61 e0       	ldi	r22, 0x01	; 1
+ 368:	84 e0       	ldi	r24, 0x04	; 4
+ 36a:	0e 94 2e 03 	call	0x65c	; 0x65c <writeCom>
+				if(readInput(AVARII))
+ 36e:	83 e0       	ldi	r24, 0x03	; 3
+ 370:	0e 94 ee 02 	call	0x5dc	; 0x5dc <readInput>
+ 374:	88 23       	and	r24, r24
+ 376:	11 f0       	breq	.+4      	; 0x37c <main+0x90>
+				 state = STATEAVARII;
+ 378:	86 e0       	ldi	r24, 0x06	; 6
+ 37a:	89 83       	std	Y+1, r24	; 0x01
+				if(!readInput(SEM_LEFT))
+ 37c:	81 e0       	ldi	r24, 0x01	; 1
+ 37e:	0e 94 ee 02 	call	0x5dc	; 0x5dc <readInput>
+ 382:	88 23       	and	r24, r24
+ 384:	11 f4       	brne	.+4      	; 0x38a <main+0x9e>
+				 state = NEUTRU;
+ 386:	81 e0       	ldi	r24, 0x01	; 1
+ 388:	89 83       	std	Y+1, r24	; 0x01
+
+				if(delayMs(750))
+ 38a:	8e ee       	ldi	r24, 0xEE	; 238
+ 38c:	92 e0       	ldi	r25, 0x02	; 2
+ 38e:	0e 94 9b 03 	call	0x736	; 0x736 <delayMs>
+ 392:	88 23       	and	r24, r24
+ 394:	09 f4       	brne	.+2      	; 0x398 <main+0xac>
+ 396:	75 c0       	rjmp	.+234    	; 0x482 <__LOCK_REGION_LENGTH__+0x82>
+				 state = LEFTOFF;
+ 398:	83 e0       	ldi	r24, 0x03	; 3
+ 39a:	89 83       	std	Y+1, r24	; 0x01
+			break;
+ 39c:	72 c0       	rjmp	.+228    	; 0x482 <__LOCK_REGION_LENGTH__+0x82>
+			case LEFTOFF:
+				writeCom(COM_LEFT,0);
+ 39e:	60 e0       	ldi	r22, 0x00	; 0
+ 3a0:	84 e0       	ldi	r24, 0x04	; 4
+ 3a2:	0e 94 2e 03 	call	0x65c	; 0x65c <writeCom>
+				if(readInput(AVARII)){
+ 3a6:	83 e0       	ldi	r24, 0x03	; 3
+ 3a8:	0e 94 ee 02 	call	0x5dc	; 0x5dc <readInput>
+ 3ac:	88 23       	and	r24, r24
+ 3ae:	19 f0       	breq	.+6      	; 0x3b6 <main+0xca>
+					state = STATEAVARII;
+ 3b0:	86 e0       	ldi	r24, 0x06	; 6
+ 3b2:	89 83       	std	Y+1, r24	; 0x01
+				}
+				else{
+					if(delayMs(750))
+						state = LEFT;				
+				}
+			break;
+ 3b4:	68 c0       	rjmp	.+208    	; 0x486 <__LOCK_REGION_LENGTH__+0x86>
+				writeCom(COM_LEFT,0);
+				if(readInput(AVARII)){
+					state = STATEAVARII;
+				}
+				else{
+					if(delayMs(750))
+ 3b6:	8e ee       	ldi	r24, 0xEE	; 238
+ 3b8:	92 e0       	ldi	r25, 0x02	; 2
+ 3ba:	0e 94 9b 03 	call	0x736	; 0x736 <delayMs>
+ 3be:	88 23       	and	r24, r24
+ 3c0:	09 f4       	brne	.+2      	; 0x3c4 <main+0xd8>
+ 3c2:	61 c0       	rjmp	.+194    	; 0x486 <__LOCK_REGION_LENGTH__+0x86>
+						state = LEFT;				
+ 3c4:	82 e0       	ldi	r24, 0x02	; 2
+ 3c6:	89 83       	std	Y+1, r24	; 0x01
+				}
+			break;
+ 3c8:	5e c0       	rjmp	.+188    	; 0x486 <__LOCK_REGION_LENGTH__+0x86>
+			case RIGHT:
+				writeCom(COM_RIGHT,1);
+ 3ca:	61 e0       	ldi	r22, 0x01	; 1
+ 3cc:	85 e0       	ldi	r24, 0x05	; 5
+ 3ce:	0e 94 2e 03 	call	0x65c	; 0x65c <writeCom>
+				if(readInput(AVARII))
+ 3d2:	83 e0       	ldi	r24, 0x03	; 3
+ 3d4:	0e 94 ee 02 	call	0x5dc	; 0x5dc <readInput>
+ 3d8:	88 23       	and	r24, r24
+ 3da:	11 f0       	breq	.+4      	; 0x3e0 <main+0xf4>
+					state = STATEAVARII;
+ 3dc:	86 e0       	ldi	r24, 0x06	; 6
+ 3de:	89 83       	std	Y+1, r24	; 0x01
+				if(!readInput(SEM_RIGHT))
+ 3e0:	82 e0       	ldi	r24, 0x02	; 2
+ 3e2:	0e 94 ee 02 	call	0x5dc	; 0x5dc <readInput>
+ 3e6:	88 23       	and	r24, r24
+ 3e8:	11 f4       	brne	.+4      	; 0x3ee <main+0x102>
+					state = NEUTRU;
+ 3ea:	81 e0       	ldi	r24, 0x01	; 1
+ 3ec:	89 83       	std	Y+1, r24	; 0x01
+				if(delayMs(750))
+ 3ee:	8e ee       	ldi	r24, 0xEE	; 238
+ 3f0:	92 e0       	ldi	r25, 0x02	; 2
+ 3f2:	0e 94 9b 03 	call	0x736	; 0x736 <delayMs>
+ 3f6:	88 23       	and	r24, r24
+ 3f8:	09 f4       	brne	.+2      	; 0x3fc <main+0x110>
+ 3fa:	47 c0       	rjmp	.+142    	; 0x48a <__LOCK_REGION_LENGTH__+0x8a>
+					state = RIGHTOFF;
+ 3fc:	85 e0       	ldi	r24, 0x05	; 5
+ 3fe:	89 83       	std	Y+1, r24	; 0x01
+			break;
+ 400:	44 c0       	rjmp	.+136    	; 0x48a <__LOCK_REGION_LENGTH__+0x8a>
+			case RIGHTOFF:
+				writeCom(COM_RIGHT,0);
+ 402:	60 e0       	ldi	r22, 0x00	; 0
+ 404:	85 e0       	ldi	r24, 0x05	; 5
+ 406:	0e 94 2e 03 	call	0x65c	; 0x65c <writeCom>
+				if(readInput(AVARII)){
+ 40a:	83 e0       	ldi	r24, 0x03	; 3
+ 40c:	0e 94 ee 02 	call	0x5dc	; 0x5dc <readInput>
+ 410:	88 23       	and	r24, r24
+ 412:	19 f0       	breq	.+6      	; 0x41a <__LOCK_REGION_LENGTH__+0x1a>
+					state = AVARII;
+ 414:	83 e0       	ldi	r24, 0x03	; 3
+ 416:	89 83       	std	Y+1, r24	; 0x01
+				}
+				else{
+					if(delayMs(750))
+						state = RIGHT;				
+				}
+			break;
+ 418:	3a c0       	rjmp	.+116    	; 0x48e <__LOCK_REGION_LENGTH__+0x8e>
+				writeCom(COM_RIGHT,0);
+				if(readInput(AVARII)){
+					state = AVARII;
+				}
+				else{
+					if(delayMs(750))
+ 41a:	8e ee       	ldi	r24, 0xEE	; 238
+ 41c:	92 e0       	ldi	r25, 0x02	; 2
+ 41e:	0e 94 9b 03 	call	0x736	; 0x736 <delayMs>
+ 422:	88 23       	and	r24, r24
+ 424:	a1 f1       	breq	.+104    	; 0x48e <__LOCK_REGION_LENGTH__+0x8e>
+						state = RIGHT;				
+ 426:	84 e0       	ldi	r24, 0x04	; 4
+ 428:	89 83       	std	Y+1, r24	; 0x01
+				}
+			break;
+ 42a:	31 c0       	rjmp	.+98     	; 0x48e <__LOCK_REGION_LENGTH__+0x8e>
+			case STATEAVARII:
+				writeCom(COM_LEFT,1);
+ 42c:	61 e0       	ldi	r22, 0x01	; 1
+ 42e:	84 e0       	ldi	r24, 0x04	; 4
+ 430:	0e 94 2e 03 	call	0x65c	; 0x65c <writeCom>
+				writeCom(COM_RIGHT,1);
+ 434:	61 e0       	ldi	r22, 0x01	; 1
+ 436:	85 e0       	ldi	r24, 0x05	; 5
+ 438:	0e 94 2e 03 	call	0x65c	; 0x65c <writeCom>
+				if(!readInput(AVARII))
+ 43c:	83 e0       	ldi	r24, 0x03	; 3
+ 43e:	0e 94 ee 02 	call	0x5dc	; 0x5dc <readInput>
+ 442:	88 23       	and	r24, r24
+ 444:	11 f4       	brne	.+4      	; 0x44a <__LOCK_REGION_LENGTH__+0x4a>
+				 state = NEUTRU;
+ 446:	81 e0       	ldi	r24, 0x01	; 1
+ 448:	89 83       	std	Y+1, r24	; 0x01
+				if(delayMs(750))
+ 44a:	8e ee       	ldi	r24, 0xEE	; 238
+ 44c:	92 e0       	ldi	r25, 0x02	; 2
+ 44e:	0e 94 9b 03 	call	0x736	; 0x736 <delayMs>
+ 452:	88 23       	and	r24, r24
+ 454:	f1 f0       	breq	.+60     	; 0x492 <__LOCK_REGION_LENGTH__+0x92>
+					state = AVARIIOFF;
+ 456:	87 e0       	ldi	r24, 0x07	; 7
+ 458:	89 83       	std	Y+1, r24	; 0x01
+			break;
+ 45a:	1b c0       	rjmp	.+54     	; 0x492 <__LOCK_REGION_LENGTH__+0x92>
+			case AVARIIOFF:
+				writeCom(COM_LEFT,0);
+ 45c:	60 e0       	ldi	r22, 0x00	; 0
+ 45e:	84 e0       	ldi	r24, 0x04	; 4
+ 460:	0e 94 2e 03 	call	0x65c	; 0x65c <writeCom>
+				writeCom(COM_RIGHT,0);
+ 464:	60 e0       	ldi	r22, 0x00	; 0
+ 466:	85 e0       	ldi	r24, 0x05	; 5
+ 468:	0e 94 2e 03 	call	0x65c	; 0x65c <writeCom>
+				if(delayMs(750))
+ 46c:	8e ee       	ldi	r24, 0xEE	; 238
+ 46e:	92 e0       	ldi	r25, 0x02	; 2
+ 470:	0e 94 9b 03 	call	0x736	; 0x736 <delayMs>
+ 474:	88 23       	and	r24, r24
+ 476:	79 f0       	breq	.+30     	; 0x496 <__LOCK_REGION_LENGTH__+0x96>
+					state = STATEAVARII;
+ 478:	86 e0       	ldi	r24, 0x06	; 6
+ 47a:	89 83       	std	Y+1, r24	; 0x01
+			break;
+ 47c:	0c c0       	rjmp	.+24     	; 0x496 <__LOCK_REGION_LENGTH__+0x96>
+				 state = LEFT;
+				if(readInput(SEM_RIGHT))
+				 state = RIGHT;
+				if(readInput(AVARII))
+				 state = STATEAVARII;
+			break;
+ 47e:	00 00       	nop
+ 480:	3e cf       	rjmp	.-388    	; 0x2fe <main+0x12>
+				if(!readInput(SEM_LEFT))
+				 state = NEUTRU;
+
+				if(delayMs(750))
+				 state = LEFTOFF;
+			break;
+ 482:	00 00       	nop
+ 484:	3c cf       	rjmp	.-392    	; 0x2fe <main+0x12>
+				}
+				else{
+					if(delayMs(750))
+						state = LEFT;				
+				}
+			break;
+ 486:	00 00       	nop
+ 488:	3a cf       	rjmp	.-396    	; 0x2fe <main+0x12>
+					state = STATEAVARII;
+				if(!readInput(SEM_RIGHT))
+					state = NEUTRU;
+				if(delayMs(750))
+					state = RIGHTOFF;
+			break;
+ 48a:	00 00       	nop
+ 48c:	38 cf       	rjmp	.-400    	; 0x2fe <main+0x12>
+				}
+				else{
+					if(delayMs(750))
+						state = RIGHT;				
+				}
+			break;
+ 48e:	00 00       	nop
+ 490:	36 cf       	rjmp	.-404    	; 0x2fe <main+0x12>
+				writeCom(COM_RIGHT,1);
+				if(!readInput(AVARII))
+				 state = NEUTRU;
+				if(delayMs(750))
+					state = AVARIIOFF;
+			break;
+ 492:	00 00       	nop
+ 494:	34 cf       	rjmp	.-408    	; 0x2fe <main+0x12>
+			case AVARIIOFF:
+				writeCom(COM_LEFT,0);
+				writeCom(COM_RIGHT,0);
+				if(delayMs(750))
+					state = STATEAVARII;
+			break;
+ 496:	00 00       	nop
+		} 
+    }
+ 498:	32 cf       	rjmp	.-412    	; 0x2fe <main+0x12>
+
+Disassembly of section .text.MA_Init_IO:
+
+000007e8 <MA_Init_IO>:
+**  Returns:
+**      None
+**
+**---------------------------------------------------------------------------
+*/
+{
+ 7e8:	cf 93       	push	r28
+ 7ea:	df 93       	push	r29
+ 7ec:	cd b7       	in	r28, 0x3d	; 61
+ 7ee:	de b7       	in	r29, 0x3e	; 62
+    /*--- Handle user code on function entry ---*/
+    //_INIT_IO;
+        
+    /*--- Initialise registers ---*/
+    DDRB     = MA_DDRB_IO;
+ 7f0:	87 e3       	ldi	r24, 0x37	; 55
+ 7f2:	90 e0       	ldi	r25, 0x00	; 0
+ 7f4:	23 e0       	ldi	r18, 0x03	; 3
+ 7f6:	fc 01       	movw	r30, r24
+ 7f8:	20 83       	st	Z, r18
+    
+    /*--- Handle user code on function exit ---*/
+    //_INIT_IO;
+    
+} /* MA_Init_IO */
+ 7fa:	00 00       	nop
+ 7fc:	df 91       	pop	r29
+ 7fe:	cf 91       	pop	r28
+ 800:	08 95       	ret
+
+Disassembly of section .text.MA_ReadPort_IO:
+
+00000542 <MA_ReadPort_IO>:
+**      MA_ERROR    If an illegal port was given
+**      The read data otherwise.
+** 
+**---------------------------------------------------------------------------
+*/ 
+{
+ 542:	cf 93       	push	r28
+ 544:	df 93       	push	r29
+ 546:	00 d0       	rcall	.+0      	; 0x548 <MA_ReadPort_IO+0x6>
+ 548:	cd b7       	in	r28, 0x3d	; 61
+ 54a:	de b7       	in	r29, 0x3e	; 62
+ 54c:	8a 83       	std	Y+2, r24	; 0x02
+
+    /*--- Handle user code on function entry ---*/
+    //_READPORT_IO;
+
+    /*--- Read port ---*/
+    switch( Port )
+ 54e:	8a 81       	ldd	r24, Y+2	; 0x02
+ 550:	88 2f       	mov	r24, r24
+ 552:	90 e0       	ldi	r25, 0x00	; 0
+ 554:	09 2e       	mov	r0, r25
+ 556:	00 0c       	add	r0, r0
+ 558:	aa 0b       	sbc	r26, r26
+ 55a:	bb 0b       	sbc	r27, r27
+ 55c:	4a e0       	ldi	r20, 0x0A	; 10
+ 55e:	50 e0       	ldi	r21, 0x00	; 0
+ 560:	26 e0       	ldi	r18, 0x06	; 6
+ 562:	30 e0       	ldi	r19, 0x00	; 0
+ 564:	84 1b       	sub	r24, r20
+ 566:	95 0b       	sbc	r25, r21
+ 568:	28 17       	cp	r18, r24
+ 56a:	39 07       	cpc	r19, r25
+ 56c:	78 f1       	brcs	.+94     	; 0x5cc <MA_ReadPort_IO+0x8a>
+ 56e:	83 5b       	subi	r24, 0xB3	; 179
+ 570:	9f 4f       	sbci	r25, 0xFF	; 255
+ 572:	fc 01       	movw	r30, r24
+ 574:	0c 94 0c 04 	jmp	0x818	; 0x818 <__tablejump2__>
+    {
+    case MA_PORTA:  
+        /*--- Port A ---*/ 
+        Data = PINA;
+ 578:	89 e3       	ldi	r24, 0x39	; 57
+ 57a:	90 e0       	ldi	r25, 0x00	; 0
+ 57c:	fc 01       	movw	r30, r24
+ 57e:	80 81       	ld	r24, Z
+ 580:	89 83       	std	Y+1, r24	; 0x01
+        break;
+ 582:	26 c0       	rjmp	.+76     	; 0x5d0 <MA_ReadPort_IO+0x8e>
+    
+    case MA_PORTB:  
+        /*--- Port B ---*/ 
+        Data = PINB;
+ 584:	86 e3       	ldi	r24, 0x36	; 54
+ 586:	90 e0       	ldi	r25, 0x00	; 0
+ 588:	fc 01       	movw	r30, r24
+ 58a:	80 81       	ld	r24, Z
+ 58c:	89 83       	std	Y+1, r24	; 0x01
+        break;
+ 58e:	20 c0       	rjmp	.+64     	; 0x5d0 <MA_ReadPort_IO+0x8e>
+    
+    case MA_PORTC:  
+        /*--- Port C ---*/ 
+        Data = PINC;
+ 590:	83 e3       	ldi	r24, 0x33	; 51
+ 592:	90 e0       	ldi	r25, 0x00	; 0
+ 594:	fc 01       	movw	r30, r24
+ 596:	80 81       	ld	r24, Z
+ 598:	89 83       	std	Y+1, r24	; 0x01
+        break;
+ 59a:	1a c0       	rjmp	.+52     	; 0x5d0 <MA_ReadPort_IO+0x8e>
+    
+    case MA_PORTD:  
+        /*--- Port D ---*/ 
+        Data = PIND;
+ 59c:	80 e3       	ldi	r24, 0x30	; 48
+ 59e:	90 e0       	ldi	r25, 0x00	; 0
+ 5a0:	fc 01       	movw	r30, r24
+ 5a2:	80 81       	ld	r24, Z
+ 5a4:	89 83       	std	Y+1, r24	; 0x01
+        break;
+ 5a6:	14 c0       	rjmp	.+40     	; 0x5d0 <MA_ReadPort_IO+0x8e>
+    
+    case MA_PORTE:  
+        /*--- Port E ---*/ 
+        Data = PINE;
+ 5a8:	81 e2       	ldi	r24, 0x21	; 33
+ 5aa:	90 e0       	ldi	r25, 0x00	; 0
+ 5ac:	fc 01       	movw	r30, r24
+ 5ae:	80 81       	ld	r24, Z
+ 5b0:	89 83       	std	Y+1, r24	; 0x01
+        break;
+ 5b2:	0e c0       	rjmp	.+28     	; 0x5d0 <MA_ReadPort_IO+0x8e>
+    
+    case MA_PORTF:  
+        /*--- Port F ---*/ 
+        Data = PINF;
+ 5b4:	80 e2       	ldi	r24, 0x20	; 32
+ 5b6:	90 e0       	ldi	r25, 0x00	; 0
+ 5b8:	fc 01       	movw	r30, r24
+ 5ba:	80 81       	ld	r24, Z
+ 5bc:	89 83       	std	Y+1, r24	; 0x01
+        break;
+ 5be:	08 c0       	rjmp	.+16     	; 0x5d0 <MA_ReadPort_IO+0x8e>
+    
+    case MA_PORTG:  
+        /*--- Port G ---*/ 
+        Data = PING;
+ 5c0:	83 e6       	ldi	r24, 0x63	; 99
+ 5c2:	90 e0       	ldi	r25, 0x00	; 0
+ 5c4:	fc 01       	movw	r30, r24
+ 5c6:	80 81       	ld	r24, Z
+ 5c8:	89 83       	std	Y+1, r24	; 0x01
+        break;
+ 5ca:	02 c0       	rjmp	.+4      	; 0x5d0 <MA_ReadPort_IO+0x8e>
+    default:  
+        /*--- Handle user code on function exit ---*/
+        //_READPORT_IO;
+
+        /*--- Illegal port ---*/
+        return MA_ERROR;
+ 5cc:	8f ef       	ldi	r24, 0xFF	; 255
+ 5ce:	01 c0       	rjmp	.+2      	; 0x5d2 <MA_ReadPort_IO+0x90>
+
+    /*--- Handle user code on function exit ---*/
+    //_READPORT_IO;
+
+    /*--- Return read port value ---*/
+    return Data;
+ 5d0:	89 81       	ldd	r24, Y+1	; 0x01
+
+}   /* MA_ReadPort_IO */
+ 5d2:	0f 90       	pop	r0
+ 5d4:	0f 90       	pop	r0
+ 5d6:	df 91       	pop	r29
+ 5d8:	cf 91       	pop	r28
+ 5da:	08 95       	ret
+
+Disassembly of section .text.MA_WritePort_IO:
+
+00000114 <MA_WritePort_IO>:
+    /*--- Handle user code on function exit ---*/
+    //_SETPORTOUT_IO;
+
+    return MA_OK; 
+        
+}  /* MA_SetPortOut_IO */
+ 114:	cf 93       	push	r28
+ 116:	df 93       	push	r29
+ 118:	00 d0       	rcall	.+0      	; 0x11a <MA_WritePort_IO+0x6>
+ 11a:	0f 92       	push	r0
+ 11c:	cd b7       	in	r28, 0x3d	; 61
+ 11e:	de b7       	in	r29, 0x3e	; 62
+ 120:	89 83       	std	Y+1, r24	; 0x01
+ 122:	6a 83       	std	Y+2, r22	; 0x02
+ 124:	4b 83       	std	Y+3, r20	; 0x03
+ 126:	89 81       	ldd	r24, Y+1	; 0x01
+ 128:	88 2f       	mov	r24, r24
+ 12a:	90 e0       	ldi	r25, 0x00	; 0
+ 12c:	09 2e       	mov	r0, r25
+ 12e:	00 0c       	add	r0, r0
+ 130:	aa 0b       	sbc	r26, r26
+ 132:	bb 0b       	sbc	r27, r27
+ 134:	4a e0       	ldi	r20, 0x0A	; 10
+ 136:	50 e0       	ldi	r21, 0x00	; 0
+ 138:	26 e0       	ldi	r18, 0x06	; 6
+ 13a:	30 e0       	ldi	r19, 0x00	; 0
+ 13c:	84 1b       	sub	r24, r20
+ 13e:	95 0b       	sbc	r25, r21
+ 140:	28 17       	cp	r18, r24
+ 142:	39 07       	cpc	r19, r25
+ 144:	08 f4       	brcc	.+2      	; 0x148 <MA_WritePort_IO+0x34>
+ 146:	c9 c0       	rjmp	.+402    	; 0x2da <MA_WritePort_IO+0x1c6>
+ 148:	8c 5a       	subi	r24, 0xAC	; 172
+ 14a:	9f 4f       	sbci	r25, 0xFF	; 255
+ 14c:	fc 01       	movw	r30, r24
+ 14e:	0c 94 0c 04 	jmp	0x818	; 0x818 <__tablejump2__>
+ 152:	8b e3       	ldi	r24, 0x3B	; 59
+ 154:	90 e0       	ldi	r25, 0x00	; 0
+ 156:	2b e3       	ldi	r18, 0x3B	; 59
+ 158:	30 e0       	ldi	r19, 0x00	; 0
+ 15a:	f9 01       	movw	r30, r18
+ 15c:	20 81       	ld	r18, Z
+ 15e:	42 2f       	mov	r20, r18
+ 160:	2b 81       	ldd	r18, Y+3	; 0x03
+ 162:	32 2f       	mov	r19, r18
+ 164:	30 95       	com	r19
+ 166:	2a 81       	ldd	r18, Y+2	; 0x02
+ 168:	23 2b       	or	r18, r19
+ 16a:	24 23       	and	r18, r20
+ 16c:	fc 01       	movw	r30, r24
+ 16e:	20 83       	st	Z, r18
+ 170:	8b e3       	ldi	r24, 0x3B	; 59
+ 172:	90 e0       	ldi	r25, 0x00	; 0
+ 174:	2b e3       	ldi	r18, 0x3B	; 59
+ 176:	30 e0       	ldi	r19, 0x00	; 0
+ 178:	f9 01       	movw	r30, r18
+ 17a:	30 81       	ld	r19, Z
+ 17c:	4a 81       	ldd	r20, Y+2	; 0x02
+ 17e:	2b 81       	ldd	r18, Y+3	; 0x03
+ 180:	24 23       	and	r18, r20
+ 182:	23 2b       	or	r18, r19
+ 184:	fc 01       	movw	r30, r24
+ 186:	20 83       	st	Z, r18
+ 188:	aa c0       	rjmp	.+340    	; 0x2de <MA_WritePort_IO+0x1ca>
+ 18a:	88 e3       	ldi	r24, 0x38	; 56
+ 18c:	90 e0       	ldi	r25, 0x00	; 0
+ 18e:	28 e3       	ldi	r18, 0x38	; 56
+ 190:	30 e0       	ldi	r19, 0x00	; 0
+ 192:	f9 01       	movw	r30, r18
+ 194:	20 81       	ld	r18, Z
+ 196:	42 2f       	mov	r20, r18
+ 198:	2b 81       	ldd	r18, Y+3	; 0x03
+ 19a:	32 2f       	mov	r19, r18
+ 19c:	30 95       	com	r19
+ 19e:	2a 81       	ldd	r18, Y+2	; 0x02
+ 1a0:	23 2b       	or	r18, r19
+ 1a2:	24 23       	and	r18, r20
+ 1a4:	fc 01       	movw	r30, r24
+ 1a6:	20 83       	st	Z, r18
+ 1a8:	88 e3       	ldi	r24, 0x38	; 56
+ 1aa:	90 e0       	ldi	r25, 0x00	; 0
+ 1ac:	28 e3       	ldi	r18, 0x38	; 56
+ 1ae:	30 e0       	ldi	r19, 0x00	; 0
+ 1b0:	f9 01       	movw	r30, r18
+ 1b2:	30 81       	ld	r19, Z
+ 1b4:	4a 81       	ldd	r20, Y+2	; 0x02
+ 1b6:	2b 81       	ldd	r18, Y+3	; 0x03
+ 1b8:	24 23       	and	r18, r20
+ 1ba:	23 2b       	or	r18, r19
+ 1bc:	fc 01       	movw	r30, r24
+ 1be:	20 83       	st	Z, r18
+ 1c0:	8e c0       	rjmp	.+284    	; 0x2de <MA_WritePort_IO+0x1ca>
+ 1c2:	85 e3       	ldi	r24, 0x35	; 53
+ 1c4:	90 e0       	ldi	r25, 0x00	; 0
+ 1c6:	25 e3       	ldi	r18, 0x35	; 53
+ 1c8:	30 e0       	ldi	r19, 0x00	; 0
+ 1ca:	f9 01       	movw	r30, r18
+ 1cc:	20 81       	ld	r18, Z
+ 1ce:	42 2f       	mov	r20, r18
+ 1d0:	2b 81       	ldd	r18, Y+3	; 0x03
+ 1d2:	32 2f       	mov	r19, r18
+ 1d4:	30 95       	com	r19
+ 1d6:	2a 81       	ldd	r18, Y+2	; 0x02
+ 1d8:	23 2b       	or	r18, r19
+ 1da:	24 23       	and	r18, r20
+ 1dc:	fc 01       	movw	r30, r24
+ 1de:	20 83       	st	Z, r18
+ 1e0:	85 e3       	ldi	r24, 0x35	; 53
+ 1e2:	90 e0       	ldi	r25, 0x00	; 0
+ 1e4:	25 e3       	ldi	r18, 0x35	; 53
+ 1e6:	30 e0       	ldi	r19, 0x00	; 0
+ 1e8:	f9 01       	movw	r30, r18
+ 1ea:	30 81       	ld	r19, Z
+ 1ec:	4a 81       	ldd	r20, Y+2	; 0x02
+ 1ee:	2b 81       	ldd	r18, Y+3	; 0x03
+ 1f0:	24 23       	and	r18, r20
+ 1f2:	23 2b       	or	r18, r19
+ 1f4:	fc 01       	movw	r30, r24
+ 1f6:	20 83       	st	Z, r18
+ 1f8:	72 c0       	rjmp	.+228    	; 0x2de <MA_WritePort_IO+0x1ca>
+ 1fa:	82 e3       	ldi	r24, 0x32	; 50
+ 1fc:	90 e0       	ldi	r25, 0x00	; 0
+ 1fe:	22 e3       	ldi	r18, 0x32	; 50
+ 200:	30 e0       	ldi	r19, 0x00	; 0
+ 202:	f9 01       	movw	r30, r18
+ 204:	20 81       	ld	r18, Z
+ 206:	42 2f       	mov	r20, r18
+ 208:	2b 81       	ldd	r18, Y+3	; 0x03
+ 20a:	32 2f       	mov	r19, r18
+ 20c:	30 95       	com	r19
+ 20e:	2a 81       	ldd	r18, Y+2	; 0x02
+ 210:	23 2b       	or	r18, r19
+ 212:	24 23       	and	r18, r20
+ 214:	fc 01       	movw	r30, r24
+ 216:	20 83       	st	Z, r18
+ 218:	82 e3       	ldi	r24, 0x32	; 50
+ 21a:	90 e0       	ldi	r25, 0x00	; 0
+ 21c:	22 e3       	ldi	r18, 0x32	; 50
+ 21e:	30 e0       	ldi	r19, 0x00	; 0
+ 220:	f9 01       	movw	r30, r18
+ 222:	30 81       	ld	r19, Z
+ 224:	4a 81       	ldd	r20, Y+2	; 0x02
+ 226:	2b 81       	ldd	r18, Y+3	; 0x03
+ 228:	24 23       	and	r18, r20
+ 22a:	23 2b       	or	r18, r19
+ 22c:	fc 01       	movw	r30, r24
+ 22e:	20 83       	st	Z, r18
+ 230:	56 c0       	rjmp	.+172    	; 0x2de <MA_WritePort_IO+0x1ca>
+ 232:	83 e2       	ldi	r24, 0x23	; 35
+ 234:	90 e0       	ldi	r25, 0x00	; 0
+ 236:	23 e2       	ldi	r18, 0x23	; 35
+ 238:	30 e0       	ldi	r19, 0x00	; 0
+ 23a:	f9 01       	movw	r30, r18
+ 23c:	20 81       	ld	r18, Z
+ 23e:	42 2f       	mov	r20, r18
+ 240:	2b 81       	ldd	r18, Y+3	; 0x03
+ 242:	32 2f       	mov	r19, r18
+ 244:	30 95       	com	r19
+ 246:	2a 81       	ldd	r18, Y+2	; 0x02
+ 248:	23 2b       	or	r18, r19
+ 24a:	24 23       	and	r18, r20
+ 24c:	fc 01       	movw	r30, r24
+ 24e:	20 83       	st	Z, r18
+ 250:	83 e2       	ldi	r24, 0x23	; 35
+ 252:	90 e0       	ldi	r25, 0x00	; 0
+ 254:	23 e2       	ldi	r18, 0x23	; 35
+ 256:	30 e0       	ldi	r19, 0x00	; 0
+ 258:	f9 01       	movw	r30, r18
+ 25a:	30 81       	ld	r19, Z
+ 25c:	4a 81       	ldd	r20, Y+2	; 0x02
+ 25e:	2b 81       	ldd	r18, Y+3	; 0x03
+ 260:	24 23       	and	r18, r20
+ 262:	23 2b       	or	r18, r19
+ 264:	fc 01       	movw	r30, r24
+ 266:	20 83       	st	Z, r18
+ 268:	3a c0       	rjmp	.+116    	; 0x2de <MA_WritePort_IO+0x1ca>
+ 26a:	82 e6       	ldi	r24, 0x62	; 98
+ 26c:	90 e0       	ldi	r25, 0x00	; 0
+ 26e:	22 e6       	ldi	r18, 0x62	; 98
+ 270:	30 e0       	ldi	r19, 0x00	; 0
+ 272:	f9 01       	movw	r30, r18
+ 274:	20 81       	ld	r18, Z
+ 276:	42 2f       	mov	r20, r18
+ 278:	2b 81       	ldd	r18, Y+3	; 0x03
+ 27a:	32 2f       	mov	r19, r18
+ 27c:	30 95       	com	r19
+ 27e:	2a 81       	ldd	r18, Y+2	; 0x02
+ 280:	23 2b       	or	r18, r19
+ 282:	24 23       	and	r18, r20
+ 284:	fc 01       	movw	r30, r24
+ 286:	20 83       	st	Z, r18
+ 288:	82 e6       	ldi	r24, 0x62	; 98
+ 28a:	90 e0       	ldi	r25, 0x00	; 0
+ 28c:	22 e6       	ldi	r18, 0x62	; 98
+ 28e:	30 e0       	ldi	r19, 0x00	; 0
+ 290:	f9 01       	movw	r30, r18
+ 292:	30 81       	ld	r19, Z
+ 294:	4a 81       	ldd	r20, Y+2	; 0x02
+ 296:	2b 81       	ldd	r18, Y+3	; 0x03
+ 298:	24 23       	and	r18, r20
+ 29a:	23 2b       	or	r18, r19
+ 29c:	fc 01       	movw	r30, r24
+ 29e:	20 83       	st	Z, r18
+ 2a0:	1e c0       	rjmp	.+60     	; 0x2de <MA_WritePort_IO+0x1ca>
+ 2a2:	85 e6       	ldi	r24, 0x65	; 101
+ 2a4:	90 e0       	ldi	r25, 0x00	; 0
+ 2a6:	25 e6       	ldi	r18, 0x65	; 101
+ 2a8:	30 e0       	ldi	r19, 0x00	; 0
+ 2aa:	f9 01       	movw	r30, r18
+ 2ac:	20 81       	ld	r18, Z
+ 2ae:	42 2f       	mov	r20, r18
+ 2b0:	2b 81       	ldd	r18, Y+3	; 0x03
+ 2b2:	32 2f       	mov	r19, r18
+ 2b4:	30 95       	com	r19
+ 2b6:	2a 81       	ldd	r18, Y+2	; 0x02
+ 2b8:	23 2b       	or	r18, r19
+ 2ba:	24 23       	and	r18, r20
+ 2bc:	fc 01       	movw	r30, r24
+ 2be:	20 83       	st	Z, r18
+ 2c0:	85 e6       	ldi	r24, 0x65	; 101
+ 2c2:	90 e0       	ldi	r25, 0x00	; 0
+ 2c4:	25 e6       	ldi	r18, 0x65	; 101
+ 2c6:	30 e0       	ldi	r19, 0x00	; 0
+ 2c8:	f9 01       	movw	r30, r18
+ 2ca:	30 81       	ld	r19, Z
+ 2cc:	4a 81       	ldd	r20, Y+2	; 0x02
+ 2ce:	2b 81       	ldd	r18, Y+3	; 0x03
+ 2d0:	24 23       	and	r18, r20
+ 2d2:	23 2b       	or	r18, r19
+ 2d4:	fc 01       	movw	r30, r24
+ 2d6:	20 83       	st	Z, r18
+ 2d8:	02 c0       	rjmp	.+4      	; 0x2de <MA_WritePort_IO+0x1ca>
+ 2da:	8f ef       	ldi	r24, 0xFF	; 255
+ 2dc:	01 c0       	rjmp	.+2      	; 0x2e0 <MA_WritePort_IO+0x1cc>
+ 2de:	81 e0       	ldi	r24, 0x01	; 1
+ 2e0:	0f 90       	pop	r0
+ 2e2:	0f 90       	pop	r0
+ 2e4:	0f 90       	pop	r0
+ 2e6:	df 91       	pop	r29
+ 2e8:	cf 91       	pop	r28
+ 2ea:	08 95       	ret
+
+Disassembly of section .text.MA_Init_TMR:
+
+00000782 <MA_Init_TMR>:
+**  Returns:
+**      None
+**
+**---------------------------------------------------------------------------
+*/
+{
+ 782:	cf 93       	push	r28
+ 784:	df 93       	push	r29
+ 786:	cd b7       	in	r28, 0x3d	; 61
+ 788:	de b7       	in	r29, 0x3e	; 62
+    /*--- Handle user code on function entry ---*/
+    //_INIT_TMR;
+        
+    /*--- Initialise registers ---*/
+    TCCR0    = MA_TCCR0_TMR & ~0x07;
+ 78a:	83 e5       	ldi	r24, 0x53	; 83
+ 78c:	90 e0       	ldi	r25, 0x00	; 0
+ 78e:	fc 01       	movw	r30, r24
+ 790:	10 82       	st	Z, r1
+    TCCR1B   = MA_TCCR1B_TMR & ~0x07;
+ 792:	8e e4       	ldi	r24, 0x4E	; 78
+ 794:	90 e0       	ldi	r25, 0x00	; 0
+ 796:	fc 01       	movw	r30, r24
+ 798:	10 82       	st	Z, r1
+    TCCR2    = MA_TCCR2_TMR & ~0x07;
+ 79a:	85 e4       	ldi	r24, 0x45	; 69
+ 79c:	90 e0       	ldi	r25, 0x00	; 0
+ 79e:	fc 01       	movw	r30, r24
+ 7a0:	10 82       	st	Z, r1
+    TCCR3B   = MA_TCCR3B_TMR & ~0x07;
+ 7a2:	8a e8       	ldi	r24, 0x8A	; 138
+ 7a4:	90 e0       	ldi	r25, 0x00	; 0
+ 7a6:	fc 01       	movw	r30, r24
+ 7a8:	10 82       	st	Z, r1
+    TIMSK    = MA_TIMSK_TMR;
+ 7aa:	87 e5       	ldi	r24, 0x57	; 87
+ 7ac:	90 e0       	ldi	r25, 0x00	; 0
+ 7ae:	21 e0       	ldi	r18, 0x01	; 1
+ 7b0:	fc 01       	movw	r30, r24
+ 7b2:	20 83       	st	Z, r18
+    /*--- Configure pin usage ---*/
+                  
+    /*--- Handle user code on function exit ---*/
+    //_INIT_TMR;
+    
+} /* MA_Init_TMR */
+ 7b4:	00 00       	nop
+ 7b6:	df 91       	pop	r29
+ 7b8:	cf 91       	pop	r28
+ 7ba:	08 95       	ret
+
+Disassembly of section .text.MA_Start_TMR:
+
+0000049a <MA_Start_TMR>:
+    /*--- Handle user code on function exit ---*/
+    //_SETCOMPAREMATCH_TMR;
+    
+    return MA_OK;
+    
+} /* MA_SETCOMPAREMATCH_TMR */
+ 49a:	cf 93       	push	r28
+ 49c:	df 93       	push	r29
+ 49e:	00 d0       	rcall	.+0      	; 0x4a0 <MA_Start_TMR+0x6>
+ 4a0:	cd b7       	in	r28, 0x3d	; 61
+ 4a2:	de b7       	in	r29, 0x3e	; 62
+ 4a4:	89 83       	std	Y+1, r24	; 0x01
+ 4a6:	6a 83       	std	Y+2, r22	; 0x02
+ 4a8:	89 81       	ldd	r24, Y+1	; 0x01
+ 4aa:	88 2f       	mov	r24, r24
+ 4ac:	90 e0       	ldi	r25, 0x00	; 0
+ 4ae:	81 30       	cpi	r24, 0x01	; 1
+ 4b0:	91 05       	cpc	r25, r1
+ 4b2:	c9 f0       	breq	.+50     	; 0x4e6 <MA_Start_TMR+0x4c>
+ 4b4:	82 30       	cpi	r24, 0x02	; 2
+ 4b6:	91 05       	cpc	r25, r1
+ 4b8:	1c f4       	brge	.+6      	; 0x4c0 <MA_Start_TMR+0x26>
+ 4ba:	89 2b       	or	r24, r25
+ 4bc:	39 f0       	breq	.+14     	; 0x4cc <MA_Start_TMR+0x32>
+ 4be:	39 c0       	rjmp	.+114    	; 0x532 <MA_Start_TMR+0x98>
+ 4c0:	82 30       	cpi	r24, 0x02	; 2
+ 4c2:	91 05       	cpc	r25, r1
+ 4c4:	e9 f0       	breq	.+58     	; 0x500 <MA_Start_TMR+0x66>
+ 4c6:	03 97       	sbiw	r24, 0x03	; 3
+ 4c8:	39 f1       	breq	.+78     	; 0x518 <MA_Start_TMR+0x7e>
+ 4ca:	33 c0       	rjmp	.+102    	; 0x532 <MA_Start_TMR+0x98>
+ 4cc:	8a 81       	ldd	r24, Y+2	; 0x02
+ 4ce:	88 23       	and	r24, r24
+ 4d0:	21 f0       	breq	.+8      	; 0x4da <MA_Start_TMR+0x40>
+ 4d2:	82 e5       	ldi	r24, 0x52	; 82
+ 4d4:	90 e0       	ldi	r25, 0x00	; 0
+ 4d6:	fc 01       	movw	r30, r24
+ 4d8:	10 82       	st	Z, r1
+ 4da:	83 e5       	ldi	r24, 0x53	; 83
+ 4dc:	90 e0       	ldi	r25, 0x00	; 0
+ 4de:	25 e0       	ldi	r18, 0x05	; 5
+ 4e0:	fc 01       	movw	r30, r24
+ 4e2:	20 83       	st	Z, r18
+ 4e4:	28 c0       	rjmp	.+80     	; 0x536 <MA_Start_TMR+0x9c>
+ 4e6:	8a 81       	ldd	r24, Y+2	; 0x02
+ 4e8:	88 23       	and	r24, r24
+ 4ea:	29 f0       	breq	.+10     	; 0x4f6 <MA_Start_TMR+0x5c>
+ 4ec:	8c e4       	ldi	r24, 0x4C	; 76
+ 4ee:	90 e0       	ldi	r25, 0x00	; 0
+ 4f0:	fc 01       	movw	r30, r24
+ 4f2:	11 82       	std	Z+1, r1	; 0x01
+ 4f4:	10 82       	st	Z, r1
+ 4f6:	8e e4       	ldi	r24, 0x4E	; 78
+ 4f8:	90 e0       	ldi	r25, 0x00	; 0
+ 4fa:	fc 01       	movw	r30, r24
+ 4fc:	10 82       	st	Z, r1
+ 4fe:	1b c0       	rjmp	.+54     	; 0x536 <MA_Start_TMR+0x9c>
+ 500:	8a 81       	ldd	r24, Y+2	; 0x02
+ 502:	88 23       	and	r24, r24
+ 504:	21 f0       	breq	.+8      	; 0x50e <MA_Start_TMR+0x74>
+ 506:	84 e4       	ldi	r24, 0x44	; 68
+ 508:	90 e0       	ldi	r25, 0x00	; 0
+ 50a:	fc 01       	movw	r30, r24
+ 50c:	10 82       	st	Z, r1
+ 50e:	85 e4       	ldi	r24, 0x45	; 69
+ 510:	90 e0       	ldi	r25, 0x00	; 0
+ 512:	fc 01       	movw	r30, r24
+ 514:	10 82       	st	Z, r1
+ 516:	0f c0       	rjmp	.+30     	; 0x536 <MA_Start_TMR+0x9c>
+ 518:	8a 81       	ldd	r24, Y+2	; 0x02
+ 51a:	88 23       	and	r24, r24
+ 51c:	29 f0       	breq	.+10     	; 0x528 <MA_Start_TMR+0x8e>
+ 51e:	88 e8       	ldi	r24, 0x88	; 136
+ 520:	90 e0       	ldi	r25, 0x00	; 0
+ 522:	fc 01       	movw	r30, r24
+ 524:	11 82       	std	Z+1, r1	; 0x01
+ 526:	10 82       	st	Z, r1
+ 528:	8a e8       	ldi	r24, 0x8A	; 138
+ 52a:	90 e0       	ldi	r25, 0x00	; 0
+ 52c:	fc 01       	movw	r30, r24
+ 52e:	10 82       	st	Z, r1
+ 530:	02 c0       	rjmp	.+4      	; 0x536 <MA_Start_TMR+0x9c>
+ 532:	8f ef       	ldi	r24, 0xFF	; 255
+ 534:	01 c0       	rjmp	.+2      	; 0x538 <MA_Start_TMR+0x9e>
+ 536:	81 e0       	ldi	r24, 0x01	; 1
+ 538:	0f 90       	pop	r0
+ 53a:	0f 90       	pop	r0
+ 53c:	df 91       	pop	r29
+ 53e:	cf 91       	pop	r28
+ 540:	08 95       	ret
+
+Disassembly of section .text.__vector_16:
+
+000006d0 <__vector_16>:
+**  Returns:
+**      None
+**
+**---------------------------------------------------------------------------
+*/
+{
+ 6d0:	1f 92       	push	r1
+ 6d2:	0f 92       	push	r0
+ 6d4:	0f b6       	in	r0, 0x3f	; 63
+ 6d6:	0f 92       	push	r0
+ 6d8:	11 24       	eor	r1, r1
+ 6da:	0b b6       	in	r0, 0x3b	; 59
+ 6dc:	0f 92       	push	r0
+ 6de:	2f 93       	push	r18
+ 6e0:	8f 93       	push	r24
+ 6e2:	9f 93       	push	r25
+ 6e4:	ef 93       	push	r30
+ 6e6:	ff 93       	push	r31
+ 6e8:	cf 93       	push	r28
+ 6ea:	df 93       	push	r29
+ 6ec:	cd b7       	in	r28, 0x3d	; 61
+ 6ee:	de b7       	in	r29, 0x3e	; 62
+	TCNT0 = 256 - 125;
+ 6f0:	82 e5       	ldi	r24, 0x52	; 82
+ 6f2:	90 e0       	ldi	r25, 0x00	; 0
+ 6f4:	23 e8       	ldi	r18, 0x83	; 131
+ 6f6:	fc 01       	movw	r30, r24
+ 6f8:	20 83       	st	Z, r18
+	
+	if(contorMs)
+ 6fa:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+ 6fe:	90 91 01 01 	lds	r25, 0x0101	; 0x800101 <__DATA_REGION_ORIGIN__+0x1>
+ 702:	89 2b       	or	r24, r25
+ 704:	49 f0       	breq	.+18     	; 0x718 <__vector_16+0x48>
+		contorMs--;
+ 706:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <__DATA_REGION_ORIGIN__>
+ 70a:	90 91 01 01 	lds	r25, 0x0101	; 0x800101 <__DATA_REGION_ORIGIN__+0x1>
+ 70e:	01 97       	sbiw	r24, 0x01	; 1
+ 710:	90 93 01 01 	sts	0x0101, r25	; 0x800101 <__DATA_REGION_ORIGIN__+0x1>
+ 714:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <__DATA_REGION_ORIGIN__>
+	
+ 
+} /* MA_IntHandler_OVF0_TMR */
+ 718:	00 00       	nop
+ 71a:	df 91       	pop	r29
+ 71c:	cf 91       	pop	r28
+ 71e:	ff 91       	pop	r31
+ 720:	ef 91       	pop	r30
+ 722:	9f 91       	pop	r25
+ 724:	8f 91       	pop	r24
+ 726:	2f 91       	pop	r18
+ 728:	0f 90       	pop	r0
+ 72a:	0b be       	out	0x3b, r0	; 59
+ 72c:	0f 90       	pop	r0
+ 72e:	0f be       	out	0x3f, r0	; 63
+ 730:	0f 90       	pop	r0
+ 732:	1f 90       	pop	r1
+ 734:	18 95       	reti
+
+Disassembly of section .text.libgcc:
+
+00000818 <__tablejump2__>:
+ 818:	ee 0f       	add	r30, r30
+ 81a:	ff 1f       	adc	r31, r31
+ 81c:	00 24       	eor	r0, r0
+ 81e:	00 1c       	adc	r0, r0
+ 820:	0b be       	out	0x3b, r0	; 59
+ 822:	07 90       	elpm	r0, Z+
+ 824:	f6 91       	elpm	r31, Z
+ 826:	e0 2d       	mov	r30, r0
+ 828:	09 94       	ijmp
+
+Disassembly of section .text.__dummy_fini:
+
+00000832 <_fini>:
+ 832:	08 95       	ret
+
+Disassembly of section .text.__dummy_funcs_on_exit:
+
+00000834 <__funcs_on_exit>:
+ 834:	08 95       	ret
+
+Disassembly of section .text.__dummy_simulator_exit:
+
+00000836 <__simulator_exit>:
+ 836:	08 95       	ret
+
+Disassembly of section .text.exit:
+
+00000802 <exit>:
+ 802:	ec 01       	movw	r28, r24
+ 804:	0e 94 1a 04 	call	0x834	; 0x834 <__funcs_on_exit>
+ 808:	0e 94 19 04 	call	0x832	; 0x832 <_fini>
+ 80c:	ce 01       	movw	r24, r28
+ 80e:	0e 94 1b 04 	call	0x836	; 0x836 <__simulator_exit>
+ 812:	ce 01       	movw	r24, r28
+ 814:	0e 94 17 04 	call	0x82e	; 0x82e <_Exit>
+
+Disassembly of section .text._Exit:
+
+0000082e <_Exit>:
+ 82e:	0e 94 88 00 	call	0x110	; 0x110 <_exit>
