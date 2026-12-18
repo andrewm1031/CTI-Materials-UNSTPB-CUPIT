@@ -1,0 +1,51 @@
+PImage img1,img2;
+int w,h;
+// float[] k={0.1111,0.1111,0.1111,0.1111,0.1111,0.1111,0.1111,0.1111,0.1111}; - blur
+ // float[] k={0,-1,0,-1,5,-1,0,-1,0};// - netezire
+// float[] k={0,0,0,0,0.5,0,0,0,0}; - reducere luminozitate
+// float[] k={0,0,0,0,1.5,0,0,0,0}; - crestere luminozitate
+// float[] k={0,0,0,0,1,0,0,0,0}; - identitate
+//   float[] k={0,1,0,1,-4,1,0,1,0}; //-laplacian
+//   float[] k={-1, -2, -1, 0, 0,0, 1,2,1};
+//    float[] k={-1,0,1,-2,0,2,-1,0,1};
+    float[] k={1,0,-1,2,0,-2,1,0,-1};
+
+void settings(){
+  img1=loadImage("fotbal.png");
+  img2=img1.copy();
+  w=img1.width;
+  h=img1.height;
+  size(2*w,h);
+}
+
+void setup(){
+  for(int y=0; y<h; y++){
+     for(int x=0; x<w; x++) {
+        img1.set(x,y,color(brightness(img1.get(x,y)))); 
+        img2.set(x,y,color(brightness(img1.get(x,y)))); 
+     }
+  }    
+}
+
+void draw(){    
+  image(img1, 0, 0);
+  image(img2, w, 0); 
+}
+
+
+void mousePressed(){
+   for(int y=1; y<h-1; y++){
+     for(int x=1; x<w-1; x++) {
+        float newValue=0;
+        newValue=k[0]*brightness(img1.get(x-1,y-1))+k[1]*brightness(img1.get(x,y-1))+k[2]*brightness(img1.get(x+1,y-1))+k[3]*brightness(img1.get(x-1,y))+k[4]*brightness(img1.get(x,y))+k[5]*brightness(img1.get(x+1,y))+k[6]*brightness(img1.get(x-1,y+1))+k[7]*brightness(img1.get(x,y+1))+k[8]*brightness(img1.get(x+1,y+1));
+        if(newValue>255) newValue=255;
+        if(newValue<0) newValue=0;
+        img2.set(x,y,color((int) round(newValue))); 
+     }
+  }  
+}
+
+void keyPressed(){
+  
+ if(key==' ') img2=img1.copy(); 
+}

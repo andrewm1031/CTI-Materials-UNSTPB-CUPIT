@@ -1,0 +1,75 @@
+PImage img, img0;
+int loc;
+
+void settings(){
+  
+  img=loadImage("pisica.png");
+  //img.resize(img.width/2,img.height/2);
+  size(img.width,img.height); 
+  
+}
+
+void setup(){
+  //img.filter(THRESHOLD, 0.1);
+  img0=img.copy();
+  loc=0;
+}
+
+void draw(){
+  
+  image(img,0,0);
+
+}
+
+void mouseDragged(){
+  for(int i=-40; i<40; i++)
+    for(int j=-40;j<40; j++) {
+        img.set(mouseX+i,mouseY+j,color((int) brightness(img.get(mouseX+i,mouseY+j))));
+    }
+}
+
+void keyPressed(){
+   if(key==' ')  img=img0.copy();
+   if(key=='r'){
+     for(int loc=0; loc<img.pixels.length; loc+=1){
+        color c=img.pixels[loc];//color(255,255,0);
+        float r=red(c);
+        float g=green(c);
+        float b=blue(c);
+        img.pixels[loc]=color(r+1,g-1,b-1);
+     }
+   }
+   if(key=='g'){
+       for(int loc=0; loc<img.pixels.length; loc+=1){
+        color c=img.pixels[loc];//color(255,255,0);
+        float r=red(c);
+        float g=green(c);
+        float b=blue(c);
+        img.pixels[loc]=color(r-1,g+1,b-1);
+       }
+   }  
+   if(key=='b'){
+       for(int loc=0; loc<img.pixels.length; loc+=1){
+        color c=img.pixels[loc];//color(255,255,0);
+        float r=red(c);
+        float g=green(c);
+        float b=blue(c);
+        img.pixels[loc]=color(r-1,g-1,b+1);
+       }
+   } 
+   if(key=='z'){
+       for(int loc=0; loc<img.pixels.length/2; loc+=1){
+        img.pixels[img.pixels.length-loc-1]=img.pixels[loc];
+       }
+   }  
+   
+   if(key=='x'){
+     for(int j=0; j<img.height;j++)
+      for(int i=0; i<img.width/2;i++) {
+         img.set(img.width-1-i,j,img.get(i,j));
+      }
+   }
+   
+   img.updatePixels();
+   
+}

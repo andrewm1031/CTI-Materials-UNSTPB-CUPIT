@@ -1,0 +1,269 @@
+      PImage img;
+      PImage img2, img3;
+      int w,h;
+      int raza, razamax;
+      float[] raspuns=new float[2*w*h];
+      float[] raspunsi=new float[2*w*h];
+      int mod=0;
+      
+      void settings(){
+         img=loadImage("o.jpg");
+         w=img.width;
+         h=img.height;
+         while(w>600 || h>600) { w=w/2; h=h/2; }
+         img.resize(w,h);
+         size(w*2,h*2);
+         razamax=round(sqrt(w*w+h*h))/2;
+         raza=razamax;
+      }
+      
+      void setup(){
+        calculeaza();
+      }
+      
+      void draw(){
+        float[] modul=new float[w*h];
+        float[] faza=new float[w*h];
+        
+        float[] moduli=new float[w*h];
+ 
+         
+      
+         for(int i=0; i<w*h;i++){ 
+            modul[i]=raspuns[i];
+            faza[i]=raspuns[w*h+i];
+            moduli[i]=raspunsi[i];
+         } 
+         
+         PImage imgm=img.copy();
+         PImage imgf=img.copy();
+         PImage imgmi=img.copy();
+           
+         for(int v=0;v<h;v++){
+            for(int u=0;u<w;u++){              
+              imgm.set(u, v, color(round(modul[v*w+u])));
+              imgf.set(u, v, color(round(faza[v*w+u])));
+              imgmi.set(u, v, color(round(moduli[v*w+u])));
+            }
+         }
+       
+        
+           imgm=schimba(imgm);
+           imgf=schimba(imgf);
+         
+           img2=equalize(imgm);
+           img3=equalize(imgf);
+        
+                   
+        
+        
+        image(img,0,0);
+        image(img2,0,h);
+        image(img3,w,h);
+        image(imgmi,w,0);
+        fill(255);
+        rect(2,h,50,30);
+        fill(0);
+        text("FTJ : "+raza, 2, h+10);
+        text("mod : "+mod,2,h+25);
+        
+      }
+      
+      float[] DFT2(PImage intrare){
+        intrare.filter(GRAY);
+        int M=intrare.width;
+        int N=intrare.height;
+      
+        float[] rezult=new float[2*M*N];
+        float[] f=new float[M*N];
+        float[] Freal= new float[M*N];
+        float[] Fimag= new float[M*N];
+         for(int y=0;y<N;y++){
+                   for(int x=0;x<M;x++){
+                      f[y*M+x]=red(intrare.pixels[y*M+x]);
+                   }
+         }
+         
+         for(int v=0;v<N;v++){
+           for(int x=0; x<M;x++){
+             Freal[v*M+x]=0;
+             Fimag[v*M+x]=0;
+             for(int y=0;y<N;y++){
+               Freal[v*M+x]+=f[y*M+x]*cos(2*PI*v*y/(N+0.0));
+               Fimag[v*M+x]+=f[y*M+x]*sin(2*PI*v*y/(N+0.0));
+             }
+           }     
+         }
+         
+        for(int v=0;v<N;v++){
+            for(int u=0;u<M;u++){
+              float real=0;
+              float imag=0;
+              for(int x=0;x<M;x++){            
+                   real+=Freal[v*M+x]*cos(2*PI*u*x/(M+0.0))-Fimag[v*M+x]*sin(2*PI*u*x/(M+0.0));
+                   imag-=Fimag[v*M+x]*cos(2*PI*u*x/(M+0.0))+Freal[v*M+x]*sin(2*PI*u*x/(M+0.0));
+              }
+              rezult[v*M+u]=sqrt(real*real/(M*N*1.0)+imag*imag/(M*N*1.0));
+              
+              if(real>0) rezult[M*N+v*M+u]=atan(imag/real); else rezult[M*N+v*M+u]=PI+atan(imag/real);       
+              
+            }
+          
+         }
+         
+        return rezult;
+      }
+      
+      float[] DFT2i(float[] intrare){
+   
+         float[] rezult=new float[2*w*h];
+         
+  
+         
+        int M=w;
+        int N=h;
+      
+        float[] Freal= new float[M*N];
+        float[] Fimag= new float[M*N];
+         
+         
+         for(int v=0;v<N;v++){
+           for(int x=0; x<M;x++){
+             Freal[v*M+x]=0;
+             Fimag[v*M+x]=0;
+             for(int y=0;y<N;y++){
+               Freal[v*M+x]+=intrare[y*M+x]*cos(intrare[y*M+x+w*h]+2*PI*v*y/(N+0.0));
+               Fimag[v*M+x]+=intrare[y*M+x]*sin(intrare[y*M+x+w*h]+2*PI*v*y/(N+0.0));
+             }
+           }     
+         }
+         
+        for(int v=0;v<N;v++){
+            for(int u=0;u<M;u++){
+              float real=0;
+              float imag=0;
+              for(int x=0;x<M;x++){            
+                   real+=Freal[v*M+x]*cos(2*PI*u*x/(M+0.0))-Fimag[v*M+x]*sin(2*PI*u*x/(M+0.0));
+                   imag+=Fimag[v*M+x]*cos(2*PI*u*x/(M+0.0))+Freal[v*M+x]*sin(2*PI*u*x/(M+0.0));
+              }
+              rezult[v*M+u]=sqrt(real*real/(M*N*1.0)+imag*imag/(M*N*1.0));
+              
+              rezult[M*N+v*M+u]=atan(imag/real);        
+              
+            }
+          
+         }
+         
+        return rezult;
+      }
+      
+      
+      PImage equalize(PImage imgo){
+        PImage imgf=imgo.copy();
+        int[] hist = new int[256];
+        int[] histSum = new int[256];
+        
+      
+        for(int i=0; i<256; i++) hist[i]=0;
+        for(int i=0; i<w;i++)
+          for(int j=0; j<h; j++){
+              hist[round(brightness(imgo.get(i,j)))]++;
+          }
+        histSum[0]=0;
+        for(int i=1; i<256; i++) histSum[i]=histSum[i-1]+hist[i];
+        
+        for(int i=0;i<w;i++)
+          for(int j=0;j<h;j++) 
+              imgf.set(i,j,color(255*histSum[round(brightness(imgo.get(i,j)))]/((w*h-hist[0]))));
+        
+       return imgf;
+      } 
+      
+      void keyPressed(){
+         if(key=='o') {
+            noLoop();
+            img=null;
+            selectInput("Choose an image", "fileSelected");      
+         }
+         if(key=='a') {
+             if(raza<razamax) raza++;
+         }
+         if(key=='z') {
+             if(raza>0) raza--;
+         }
+         if(key=='c') {
+             calculeaza(); 
+         }
+         if(key=='m') if(mod<2) mod++; else mod=0;
+      }
+      
+      void fileSelected(File selection) {
+        if (selection == null) {
+          println("Window was closed or the user hit cancel.");
+        } else {
+          println("User selected " + selection.getAbsolutePath());
+          img=loadImage(selection.getAbsolutePath());
+          img.resize(w,h);
+          calculeaza();
+          loop();
+        }
+      }
+      
+      void calculeaza(){
+       
+         println("Asteapta");
+         
+         raspuns=DFT2(img);
+         
+         if(mod==0)
+           for(int j=0; j<h; j++)  
+             for(int i=0; i<w; i++) {
+                int dist1=round(sqrt(i*i+j*j));
+                int dist2=round(sqrt(i*i+(j-h)*(j-h)));
+                int dist3=round(sqrt((i-w)*(i-w)+j*j));
+                int dist4=round(sqrt((i-w)*(i-w)+(j-h)*(j-h)));
+                int dist=min(dist1,dist2,dist3);
+                dist=min(dist,dist4);
+                if(dist>=raza) raspuns[j*w+i]=0; 
+             }
+          if(mod==1)
+           for(int j=0; j<h; j++)  
+             for(int i=0; i<w; i++) {
+                int dist1=j;
+                int dist2=h-j;
+                int dist=min(dist1,dist2);
+                if(dist>=raza) raspuns[j*w+i]=0; 
+             }
+          if(mod==2)
+           for(int j=0; j<h; j++)  
+             for(int i=0; i<w; i++) {
+                int dist1=i;
+                int dist2=w-i;
+                int dist=min(dist1,dist2);
+                if(dist>=raza) raspuns[j*w+i]=0; 
+             }
+         
+         raspunsi=DFT2i(raspuns);
+         
+        
+         println("S-a afisat");
+         updatePixels();
+      }
+      
+      PImage schimba(PImage intrare){
+       PImage iesire=intrare.copy();
+       for(int j=0; j<h/2; j++)
+         for(int i=0; i<w/2; i++)
+           iesire.set(i,j,intrare.get(i+w/2, j+h/2));
+       for(int j=h/2; j<h; j++)
+         for(int i=0; i<w/2; i++)
+           iesire.set(i,j,intrare.get(i+w/2, j-h/2));
+       for(int j=0; j<h/2; j++)
+         for(int i=w/2; i<w; i++)
+           iesire.set(i,j,intrare.get(i-w/2, j+h/2));
+       for(int j=h/2; j<h; j++)
+         for(int i=w/2; i<w; i++)
+           iesire.set(i,j,intrare.get(i-w/2, j-h/2));
+       
+      return iesire;
+      }

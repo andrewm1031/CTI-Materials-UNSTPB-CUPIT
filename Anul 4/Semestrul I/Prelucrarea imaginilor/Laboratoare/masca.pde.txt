@@ -1,0 +1,44 @@
+PImage img1, img2, masca;
+int w1,w2;
+int h;
+int x1,x2;
+boolean showMask=false;
+
+void settings(){
+  img1=loadImage("zelensky.png");
+  img2=loadImage("nicusor.png");
+  w1=img1.width/2;
+  w2=img2.width/2;
+  h=img1.height/2;
+  img1.resize(w1,h);
+  img2.resize(w2,h);
+  size(w1+w2,h);
+  x1=w1;
+  masca=img2.copy();
+}
+
+void draw(){
+  for(int i=0; i<w2; i++){
+     for(int j=0; j<h; j++) {
+        if(i<x2-x1) masca.set(i,j,color(i*255/(x2-x1))); else masca.set(i,j, color(255));
+     }
+  }
+  img2.mask(masca);
+  background(0,0,0);
+  image(img1,0,0);
+  image(img2,x1,0);  
+  if(showMask) image(masca,x1,0);
+}
+
+void mousePressed(){
+ x1=mouseX;
+ x2=x1;
+}
+
+void keyPressed(){
+ if(key==' ') showMask=!showMask; 
+}
+
+void mouseDragged(){
+ x2=mouseX; 
+}

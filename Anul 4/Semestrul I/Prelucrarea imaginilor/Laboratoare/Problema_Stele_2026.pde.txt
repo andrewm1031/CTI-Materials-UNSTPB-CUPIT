@@ -1,0 +1,36 @@
+PImage img;
+int w,h;
+int prag=120;
+int nrStele=0;
+
+void settings(){
+  img=loadImage("steleBianca.jpeg");
+  w=img.width;
+  h=img.height;
+  size(w,h);
+
+}
+
+void setup(){
+
+}
+
+void draw(){
+  nrStele=0;
+  for(int y=0; y<h; y++){
+    for(int x=0; x<w; x++){
+      boolean semafor=true;
+      if(brightness(img.get(x,y-1))>prag) semafor=false;
+      if(brightness(img.get(x-1,y))>prag) semafor=false;
+      if(brightness(img.get(x,y))>prag && semafor==true) nrStele++;
+    }
+  }
+  image(img,0,0); 
+  textSize(50);
+  text("Numar de stele: "+nrStele+" care depasesc pragul de "+prag+" ("+prag*100/255+"%)",20,50);
+}
+
+void keyPressed(){
+ if(key=='a') prag+=10;
+ if(key=='z') prag-=10;
+}

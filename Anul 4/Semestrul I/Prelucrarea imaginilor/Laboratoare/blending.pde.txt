@@ -1,0 +1,31 @@
+PImage img1, img2, img0;
+int w1,w2,h1,h2;
+int k=0;
+int[] moduri={BLEND, ADD, SUBTRACT, DARKEST, LIGHTEST, DIFFERENCE, EXCLUSION, MULTIPLY, SCREEN, OVERLAY, HARD_LIGHT, SOFT_LIGHT, DODGE, BURN};
+
+void settings(){
+  img1=loadImage("poza1.jpg");
+  img2=loadImage("poza2.jpg");
+  img0=img1.copy();
+  w1=img1.width;
+  w2=img2.width;
+  h1=img1.height;
+  h2=img2.height;
+  size(w1,h1);
+}
+
+void draw(){
+
+  image(img1,0,0);
+  textSize(30);
+  fill(color(128));
+  text(k,10,30);
+}
+
+void mousePressed(){
+  k++;
+  if(k>13) k=0;
+  img1=img0.copy();
+  img1.blend(img2,0,0,w1,h1,0,0,w2,h2,moduri[k]);
+  
+}
