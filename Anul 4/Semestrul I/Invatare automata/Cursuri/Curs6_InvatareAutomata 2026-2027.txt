@@ -1,0 +1,233 @@
+CURS 6
+
+Dezvoltam o aplicatie cu un perceptron tot cu doua intrari ce  este capabil sa clasifice corect 
+nu doar 4 puncte (ca la functia AND) ci mult mai multe (1000).
+Aratam aici ca el are capacitatea de a generaliza. Nu doar de a invata niste exemple.
+
+Conditia ramane ca punctele sa fie liniar separabile.
+Punctele (x1,x2) care sunt deasupra liniei reprezinta clasa marcata la iesirea perceptronului 
+prin valoarea y=1. Restul punctelor (sub linie): clasa cu iesirea y=0.
+
+Cum facem rost de cele 1000 de puncte care sa fie liniar separabile ?
+       +
++  +      -   -
+        -
+       -
+  Avem o dreapta de ecuatie data . De la ea plecam.
+Alegem arbitrar : y=2x+1 : [0,10) -----> [1, 21)
+Generam x aleator in [0,10) si y tot aleator in [1,21).
+Vedem perechea generata aleator (x,y) unde se afla fata de aceasta dreapta: deasupra ei (yd=1) sau sub ea (yd=0)
+
+
+public class Main {
+
+	public static void main(String[] args) {
+		final int N=1000;//1000 de puncte
+		double xp[]=new double[N];//[0,10]
+		double yp[]=new double[N];//[1,21]
+		int clasaIesire[]=new int[N];//deasupra dreptei y=2x+1: clasa 1
+		//sub dreapta: clasa 0
+		//Math.random() --> [0,1)
+		for(int i=0;i<N;i++) {
+			xp[i]=10*Math.random();
+			yp[i]=1+20*Math.random();//[1,21]
+			if(yp[i]>2*xp[i]+1)clasaIesire[i]=1;
+			else clasaIesire[i]=0;
+		}
+		//algo perceptron:
+		double w1=2*Math.random()-1;//[-1,1)
+		double w2=2*Math.random()-1;//[-1,1)
+		double teta=Math.random();
+		double alfa=0.25;
+		int nrIteratii=0;
+		for(;;) {
+			boolean stop=true;
+			for(int i=0;i<N;i++) {
+				//pe intrari: xp[i], yp[i]
+				//Calcul iesire y:
+				int y;
+				if(xp[i]*w1+yp[i]*w2>=teta)y=1;
+				else y=0;
+				//int eroare=y-clasaIesire[i]; GRESIT!
+				int eroare=clasaIesire[i]-y;
+				double delta_w1=alfa*xp[i]*eroare;
+				double delta_w2=alfa*yp[i]*eroare;
+				double delta_teta=alfa*(-1)*eroare;
+				w1=w1+delta_w1;
+				w2=w2+delta_w2;
+				teta=teta+delta_teta;
+				if(delta_w1!=0 || delta_w2!=0 || delta_teta!=0)
+					stop=false;
+			}
+			nrIteratii++;
+			if(stop==true)break;
+		}
+		System.out.println("nr iteratii = "+nrIteratii);
+		System.out.println("w1="+w1+" w2="+w2+" teta="+teta);
+         //testare:
+		 double xTest=5.1;
+		 double yTest=15.77;
+		 int clasaTest;
+		 if(xTest*w1+yTest*w2>=teta)clasaTest=1;
+		 else clasaTest=0;
+		 if(clasaTest==1)System.out.println("deasupra dreptei");//da
+		 else System.out.println("sub dreapta");
+	}		 
+}
+
+  
+RETELE NEURONALE FEED-FORWARD
+ Sunt alcatuite din neuroni organizati pe straturi.
+In mod tipic exista un strat de intrare, un strat de iesire si 
+unul sau mai multe strate intermediare (strate ascunse - hidden).
+Ce fel de neuroni se folosesc ?
+In stratul de intrare sunt neuroni cu functia de transfer identitate: y=x.
+In stratele ascunse si in cel de iesire: neuroni cu functia de transfer sigmoida
+y=1/(1+exp(-activare))
+Se vede ca domeniul de valori pt y este (0,1)
+Activare (sau intrarea globala in neuron) : la fel ca la McCulloch-Pitts  
+(suma poderata a intrarilor)  
+Aceasta functie (sigmoida) este  derivabila si in 0 ( functia treapta nu este derivabila in 0)
+Algoritmul de invatare pt RN feed forward (algo de backpropagation) necesita ca functia de transfer sa
+fie derivabila.
+De inspiratie biologica: organizarea pe straturi.
+In bio avem: strat de neuroni senzitivi, strat de procesare (cortex) si 
+strat de neuroni motori.
+Dar in bio, nu avem functie de transfer sigmoida.
+La RN FF neuronii din acelasi strat nu sunt interconectati.
+Un neuron este conectat cu toti neuronii din stratul urmator.
+
+Ex: pt a invata functia XOR cu 2 intrari (perceptronul nu o poate invata!), 
+o arhitectura minimala de RN FF ar fi:
+ 2-2-1
+in care daca y<0.5 recunoaste clasa 0, si y>0.5 recunoaste clasa 1.
+O arhitectura mai buna pt XOR ar fi cu 2 iesiri:
+ 2-3-2
+in care nota maxima (apropiata de 1) pe primul neuron de iesire recunoaste clasa 0, iar 
+nota maxima (apropiata de 1) pe AL DOILEA  neuron de iesire recunoaste clasa 1.
+
+O RN cu NI neuroni de intrare,  un singur strat ascuns cu NH neuroni ( h-hidden),
+si NO neuroni de iesire (O- output) , deci o retea de tipul NI-NH-NO ,are NI*NH+NH*NO ponderi.
+Toate acestea reprezinta necunosute care vor fi calculate de algo de invatare.
+"Inteligenta" RN este data de setul calculat de ponderi.
+
+
+In probleme de clasificare in general este suficient un singur strat ascuns.
+Deci vom avea: un strat de intrare, un strat ascuns, un strat de iesire.
+Corespunde biologic:
+  strat de neuroni senzitivi
+  strat de procesare (cortex)
+  strat de neuroni motori
+Neuronii dintr-un strat la RN feed forward NU sunt conectati intre ei.
+Fiecare neuron dintr-un strat este conectat cu toti neuronii din stratul urmator.
+Fiecare conexiune are atasata o pondere (numar real, pozitiv sau negativ).
+
+
+RN FF sunt folosite in primul rand pentru clasificari.
+Ex: Recunoastere cifre, pe baza imaginilor asezate pe intrarile RN
+O prima aplicatie de succes industrial a fost in anii '80 pt o masina de triat scrisori, pe baza codurilor postale scrise de mana.
+
+O RN ce are 3 straturi: NI- neuroni de intrare, NH - nr de neuroni din stratul ascuns,
+NO - nr neuroni din strat iesire:
+  NI-NH-NO
+Ex. de notatie: 49-20-10
+
+Cum se determina numarul de neuroni din fiecare strat?
+
+In general: NI si NO sunt determinati de aplicatie.
+            NH se aleg experimental.
+Exemplu de problema de clasificare:
+Avem imagini binare de 5x5=25 pixeli, care reprezinta cifre.
+Ex. pentru cifra 3, o imagine posibila:
+0 1 1 1 0
+0 0 0 0 1
+0 1 1 1 1
+0 0 0 0 1
+0 1 1 1 0
+
+RN trebuie sa recunoasca cele 10 cifre: 0, 1, ...9
+Care este arhitectura RN pt aceasta problema ? NI = ? NH=? NO=?
+
+Fiecare pixel din imagine va fi intrare intr-un neuron de intrare.
+Deci: NI=5x5=25 
+Pentru ca RN va clasifica datele de pe intrare in 10 clase (clasa pt cifra 0, clasa pt cifra 1, ...)
+trebuie ca NO=10 (cate clase sunt )
+NH - se alege experimental.
+    Recomandare : sa fie cuprins intre NI si NO
+Alegem NH=15
+
+Deci este o retea 25 - 15 - 10
+Cate ponderi are?
+25x15+15x10=525
+
+Dupa alegerea arhitecturii urmeaza sa antrenam reteaua. Este o antrenare supervizata.
+Se va folosi un set de sabloane.
+In ce consta un sablon de antrenare?
+Pentru cifra 3, un sablon de antrenare posibil:
+
+0 1 1 1 0
+0 0 0 0 1
+0 0 1 1 1
+0 0 0 0 1
+0 1 1 1 0
+0 0 0 1 0 0 0 0 0 0
+
+
+Avem mai multe imagini de cifre si pe baza lor, folosind algoritmul
+ de antrenare (backpropagation), se vor calcula iterativ ponderile.
+In cazul retelei 25-15-10 are de calculat 25*15+15*10=525 de ponderi.
+Desi am putea gasi un sistem de 525 de ecuatii cu 525 de necunoscute,
+nu se poate rezolva matematic acest sistem deoarece este neliniar
+(functia sigmoida este neliniara).
+Ca si la perceptron este o antrenare supervizata.
+
+Dupa terminarea antrenarii, si determinarea ponderilor,  se va testa RN , cu imagini de cifre pe care NU le-a 
+folosit la antrenare. Prin aceasta testare se face validarea antrenarii. 
+Deci se verifica daca RN are capacitatea sa generalizeze.
+In ce consta testarea?
+In etapa de testare se fixeaza pe intrari o imagine, si pe baza ponderilor 
+se vor calcula valorile celor 10 iesiri.
+Pentru imaginea urmatoare, ce nu a fost folosita la antrenare:
+0 1 1 1 1
+0 0 0 0 1
+0 0 1 1 1
+0 0 0 0 1
+0 1 1 1 1
+
+Sa presupunem ca cele 10 iesiri (y0, y1, ...,y9 ) au valorile calculate:
+0.15 , 0.01, 0.10, 0.91, 0.04, 0.16, 0.03, 0.08, 0.09, 0.11
+
+Deorece pe y3 se obtine val. maxima 0.91 , RN va recunoaste corect ca este cifra 3.
+
+Sa presupunem insa ca la iesire s-a obtinut:
+0.15 , 0.01, 0.10, 0.31, 0.04, 0.26, 0.03, 0.08, 0.35, 0.11
+
+Da un raspuns gresit (cifra 8). Concluzionam ca nu a fost bine antrenata.
+Cel mai probabil, am folosit un numar prea mic de sabloane de antrenare.
+Deci, mai adaugam sabloane noi, si reluam antrenarea.
+
+RECAPITULARE
+ Cele 3 etape pt proiectarea unei RN FF care trebuie sa clasifice ceva 
+(sa rezolve o problema data de clasificare) sunt:
+1. alegerea arhitecturii (este impusa de problema)
+2. antrenare (pe baza unui set de sabloane)
+3. testarea retelei (validarea antrenarii)
+
+Observatie
+ Nu in toate situatiile este obligatoriu ca numarul de neuroni de iesire NO sa fie egal cu nr de clase posibile.
+Ex:
+O RN care clasifica datele de pe intrare in doua clase (piesa buna/ piesa defecta)
+poate avea NO=2 (primul corespunde la piesa buna si al doilea la piesa defecta)
+SAU poate avea NO=1 ( daca y iesirea neuronului >0.5 : piesa buna
+                      daca y <0.5 : piesa este defecta)
+  Practic: y>0.7 : piesa buna
+           y<0.3 : piesa este defecta
+           y in [0.3, 0.7] : incertitudine
+
+Chiar pt clasificatorul binar ( 2 clase stie sa recunoasca) se recomanda NO=2.
+
+
+Am vazut ca la etapa de testare plecand de la intrari se calculeaza iesirile din retea ( pe baza ponderilor cunoscute). 
+Aceasta etapa se cheama propagare inainte
+////////////////////////////////////////////////////////////////////////////////////////
+

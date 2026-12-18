@@ -1,0 +1,233 @@
+CURS 7
+
+Exemplu:
+Fie o RN: 2-2-1
+Cate ponderi are ? 2*2+2*1=6 ponderi. 
+w- weight (pondere)
+
+Prin conventie: daca avem doi neuroni i si j:
+#i -------> #j
+Ponderea conexiunii de la neuronul i la neuronul j se noteaza w_ji (intai neuronul de sosire)
+
+2-2-1
+
+x1--->#1  --w31----> #3
+
+                             #5-----> y5
+
+x2--->#2  --w42----> #4
+(figura este incompleta: lipsesc celelate ponderi !)
+
+Le notam cu w31,w41,w32,w42, w53, w54
+
+
+////////////////////////////////////////////////////////////////////////
+Simulare Java pentru etapa de propagare inainte la o RN 2-2-1
+
+Citim de la tastatura:
+  - intrarile x1 si x2
+  - cele 6 ponderi
+Calculam iesirea y5 (iesirea din neuronul 5)
+
+import java.util.Scanner;
+
+public class Main{
+ public static void main(String args[]){
+   Scanner sc=new Scanner(System.in);
+   double x1, x2;
+   System.out.print("x1=");x1=sc.nextDouble();
+   System.out.print("x2=");x2=sc.nextDouble();
+    double w31,w41,w32,w42, w53, w54;
+   System.out.print("w31=");w31=sc.nextDouble();
+   System.out.print("w41=");w41=sc.nextDouble();
+   System.out.print("w32=");w32=sc.nextDouble();
+   System.out.print("w42=");w42=sc.nextDouble();
+   System.out.print("w53=");w53=sc.nextDouble();
+   System.out.print("w54=");w54=sc.nextDouble();
+   //calcul y3:
+   double a3=w31*x1+w32*x2;//activare
+   double y3=1/(1+Math.exp(-a3));
+   //calcul y4:
+   double a4=w41*x1+w42*x2;
+   double y4=1/(1+Math.exp(-a4));
+   //calcul iesirea di retea, y5:
+   double a5=w53*y3+w54*y4;
+   double y5=1/(1+Math.exp(-a5));
+   System.out.println("iesire y5="+y5);
+  }
+}
+
+Fie o RN feed forward de tipul NI-NH-1.
+Citim NI, NH si toate ponderile. Sa calculam iesirea.
+In ce vom memora ponderile ?
+Ponderile dintre stratul de intrare si stratul ascuns le vom memora 
+  in matricea w1.
+Ponderile dintre stratul ascuns si stratul de iesire ( un singur neuron) 
+le vom memora in vectorul w2.
+import java.util.Scanner;
+
+public class Main {
+
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		int NI; System.out.print("NI=");NI=sc.nextInt();
+		int NH; System.out.print("NH=");NH=sc.nextInt();
+		double w1[][]=new double[NH][NI];
+		double w2[]=new double[NH];
+		double x[]=new double[NI];
+		//initializam si intrarile si ponderile cu valori aleatoare:
+		//x[] valori [0,1)
+		int i,j;
+		for(i=0;i<NI;i++)
+			x[i]=Math.random();
+		//w1[][] si w2[] cu valori aleatoare mici, pozitive si negative,
+		// in gama: [-0.5,+0.5):
+		for(i=0;i<NH;i++)
+			for(j=0;j<NI;j++)
+				w1[i][j]=Math.random()-0.5;
+		for(i=0;i<NH;i++)
+			w2[i]=Math.random()-0.5;
+		double yH[]=new double[NH];
+		for(i=0;i<NH;i++) {
+			//calcul yH[i]:
+			double a=0;//activarea neuronuli i din startul ascuns
+			for(j=0;j<NI;j++)
+				a=a+w1[i][j]*x[j];
+			yH[i]=1/(1+Math.exp(-a));
+		}	
+		//Calcul iesire y din RN:
+		double a=0;//activarea neuronului de iesire
+		for(i=0;i<NH;i++)
+			a=a+w2[i];
+		double y=1/(1+Math.exp(-a));
+		System.out.printf("y=%.2f",y);
+	  }
+	}
+
+
+Propagare inainte pentru o retea feed forward de tipul NI-NH-NO :
+import java.util.Scanner;
+
+public class Main {
+
+	public static void main(String[] args) {
+		//NI-NH-NO
+		int NI, NH, NO;
+		Scanner sc=new Scanner(System.in);
+		System.out.print("NI="); NI=sc.nextInt();
+		System.out.print("NH="); NH=sc.nextInt();
+		System.out.print("NO="); NO=sc.nextInt();
+		//Citim intrarile:
+		int i,j;
+		double x[]=new double[NI];
+		for(i=0;i<NI;i++) {
+			System.out.print("x=");
+			x[i]=sc.nextDouble();
+		}
+		double w1[][]=new double[NH][NI];
+		//Initializam ponderile cu numere aleatoare in gama (-0.5,+0.5):
+		for(i=0;i<NH;i++)
+			for(j=0;j<NI;j++)
+				w1[i][j]=Math.random()-0.5;
+		double w2[][]=new double[NO][NH];
+		//Initializam ponderile cu numere aleatoare in gama (-0.5,+0.5):
+		for(i=0;i<NO;i++)
+			for(j=0;j<NH;j++)
+				w2[i][j]=Math.random()-0.5;
+		//Calculam cele NO iesiri:
+		//Calculam iesirile neuronilor din stratul ascuns:
+		double yH[]=new double[NH];
+		for(i=0;i<NH;i++) {
+			//calcul yH[i]:
+			//Calcul activare a in neuronul i:
+			double a=0;
+			for(j=0;j<NI;j++)
+				a=a+x[j]*w1[i][j];
+			yH[i]=1/(1+Math.exp(-a));
+		}
+		//Calculam iesirile din strat de iesire:
+		double yO[]=new double[NO];
+		for(i=0;i<NO;i++) {
+			//calcul yO[i]:
+			// calcul activare in neuronul i de iesire:
+			double a=0;
+			for(j=0;j<NH;j++)
+				a=a+yH[j]*w2[i][j];
+			yO[i]=1/(1+Math.exp(-a));
+			System.out.println("iesirea "+i+" = "+yO[i]);
+		}
+				
+	}
+
+}
+
+
+ALGO DE INVATARE BACKPROPAGATION
+(cel mai important algoritm din curs)
+Scopul invatarii: sa calculam ponderile
+Invatarea la RN feed forward este o invatare supervizata
+(pe baza unor exemple /sabloane de antrenare).
+Invatarea este iterativa.Prin incercari. Ecuatiile ce se pot forma sunt NELINIARE. De ce ?
+Pt ca avem iesirea unui neuron: y=1/(1+exp(-activare)); - este neliniara !
+Ecuatiile nu se pot rezolva matematic exact.
+Propagare inainte: plecand de la intrari, calculam iesirile RN.
+In general avem o eroare dupa propagarea inainte: iesirile calculate difera de cele impuse de sablon.
+Algoritmul de backpropagation: 
+Scopul? Sa se calculeze toate ponderile. Pt aceasta se face o propagare inapoi a acestei erori
+(de la iesiri catre intrari) , modificandu-se ponderile.
+Formula de modificare a ponderilor rezulta din conditia de a minimiza eroarea.
+Apoi, procedeul se reia:
+  -propagare inainte 
+  -calcul eroare
+  -propagare inapoi (aici se modifica ponderile)
+
+-Ce este o epoca de antrenare? (de retinut!)
+Parcurgerea TOT setului de sabloane o data (propagare inainte, calcul e, propagare inapoi)
+Exemplu de set de sabloane pt invatarea functiei logice SI, cu doua intrari:
+0 0  -> 0
+0 1  -> 0
+1 0  -> 0
+1 1  -> 1
+Sunt 4 sabloane.
+NS=4 
+O epoca de antrenare pt aceasta retea presupune sa trecem prin retea toate cele 4 sabloane.
+
+-Spunem ca o RN converge atunci cand invata tot setul de sabloane (exemple de antrenare) 
+cu eroarea impusa de la inceput
+
+Putem fixa de la inceput un numar maxim de epoci . Astfel daca nu invata setul de sabloane cu 
+eroarea impusa in numarul maxim de epoci, iesim din antrenare si facem modificarile necesare
+(tipic: modificam fisierul de sabloane)
+
+
+ALGO DE BACKPROPAGATION (trebuie stiut !)
+- nrEpoci=0
+- fixam EROARE_LIMITA_IMPUSA
+- se initializeaza toate ponderile cu valori aleatoare mici (tipic le vom initializa intre -0.5 si +0.5)
+SE REPETA  (for(;;))
+  PENTRU FIECARE SABLON DE ANTRENARE SE REPETA  (for(i=0;i<NS;i++))
+  inceput
+      - propagare inainte (plecam de la intrarile sablonului de antrenare curent, si calculam iesirile RN)
+      - calculam eroarea de invatare a sablonului curent: e[i]
+      - propagare inapoi ( se pleca de la stratul de iesire catre cel de intrare, si se modifica ponderile)
+  sfarsit
+  incrementez nrEpoci
+  calcul E: eroare de invatare pt TOT setul de sabloane E=Suma(e[i])
+CAT TIMP E>EROARE_LIMITA_IMPUSA
+
+
+
+In mod tipic o RN simpla invata setul de sabloane in sute /mii de epoci de antrenare.
+
+Cum se calculeaza e[i] ?  (eroarea de invatare a sablonului i)
+Presupunem o RN cu 3 neuroni de iesire (NO=3)
+neuron 0 de iesire: y0Calculat=0.4   y0Sablon=0 diferenta=0.4
+neuron 1 de iesire: y1Calculat=0.3   y1Sablon=1 diferenta=0.3-1=-0.7
+neuron 2 de iesire: y2Calculat=0.3   y2Sablon=0 diferenta=0.3-0=0.3
+
+e[i]=suma erorilor din fiecare neuron de iesire ? NU 0.4-0.7+0.3=0 fals
+Se poate lua suma modulelor.Dar tipic se foloseste suma patratelor diferentelor
+e[i]=suma pt toti neuronii j de iesire(yCalculat_j - ySablon_j)**2
+
+Cum se modifica ponderile la pasul de propagare inapoi ? (important!)
+  v. curs 8!

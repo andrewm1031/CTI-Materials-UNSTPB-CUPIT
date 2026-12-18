@@ -1,0 +1,194 @@
+CURS 10
+
+Aceeasi problema, dar vom folosi 2 neuroni la iesire
+ Deci simulam o RN de tipul NI-NH-2 ce clasifica o imagine ce are NI pixeli (ex: NI=9=3x3) in 2 clase: linie H si linie V
+
+Vom lucra pe cazul general: NI-NH-NO
+
+Un sablon pt linie H:
+0 0 0
+1 1 1
+0 0 0
+1 0
+
+Acest sablon poate fi inteles si asa:
+0 0 0 1 1 1 0 0 0
+1 0
+
+
+Un sablon pt linie V:
+0 1 0
+0 1 0
+0 1 0
+0 1
+
+Matrice in care memoram intrarile sabloanelor:
+0 0 0 1 1 1 0 0 0
+1 1 1 0 0 0 0 0 0
+...
+
+
+public class NI_NH_2 {
+	public static void main(String[] args) {
+		int NI=9; //imagini de 3x3 pixeli
+		int NH=7;
+		int NO=2;
+		double w1[][]=new double[NH][NI];
+		double w2[][]=new double[NO][NH];
+		//iesirile neuronilor din strat ascuns:
+		double yH[]=new double[NH];
+		double yO[]=new double[NO];
+		int NS=12; //nr total de sabloane
+		int nrEpoci=0;
+		int xS[][]=
+          {{0,0,0,
+            1,1,1,
+            0,0,0},
+           {1,1,1,
+            0,0,0,
+            0,0,0},
+           {0,0,0,
+            0,0,0,
+            1,1,1},
+           {0,0,0,
+            0,1,1,
+            0,0,0},
+           {0,1,1,
+            0,0,0,
+            0,0,0},
+           {0,0,0,
+            0,0,0,
+            1,1,0},
+           {0,1,0,
+            0,1,0,
+            0,1,0},
+           {1,0,0,
+            1,0,0,
+            1,0,0},
+           {0,0,1,
+            0,0,1,
+            0,0,1},
+           {0,0,0,
+            0,1,0,
+            0,1,0},
+           {0,0,0,
+            1,0,0,
+            1,0,0},
+           {0,0,0,
+            0,0,1,
+            0,0,1}
+          };
+		int yS[][]= {
+				      {1,0},
+				      {1,0},
+				      {1,0},
+				      {1,0},
+				      {1,0},
+				      {1,0},
+				      {0,1},
+				      {0,1},
+				      {0,1},
+				      {0,1},
+				      {0,1},
+				      {0,1}
+		            };
+		double E_LIMITA=0.01;
+		double e[]=new double[NS];//e[i]=eroarea de invatare
+		  //a sablonului i
+		int i,j,k;
+		//ALGO de BACKPROPAGATION:
+		for(i=0;i<NH;i++)
+			for(j=0;j<NI;j++)
+				w1[i][j]=Math.random()-0.5;
+		for(i=0;i<NO;i++)
+			for(j=0;j<NH;j++)
+			   w2[i][j]=Math.random()-0.5;
+		for(;;) {
+			for(i=0;i<NS;i++) {
+				//propagare inainte sablon i:
+				//calcul yH[]:
+				for(j=0;j<NH;j++) {
+					//yH[j]=?
+					double a=0;//activarea neuronuluyi j din stratul ascuns
+					for(k=0;k<NI;k++)
+						a=a+xS[i][k]*w1[j][k];
+					yH[j]=1/(1+Math.exp(-a));
+				}
+				//calcul yO[]:
+				for(j=0;j<NO;j++) {
+					//calcul yO[j]:
+					double a=0;//activare neuron j
+					for(k=0;k<NH;k++)
+						a=a+yH[k]*w2[j][k];
+					yO[j]=1/(1+Math.exp(-a));
+				}
+					
+				//calcul e[i], eroare de invatare sablon i:
+				e[i]=0;
+				for(j=0;j<NO;j++)
+					e[i]=e[i]+0.5*(yO[j]-yS[i][j])*(yO[j]-yS[i][j]);
+				//propagare inapoi:
+				double deltaO[]=new double[NO];
+				for(j=0;j<NO;j++)
+					deltaO[j]=(yO[j]-yS[i][j])*yO[j]*(1-yO[j]);
+				for(j=0;j<NO;j++)
+					for(k=0;k<NH;k++)
+					  w2[j][k]=w2[j][k]-yH[k]*deltaO[j];
+				double deltaH[]=new double[NH];
+				for(j=0;j<NH;j++) {
+					//deltaH[j]:suma ponderata delta noduri fii x derivata
+					double sumaPonderata=0;
+					//parcurg fiii:
+					for(k=0;k<NO;k++)
+						sumaPonderata=sumaPonderata+w2[k][j]*deltaO[k];
+					deltaH[j]=sumaPonderata*yH[j]*(1-yH[j]);
+				}
+				for(j=0;j<NH;j++)
+					for(k=0;k<NI;k++)
+						w1[j][k]=w1[j][k]-xS[i][k]*deltaH[j];	
+			 }//for i
+			 nrEpoci++;	
+			 double E=0;
+			 for(i=0;i<NS;i++)
+				 E=E+e[i];
+			 System.out.println("epoca "+nrEpoci+" E="+E);
+			 if(E<=E_LIMITA)break;
+		}//for;;
+		System.out.println("A convers in "+nrEpoci+" epoci.");
+		//Testare cu o imagine noua:
+		int xTest[]={0,0,0,1,0,1,0,0,0};
+		
+		//Propag inainte acest xTest[] (calculez yO[]):
+		//calcul yH[]:
+		for(j=0;j<NH;j++) {
+			//calcul yH[j]:
+			double a=0;//activarea neuronului j din stratul ascuns
+			for(k=0;k<NI;k++)
+				a=a+w1[j][k]*xTest[k];
+			yH[j]=1/(1+Math.exp(-a));
+		}
+		//calcul yO[]:
+		for(j=0;j<NO;j++) {
+			//calculez yO[j]:
+		    double a=0;//activarea in neuronul de iesire j
+		    for(k=0;k<NH;k++)
+		    	a=a+yH[k]*w2[j][k];
+		    yO[j]=1/(1+Math.exp(-a));
+            System.out.print(yO[j]+"  ");
+	    }
+	}
+}
+
+Putem trage concluzia ca daca a convers reteaua (am gasit ponderile), ea va rezolva
+problema pt care a fost antrenata ?
+NU !
+RN va recunoaste sigur toate formele cu care a fost antrenata.
+Poate sa recunoasca si alte forme cu care nu a fost antrenata ?
+
+Dupa antrenare se face testarea RN: se aplica pe intrari forme ce NU au fost folosite 
+la antrenare . Le recunoaste corect ?
+Daca da, validam antrenarea.
+Daca nu , cel mai probabil sabloanele de antrenare nu au fost corect alese sau trebuie adaugate sabloane noi.
+
+///////////////////////////
+

@@ -1,0 +1,294 @@
+CURS 8 
+(prima ora)
+
+ALGO DE BACKPROPAGATION (trebuie stiut fb.! Tot acest curs trebuie stiut!)
+- nrEpoci=0
+- fixam EROARE_LIMITA_IMPUSA
+- se initializeaza toate ponderile cu valori aleatoare mici (tipic le vom initializa intre -0.5 si +0.5)
+SE REPETA  (for(;;))
+  PENTRU FIECARE SABLON DE ANTRENARE SE REPETA  (for(i=0;i<NS;i++))
+  inceput
+      - propagare inainte (plecam de la intrarile sablonului de antrenare curent, si calculam iesirile RN)
+      - calculam eroarea de invatare a sablonului curent: e[i]
+      - propagare inapoi ( se pleca de la stratul de iesire catre cel de intrare, si se modifica ponderile)
+  sfarsit
+  incrementez nrEpoci
+  calcul E: eroare de invatare pt TOT setul de sabloane E=Suma(e[i])
+CAT TIMP E>EROARE_LIMITA_IMPUSA
+
+
+
+In mod tipic o RN simpla invata setul de sabloane in sute /mii de epoci de antrenare.
+
+Cum se calculeaza e[i] ?  (eroarea de invatare a sablonului i)
+Presupunem o RN cu 3 neuroni de iesire (NO=3)
+neuron 0 de iesire: y0Calculat=0.4   y0Sablon=0 diferenta=0.4
+neuron 1 de iesire: y1Calculat=0.3   y1Sablon=1 diferenta=0.3-1=-0.7
+neuron 2 de iesire: y2Calculat=0.3   y2Sablon=0 diferenta=0.3-0=0.3
+
+e[i]=suma erorilor din fiecare neuron de iesire ? NU 0.4-0.7+0.3=0 fals
+Se poate lua suma modulelor.Dar tipic se foloseste suma patratelor diferentelor
+e[i]=suma pt toti neuronii j de iesire(yCalculat_j - ySablon_j)**2
+
+Cum se modifica ponderile la pasul de propagare inapoi ? (important!)
+ 
+#i ----w_ji------>#j
+Formula de modificare:
+w_ji=alfa*w_ji-eta*yCalculat_i*delta_j
+alfa=rata de invatare
+eta=termen de moment
+Pt. simplitate, in simulari si in formule, vom folosi: alfa=1.0 si eta=1.0
+deci formula va fi:
+   w_ji=w_ji-yCalculat_i*delta_j
+
+yCalculat_i= valoarea calculata la pasul de propagare inainte
+
+Valoarea delta_j se calculeaza diferit, dupa cum j este neuron din stratul de iesire  sau este neuron din stratul ascuns.
+
+Cazul 1: j neuron din stratul de iesire
+#i ---w_ji---> #j
+  delta_j=(eroarea in neuronul j)*derivata f. de transfer calculata in neuronul j
+
+y=1/(1+exp(-a))
+Derivata in functie de a :
+y'=y*(1-y) 
+
+DEMO ca derivata functiei de transfer y=1/(1+exp(-a)) in functie de a este:
+ y*(1-y)
+y' = derivata functiei de trnasfer
+(1/x)'=-1/x**2
+(1/f(x))'=-f'/f**2
+
+In cazul nostru: f=1+exp(-a)
+y'=-(1+exp(-a))'/(1+exp(-a))**2=-exp(-a)/(1+exp(-a)**2=1/(1+exp(-a))*(-exp(-a)/(1+exp(-a))=
+=y*(1-exp(-a)-1)/(1+exp(-a)=y*(1-y)
+
+
+eroare in neuron j= yCalculat_j-ySablon_j
+
+Deci, formula de retinut:
+-----------------------------------------------------------
+delta_j=(yCalculat_j-ySablon_j)*yCalculat_j*(1-yCalculat_j)
+
+delta in neuron de iesire= eroarea*derivata
+-----------------------------------------------------------
+
+Cazul 2: j neuron din stratul ascuns
+#i ---wji---> #j -------> #k
+
+Nu are sens eroarea in nodul j, pt ca nu ne spune nimic sablonul despre neuronul j !
+--------------------------------------------------------------------------------------------
+delta_j=(suma ponderata delta noduri fii)*(derivata f. de tranfer calculata in neuronul j)
+--------------------------------------------------------------------------------------------
+
+Exemplu:
+#1 --w21----->#2 ----w32----> #3
+                 \
+                 w34
+                   \
+                   #4        
+
+delta_2= (delta_3*w32+delta_4*w34)*yCalculat_2*(1-yCalculat_2)
+ 
+Fie o RN: 2-2-1
+Are 6 ponderi, 6 necunoscute
+Vrem sa invete functia logica OR cu 2 intrari
+Sabloanele
+0 0  ---> 0
+0 1  ---> 1
+1 0  ---> 1
+1 1  ---> 1
+Sunt 4 sabloane
+Sunt 6 ponderi (nu sunt desenate toate 6 !)
+-->#0 ---w20--- #2
+
+                      #4 ---> y4
+
+-->#1 ---w31--- #3
+
+
+import java.util.Random;
+
+public class Main {
+
+	public static void main(String[] args) {
+		final double E_LIMITA=0.01;
+		final int NMAX_EPOCI=30000;
+		double w20,w30,w21,w31,w42,w43;
+		/*
+		 x0Sab-->#0 ---w20--- #2
+
+                                           #4 ---> y4
+
+                 x1Sab-->#1 ---w31--- #3
+
+		 */
+		 int nrEpoci=0;
+		 int x0Sab[]= {0,0,1,1};
+		 int x1Sab[]= {0,1,0,1};
+		 int  ySab[]= {0,1,1,1};
+		 int NS=4;//nr de sabloane
+                 //dupa fiecare sablon se calculeaza eroarea de invatare a sablonului
+		 double e[]=new double[NS];//e[i]: eroarea pt sablonul i
+		 int i;
+		 double y2,y3,y4;
+		 //algo de backpropagation:
+		 Random r=new Random();
+		 //w20,w30,w21,w31,w42,w43
+		 w20=r.nextDouble()-0.5;//Math.random()-0.5
+		 w30=r.nextDouble()-0.5;
+		 w21=r.nextDouble()-0.5;
+		 w31=r.nextDouble()-0.5;
+		 w42=r.nextDouble()-0.5;
+		 w43=r.nextDouble()-0.5;
+		
+                 //SE REPETA:
+		 for(;;) {
+			 //parcurg tot setul de sabloane:
+			 for(i=0;i<NS;i++) {
+				 //sablonul i: x0Sab[i],x1Sab[i], ySab[i]
+				 //propagare inainte :
+				 //calcul y2:
+				 double a2=w20*x0Sab[i]+w21*x1Sab[i];
+				 y2=1/(1+Math.exp(-a2));
+				 double a3=w30*x0Sab[i]+w31*x1Sab[i];
+				 y3=1/(1+Math.exp(-a3));
+				 double a4=w42*y2+w43*y3;
+				 y4=1/(1+Math.exp(-a4));
+				 //calcul eroare e[i]:
+				 e[i]=0.5*(y4-ySab[i])*(y4-ySab[i]);
+				 //propagare inapoi:
+				 double delta4=(y4-ySab[i])*y4*(1-y4);
+				 w42=w42-y2*delta4;
+				 w43=w43-y3*delta4;
+				 double delta2,delta3;
+				 delta2=w42*delta4*y2*(1-y2);
+				 delta3=w43*delta4*y3*(1-y3);
+				 w20=w20-x0Sab[i]*delta2;
+				 w30=w30-x0Sab[i]*delta3;
+				 w21=w21-x1Sab[i]*delta2;
+				 w31=w31-x1Sab[i]*delta3;
+			 }//for i
+			 nrEpoci++;
+			 //Calcul E, eroare de invatare pt tot setul de sabloane:
+			 double E=0;
+			 for(i=0;i<NS;i++)
+				 E=E+e[i];
+			 System.out.println("epoca "+nrEpoci+", eroare="+E);
+			 if(E<=E_LIMITA)break;
+			 if(nrEpoci>NMAX_EPOCI) {
+				 System.out.println("NU a convers in nr  maxim de epoci!");
+				 return;
+			 }
+		 }//for;;
+		 System.out.println("A convers in "+nrEpoci+" epoci.");
+		 System.out.println("w20="+w20);
+		 System.out.println("w30="+w30);
+		 System.out.println("w21="+w21);
+		 System.out.println("w31="+w31);
+		 System.out.println("w42="+w42);
+		 System.out.println("w43="+w43); 
+	}
+}
+
+
+Obs: Aceasta arhitectura 2-2-1 , in general , NU reuseste sa invete functia XOR, cu 2 intrari!
+Pt a invata si XOR, mai introducem un neuron in stratul ascuns:
+
+
+RN 2-3-1 antrenata cu backpropagation, pt a invata XOR
+-->#0 ---w20--- #2
+
+                     
+
+-->#1 ---w31--- #3  -----w53------> #5
+
+
+                #4
+
+import java.util.Random;
+
+public class Main{
+ public static void main(String args[]){
+    final double E_LIMITA=0.01; //1%
+    double w20,w30,w40,w21,w31,w41,w52,w53,w54;
+    double y2,y3,y4,y5;
+    //pt ca parcurgem sabloanele, le vom memora in niste vectori paraleli:
+    int x0Sab[]={0,0,1,1};
+    int x1Sab[]={0,1,0,1};
+    int ySab[]={0,1,1,0};//XOR
+    double e[]=new double[4];//e[i] eroarea de invatare a sablonului  i
+    int nrEpoci=0;
+    //-se initializeaza toate ponderile cu valori aleatoare mici ( le vom initializa intre -0.5 si +0.5)
+    Random r=new Random();
+    w20=r.nextDouble()-0.5;//[-0.5, +0.5)
+    w30=r.nextDouble()-0.5;
+    w40=r.nextDouble()-0.5;
+    w21=r.nextDouble()-0.5;
+    w31=r.nextDouble()-0.5;
+    w41=r.nextDouble()-0.5;
+    w52=r.nextDouble()-0.5;
+    w53=r.nextDouble()-0.5;
+    w54=r.nextDouble()-0.5;
+    int i;
+    for(;;){
+     //se parcurge tot setul de sabloane:
+     for(i=0;i<4;i++){
+       //propagare inainte sablon i:
+       double a2;//activarea in neuronul 2
+       a2=x0Sab[i]*w20+x1Sab[i]*w21;
+       y2=1/(1+Math.exp(-a2));
+        
+        double a3;//activarea in neuronul 3
+        a3=x0Sab[i]*w30+x1Sab[i]*w31;
+        y3=1/(1+Math.exp(-a3));
+        
+        double a4;//activarea in neuronul 3
+        a4=x0Sab[i]*w40+x1Sab[i]*w41;
+        y4=1/(1+Math.exp(-a4));
+
+        double a5;// activarea in neuronul 5
+        a5=w52*y2+w53*y3+w54*y4;
+        y5=1/(1+Math.exp(-a5));
+       //calcul e[i], eroarea de invatare a sablonului i
+        e[i]=0.5*(y5-ySab[i])*(y5-ySab[i]);
+       //propagare inapoi (modificare ponderi):
+
+        double delta5=(y5-ySab[i])*y5*(1-y5);
+        w52=w52-y2*delta5;
+        w53=w53-y3*delta5;
+        w54=w54-y4*delta5;
+        double delta2, delta3,delta4;
+        //delta2=suma ponderata delta noduri fii * derivata
+        delta2=delta5*w52*y2*(1-y2);
+        delta3=delta5*w53*y3*(1-y3);
+        delta4=delta5*w54*y4*(1-y4);
+         w20=w20-x0Sab[i]*delta2;
+         w21=w21-x1Sab[i]*delta2;
+         w30=w30-x0Sab[i]*delta3;
+         w31=w31-x1Sab[i]*delta3;
+         w40=w40-x0Sab[i]*delta4;
+         w41=w41-x1Sab[i]*delta4;
+     }
+     nrEpoci++;
+     System.out.println("epoca nr. "+nrEpoci);
+     double eTotal=0;
+     for(i=0;i<4;i++)
+        eTotal=eTotal+e[i];
+     if(eTotal<=E_LIMITA)break; //a convers
+  }//for;;
+  //Afisare cele 6 ponderi:
+  System.out.println("w20="+w20);
+  System.out.println("w21="+w21);
+  System.out.println("w30="+w30);
+  System.out.println("w31="+w31);
+  System.out.println("w40="+w40);
+  System.out.println("w41="+w41);
+  System.out.println("w52="+w52);
+  System.out.println("w53="+w53);
+  System.out.println("w54="+w54);
+ }
+}
+///////////////////////////////////////////////////////////////////////////////////////
+
+

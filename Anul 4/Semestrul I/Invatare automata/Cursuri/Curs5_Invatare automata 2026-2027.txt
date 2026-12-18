@@ -1,0 +1,406 @@
+CURS 6
+Simulam soft un Neuron MP cu N intrari: citim de la tastatura pe N, cele N intrari 
+si cele N ponderi. (program facut in cursul anterior)
+
+import java.util.Scanner;
+
+public class Main {
+
+	public static void main(String[] args) {
+		int N;
+		Scanner sc=new Scanner(System.in);
+		System.out.print("N=");
+		N=sc.nextInt();
+		double w[]=new double[N];
+		int i;
+		for(i=0;i<N;i++) {
+			System.out.print("pondere=");
+			w[i]=sc.nextDouble();
+		}
+		double x[]=new double[N];//cele N intrari
+		for(i=0;i<N;i++) {
+			System.out.print("intrare=");
+			x[i]=sc.nextDouble();
+		}
+		//calcul activare:
+		double a=0;
+		for(i=0;i<N;i++)
+			a=a+x[i]*w[i];
+		//calcul iesire:
+		int y;
+		if(a>=0)y=1;
+		else y=0;
+		System.out.println("iesire="+y);
+	}
+
+}
+
+Simulam neuronul McCulloch-Pitts cu N intrari ca un obiect (in maniera POO) cu atribute si cu metode:
+import java.util.Scanner;
+
+import java.util.Scanner;
+
+public class Neuron {
+	private int N;//nr de intrari
+	private double x[];
+	private double w[];
+	public Neuron(int N) {
+		this.N = N;
+		x=new double[N];
+		w =new double[N];
+	}
+	public void citesteIntrari() {
+		Scanner sc=new Scanner(System.in);
+		for(int i=0;i<N;i++) {
+			System.out.print("x=");
+			x[i]=sc.nextDouble();
+		}
+	}
+	public void citestePonderi() {
+		Scanner sc=new Scanner(System.in);
+		for(int i=0;i<N;i++) {
+			System.out.print("w=");
+			w[i]=sc.nextDouble();
+		}
+	}
+	
+	public double activare() {
+		double ps=0;//produs scalar
+		for(int i=0;i<x.length;i++)
+			ps=ps+x[i]*w[i];
+		return ps;
+	}
+	public int iesire() {
+		double a=activare();
+		if(a>=0)return 1;
+		else return 0;
+	}
+	
+
+}
+
+import java.util.Scanner;
+
+public class Main {
+
+	public static void main(String[] args) {
+		Neuron n=new Neuron(3);
+		n.citesteIntrari();
+		n.citestePonderi();
+		int y=n.iesire();
+		System.out.println("y="+y);
+	}
+}
+
+
+O modificare adusa neuronului McCulloch Pitts (MP): introducerea unui prag teta.
+
+a=x1*w1+x2*w2+....
+y=1 daca a>=teta
+y=0 daca a<teta
+
+
+                                      PERCEPTRON
+  Este un neuron MP cu prag, caruia i s-a asociat o regula de invatare.
+
+Scopul invatarii in cazul perceptronului?
+Se stiu valorile intrarilor si ale iesirilor corespunzatoare, si pe baza cestora,
+aplicand regula de invatare a perceptronului, se va calcula pragul teta si ponderile.
+
+Exemplu:
+Pt. un neuron MP cu prag teta, si doua intrari (x1,x2):
+Aratam ca poate invata functia logica AND:
+x1  x2   y
+0    0   0
+0    1   0
+1    0   0
+1    1   1
+
+(este functia logica SI : y=x1&x2)
+Aratam ca putem calcula ponderile w1 si w2 si pragul teta astfel incat cand punem cele 4 combinatii de intrari, 
+iesirea calculata este cea din tabel
+Ce fel de invatare este aceasta ?
+Este invatare SUPERVIZATA .
+
+REGULA DE INVATARE PERCEPTRON:
+Scop invatare: sa se calculeze toate ponderile si pragul
+Modul de calcul al pragului teta este similar cu modul de calcul al ponderilor, deoarece 
+un neuron MP cu prag cu N intrari poate fi echivalat cu un neuron MP cu (N+1) intrari, fara prag , 
+a N+1 intrare este de valoare fixa: -1, si ponderea asociata ei este teta.
+
+Demo pt N=3
+w1, w2,w3 ,teta
+Calculam activare:
+a=x1*w1+x2*w2+x3*w3
+Daca a>=teta atunci y=1
+a>=teta :
+x1*w1+x2*w2+x3*w3>=teta
+x1*w1+x2*w2+x3*w3-teta>=0
+x1*w1+x2*w2+x3*w3+(-1)*teta>=0 Aceata inecuatie corespunde unui neuron MP cu 4 intrari: x1,x2,x3 si -1,
+care are 4 ponderi: w1,w2,w3, teta.
+
+Regula de invatare a perceptronului este de inspiratie biologica:
+  regula lui Hebb
+
+Calculam ITERATIV necunoscutele w1,w2,... si teta.
+
+ALGORITM (regula de invatare perceptron):
+Avem un set de exemple (sabloane) : intrari+iesirea dorita
+
+Se initializeaza toate ponderile  cu valori aleatoare mici in intervalul (0,1) 
+Pragul il initializam cu o valoare aleatoare intre (0, 1)
+SE REPETA
+  pentru fiecare sablon
+  inceput
+    plecam de la setul de intrari date de sablonul curent si calculam y 
+    ajustam ponderile w si pragul teta conform regulii urmatoare (Hebb):
+        deltaw_i=alfa*x_i*(yd_i-y) //yd_i este iesirea data de sablonul i (0 sau 1)
+  Se modifica w_i direct proportional cu intrarea  i si cu eroare de invatare
+        delta_teta=alfa*(-1)*(yd_i-y)
+        //Notatii:  yd_i= y asteptat (cel corect, pentru setul de intari curent)
+        //          y= iesirea calculata          
+        //Ajustam ponderile si pragul:
+        w_i=w_i+deltaw_i
+        teta=teta+delta_teta
+   sfarsit    
+CAT TIMP a mai fost gasita o valoare deltaw sau delta_teta nenula
+
+alfa=constanta reala = rata de invatare
+Se alege experimental. Ex: alfa=0.4
+
+Vom dezvolta un perceptron cu 2 intrari x1 si x2, pt care calculam ponderile si pragul a.i. sa invete functia logica SI:
+x1  x2   yd
+0    0   0
+0    1   0
+1    0   0
+1    1   1
+
+
+Necunoscutele (w1,w2, teta): le calculam iterativ folosind algo perceptron.
+este un algo de invatare SUPERVIZATA (dam si imntraile dar si iesirea corecta)
+
+
+Implementare Java:
+
+
+
+public class Main {
+
+	public static void main(String[] args) {
+//		x1  x2   yd
+//		0    0   0
+//		0    1   0
+//		1    0   0
+//		1    1   1
+
+		int x1[]= {0,0,1,1};
+		int x2[]= {0,1,0,1};
+		int yD[]= {0,0,0,1};
+		int N=x1.length;//nr de sabloane folosite la invatare
+		//algo perceptron:
+		double w1,w2,teta;
+		w1=Math.random();//[0,1)
+		w2=Math.random();
+		teta=Math.random();
+		double alfa=0.25;//rata de invatare
+		int nrIteratii=0;
+		for(;;) {
+			boolean stop=true;
+			//Ne oprim cand pentru toate cele N sabloane, w1, w2 si teta
+			  //nu se mai modifica
+			//parcurg setul de sabloane:
+			for(int i=0;i<N;i++) {
+				//Avem pe intrari: x1[i], x2[i]
+				//Calculam iesirea y:
+				double y;
+				double a=x1[i]*w1+x2[i]*w2;
+				if(a>=teta)y=1;
+				else y=0;
+				double delta_w1=alfa*x1[i]*(yD[i]-y);
+				if(delta_w1!=0)stop=false;
+				double delta_w2=alfa*x2[i]*(yD[i]-y);
+				if(delta_w2!=0)stop=false;
+				double delta_teta=alfa*(-1)*(yD[i]-y);
+				if(delta_teta!=0)stop=false;
+				w1=w1+delta_w1;
+				w2=w2+delta_w2;
+				teta=teta+delta_teta;
+			}//for i
+			nrIteratii++;
+			if(stop==true)break;
+		}
+        System.out.printf("w1=%.2f, w2=%.2f, teta=%.2f\n",w1,w2,teta);
+        System.out.println("Nr iteratii="+nrIteratii);
+	}
+}
+
+
+Aplicatie: clasificare culoare (r,g,b): culoare inchisa (ex: negru) sau culoare deschisa (ex: alb), cu un 
+perceptron cu 3 intrari ce corespund: (r,g,b)
+
+public class Main {
+
+	public static void main(String[] args) {
+    	double r[]= {0.0,0.0,1.0,0.5,0.3,0.0,0.0,1.0,1.0,0.7};
+		double g[]= {0.0,0.0,0.0,0.0,0.3,1.0,1.0,1.0,1.0,0.7};
+		double b[]= {0.0,1.0,0.0,0.0,0.3,0.0,1.0,0.0,1.0,0.7};
+	//negru, albastru, rosu, rosu inchis(maro), gri inchis,
+	//verde, cian, galben, alb, gri deschis 
+		int yD[]= {0,0,0,0,0,1,1,1,1,1};//0=inchis, 1=deschis
+
+    	int N=r.length;//nr de sabloane folosite la invatare
+		//algo perceptron:
+		double w1,w2,w3,teta;
+		w1=0.5;
+		w2=0.5;
+		w3=0.5;
+		teta=0.5;
+		double alfa=0.25;//rata de invatare
+		int nrIteratii=0;
+		for(;;) {
+			boolean stop=true;
+			//Ne oprim cand pentru toate cele N sabloane, w1, w2 si teta
+			  //nu se mai modifica
+			//parcurg setul de sabloane:
+			for(int i=0;i<N;i++) {
+				//Avem pe intrari: r[i], g[i] si b[i]
+				//Calculam iesirea y:
+				double y;
+				double a=r[i]*w1+g[i]*w2+b[i]*w3;
+				if(a>=teta)y=1;
+				else y=0;
+				double delta_w1=alfa*r[i]*(yD[i]-y);
+				if(delta_w1!=0)stop=false;
+				double delta_w2=alfa*g[i]*(yD[i]-y);
+				if(delta_w2!=0)stop=false;
+				double delta_w3=alfa*b[i]*(yD[i]-y);
+				if(delta_w3!=0)stop=false;
+				double delta_teta=alfa*(-1)*(yD[i]-y);
+				if(delta_teta!=0)stop=false;
+				w1=w1+delta_w1;
+				w2=w2+delta_w2;
+				w3=w3+delta_w3;
+				teta=teta+delta_teta;
+			}//for i
+			nrIteratii++;
+			if(stop==true)break;
+		}
+        System.out.printf("w1=%.2f, w2=%.2f, w3=%.2f, teta=%.2f\n",w1,w2,w3,teta);
+        System.out.println("Nr iteratii="+nrIteratii);
+        //Testare:
+      //0.6, 0.3, 0.2 Maro (0=inchis)
+		double r1=0.6;
+		double g1=0.3;
+		double b1=0.2;
+		double a=r1*w1+g1*w2+b1*w3;
+		if(a>=teta)System.out.println("culoare deschisa");
+		else System.out.println("culoare inchisa");//da
+		double r2=0.9;
+		double g2=0.9;
+		double b2=0.9;
+		a=r2*w1+g2*w2+b2*w3;
+		if(a>=teta)System.out.println("culoare deschisa");//da
+		else System.out.println("culoare inchisa");
+	}
+}
+Perceptronul, avand doar o iesire (0 sau 1) este folosit pentru a clasifica datele in doua clase.
+De aceea, el este numit si clasificator binar.
+
+Este vreun interes practic pt un clasificator binar ?
+Desigur.
+  Putem clasifica o piesa (pe baza unor masuratori) ca fiind buna / defecta
+  Sau putem recunoaste o persoana anume: ESTE / NU ESTE
+
+MARELE DEZAVANTAJ AL  PERCEPTRON:
+Poate clasifica doar date care sunt liniar separabile .
+(daca are doua intrari, acestea pot fi vazute ca si coordonatele unui punct, si datele 
+pentru a putea fi clasificat cu un perceptron, ele trebuie sa poata fi separate printr-o linie dreapta)
+       +
++  +      -   -
+        -
+       -
+Acestea pot fi separate printr-o dreapta.
+
+
+
++  +     -  -
+
+-  -     +  +
+Aceste date NU sunt liniar separabile   
+
+Algo perceptronului a fost inventat in 1957      de catre Frank Rosenblatt.
+10 ani mai tarziu s-a demonstrat si matematic (Minsky) ca perceptronul nu poate clasifica 
+date care NU sunt liniar separabile.
+
+   
+Functia XOR NU este liniar separabila, deci nu poate fi invatata  de perceptronul cu doua intrari.
+         
+x1   x2  yd (ydorit pt functia XOR)
+0    0   0
+0    1   1
+1    0   1
+1    1   0
+     
+
+       (0,1)+        (1,1)- 
+   
+
+       (0,0)-         (1,0)+
+
+Se vede ca functia XOR nu este liniar separabila.
+
+public class Main {
+
+	public static void main(String[] args) {
+//		x1  x2   yd
+//		0    0   0
+//		0    1   1
+//		1    0   1
+//		1    1   0
+
+		int x1[]= {0,0,1,1};
+		int x2[]= {0,1,0,1};
+		int yD[]= {0,1,1,0};//XOR cu 2 intrari
+		int N=x1.length;//nr de sabloane folosite la invatare
+		//algo perceptron:
+		double w1,w2,teta;
+		w1=Math.random();//[0,1)
+		w2=Math.random();
+		teta=Math.random();
+		double alfa=0.25;//rata de invatare
+		int nrIteratii=0;
+		for(;;) {
+			boolean stop=true;
+			//Ne oprim cand pentru toate cele N sabloane, w1, w2 si teta
+			  //nu se mai modifica
+			//parcurg setul de sabloane:
+			for(int i=0;i<N;i++) {
+				//Avem pe intrari: x1[i], x2[i]
+				//Calculam iesirea y:
+				double y;
+				double a=x1[i]*w1+x2[i]*w2;
+				if(a>=teta)y=1;
+				else y=0;
+				double delta_w1=alfa*x1[i]*(yD[i]-y);
+				if(delta_w1!=0)stop=false;
+				double delta_w2=alfa*x2[i]*(yD[i]-y);
+				if(delta_w2!=0)stop=false;
+				double delta_teta=alfa*(-1)*(yD[i]-y);
+				if(delta_teta!=0)stop=false;
+				w1=w1+delta_w1;
+				w2=w2+delta_w2;
+				teta=teta+delta_teta;
+			}//for i
+			nrIteratii++;
+			System.out.println("Nr iteratii="+nrIteratii);
+			if(stop==true)break;
+		}
+        System.out.printf("w1=%.2f, w2=%.2f, teta=%.2f\n",w1,w2,teta);
+        
+	}
+}
+
+
+
+////////////////////////////////////////////////////////////////////
+

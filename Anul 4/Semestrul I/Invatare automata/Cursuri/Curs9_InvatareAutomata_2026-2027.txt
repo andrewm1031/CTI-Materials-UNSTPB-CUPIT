@@ -1,0 +1,239 @@
+CURS 9
+
+TEMA DE CASA 
+	Folosim o retea neuronala NI-NH-NO , pt a clasifica 
+imagini de 5x5 pixeli in 4 clase (linie orizontala, linie verticala, linie oblica ca si diagonala principala a unei matrici patratice,
+linie oblica ca si diagonala secundara)
+Este o generalizare a problemei de la curs!
+NI=?
+NH=?
+NO=?
+Sabloanele se iau dintr-un fisier sabloane.txt editat manual.
+Exemplu de sablon pt linie oblica diag. principala:
+Intrarile:
+1 0 0 0 0
+0 1 0 0 0
+0 0 1 0 0
+0 0 0 1 0
+0 0 0 0 1
+Iesirile:
+0 0 1 0 
+
+Pentru usurinta vom scrie toate intrarile unui sablon pe o singura linie, astfel:
+1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 1 0 0 0 0
+0 0 1 0 
+Asa arata doua linii din fisierul text de sabloane!
+
+Ponderile retelei antrenate se salveaza intr-un fisier text ponderi.txt.
+Se va folosi algo de backpropagation (cel facut la curs, nu alta varianta!). 
+Apoi intr-o alta aplicatie folosind ponderile retelei antrenate (fisierul ponderi.txt),
+si un fisier test.txt ce contine imagini de 5x5 pixeli cu linii  ce trebuie recunoscute,
+testati RN folosind fisierul test.txt  (avem aici doar etapa de propagare inainte, in aceasta a doua aplicatie).
+
+Observatii IMPORTANTE:
+1.Tema de casa se va prezinta oral la laboratorul final! Acolo vi se va da si nota pt tema de casa!
+2. Aceasta tema de casa o veti aduce fizic si la examen si o veti folosi ca documentatie 
+in timpul examenului.
+Cine nu o are la examen, nu are acces la alta documentatie!
+
+Recapitulare:
+Algo de backpropagation :
+-se initializeaza ponderile cu val. aleatoare mici
+SE REPETA
+  se parcurg toate sabloanele de antrenare
+       -se propaga inainte sablonul curent
+       -se calculeaza eroarea de invatare a sablonului curent
+       -propagarea inapoi , se modifica ponderile (regula delta)
+  se calculeaza eroarea globala de invatare a intregului set de sabloane
+CAT TIMP eroarea globala > eroarea impusa
+
+Aplicarea algo de backpropagation, pe un caz mai general:
+  o RN de tipul NI-NH-1
+Clasifica o imagine ce are NI pixeli (ex: NI=9=3x3) in 2 clase: linie H si linie V
+Linie orizontala:
+0 0 0
+1 1 1
+0 0 0
+
+Linie verticala:
+0 1 0
+0 1 0
+0 1 0
+
+Arhitectura retelei : NI-NH-1
+ La iesire: yOut=0 este linie orizontala si yOut=1 este linie verticala.
+
+Un sablon pt linie H:
+0 0 0
+1 1 1
+0 0 0
+0
+
+Acest sablon poate fi scris si asa:
+0 0 0 1 1 1 0 0 0
+0
+
+
+Un sablon pt linie V:
+0 1 0
+0 1 0
+0 1 0
+1
+
+Matrice in care memoram intrarile sabloanelor:
+0 0 0 1 1 1 0 0 0
+1 1 1 0 0 0 0 0 0
+...
+
+
+Lucram simbolic (NI si nu 9) dar, sabloanele de antrenare le vom da pt situatia particulara:NS=12
+
+public class NI_NH_1 {
+	/*
+	0 0 0
+	1 1 1
+	0 0 0
+	0
+	0 0 0
+	0 0 0
+	1 1 1
+	0
+	
+	*/
+	public static void main(String[] args) {
+		int NI=9; //imagini de 3x3 pixeli
+		int NH=7;//ales experimental
+		double w1[][]=new double[NH][NI];
+		double w2[]=new double[NH];
+		//iesirile neuronilor din strat ascuns:
+		double yH[]=new double[NH];
+		double yO;//iesirea calculata din neuronul de iesire
+		int NS=12; //nr total de sabloane
+		int nrEpoci=0;
+		int xS[][]=
+          {{0,0,0,1,1,1,0,0,0},
+           {1,1,1,
+            0,0,0,
+            0,0,0},
+           {0,0,0,
+            0,0,0,
+            1,1,1},
+           {0,0,0,
+            0,1,1,
+            0,0,0},
+           {0,1,1,
+            0,0,0,
+            0,0,0},
+           {0,0,0,
+            0,0,0,
+            1,1,0},
+           {0,1,0,
+            0,1,0,
+            0,1,0},
+           {1,0,0,
+            1,0,0,
+            1,0,0},
+           {0,0,1,
+            0,0,1,
+            0,0,1},
+           {0,0,0,
+            0,1,0,
+            0,1,0},
+           {0,0,0,
+            1,0,0,
+            1,0,0},
+           {0,0,0,
+            0,0,1,
+            0,0,1}
+          };
+		int yS[]= {0,0,0,0,0,0,1,1,1,1,1,1};
+		double e[]=new double[NS];
+		double E_LIMITA=0.01;
+		int N_MAX_EPOCI=30000;
+		//algo de backpropagation:
+		int i,j,k;
+		for(i=0;i<NH;i++)
+			for(j=0;j<NI;j++)
+				w1[i][j]=Math.random()-0.5;
+		for(i=0;i<NH;i++)
+			 w2[i]=Math.random()-0.5;
+		for(;;) {
+			//parcurg tot setul de sabloane:
+			for(i=0;i<NS;i++) {
+				//propagare inainte sablonul i:
+				//calculez iesirile din stratul ascuns:
+				for(j=0;j<NH;j++) {
+					//calculez yH[j]:
+					double a=0;//activarea in neuronul j
+					for(k=0;k<NI;k++)
+						a=a+xS[i][k]*w1[j][k];
+					yH[j]=1/(1+Math.exp(-a));
+				}
+				//calculez yO:
+				double a=0;//activarea in neuronul de iesire
+				for(j=0;j<NH;j++)
+					a=a+yH[j]*w2[j];
+				yO=1/(1+Math.exp(-a));
+				//Aici s-a terminat propagarea inainte
+				//Calcul eroare in neuronul de iesire, pt sablonul i:
+				e[i]=0.5*(yO-yS[i])*(yO-yS[i]);
+				//Propagare inapoi:
+				//(se aplica regula delta. v. curs 8)
+				double deltaO=(yO-yS[i])*yO*(1-yO);
+				//Update pt ponderile w2[]:
+				for(j=0;j<NH;j++)
+					w2[j]=w2[j]-yH[j]*deltaO;
+				//Calcul delta in neuronii din strat ascuns:
+				double deltaH[]=new double[NH];
+				for(j=0;j<NH;j++)
+					//calcul deltaH[j]: suma ponderata delta noduri fiixderivata
+					//Nu are decat un fiu, neuronul de iesire
+					deltaH[j]=w2[j]*deltaO*yH[j]*(1-yH[j]);
+				//Update pt ponderile w1[][]:
+				for(j=0;j<NH;j++)
+					for(k=0;k<NI;k++)
+						w1[j][k]=w1[j][k]-xS[i][k]*deltaH[j];
+			}//for i 
+			//S-au parcurs toate sabloanele
+			nrEpoci++;
+			//Calcul E, eroare de invatare a intregului setr de sabloane:
+			double E=0;
+			for(i=0;i<NS;i++)
+				E=E+e[i];
+			System.out.println("epoca nr. "+nrEpoci+" eroare totala = "+E);
+			if(E<=E_LIMITA)break;
+			if(nrEpoci>N_MAX_EPOCI) {
+				System.out.println("Nu reuseste sa invete setul de saboane!");
+				return;
+			}
+		}//for;;
+        System.out.println("A invatat setul de sabloane!");
+		//Testarea:
+        //Cu forme pe care nu le-a invatat!
+        int xTest[]={0,0,0,
+                     1,1,0,
+                     0,0,0};
+        
+      //propagare inainte pt xTest[]:
+		//calculez iesirile din stratul ascuns:
+		for(j=0;j<NH;j++) {
+			//calculez yH[j]:
+			double a=0;//activarea in neuronul j
+			for(k=0;k<NI;k++)
+				a=a+xTest[k]*w1[j][k];
+			yH[j]=1/(1+Math.exp(-a));
+		}
+		//calculez yO:
+		double a=0;//activarea in neuronul de iesire
+		for(j=0;j<NH;j++)
+			a=a+yH[j]*w2[j];
+		yO=1/(1+Math.exp(-a));
+		System.out.println("yO calculat (linie orizontala pe intrari): "+yO);
+	}//main
+}//class
+
+
+Atentie: daca nu clasifica bine, desi a invatat setul de sabloane, inseamna cel mai probabil, ca setul de sabloane trebuie completat.
+
+////////////////////////////////////////////////////////////////////////////
+	

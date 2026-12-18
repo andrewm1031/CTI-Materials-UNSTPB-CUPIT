@@ -1,0 +1,357 @@
+CURS 4
+Algoritmul de invatare Random Forest
+
+Random Forest construiește mai mulți arbori de decizie și combină predicțiile lor pentru a obține o predictie finala, mai precisa.
+Exemplu de predictii la care se folosest tipic Random Forest:
+1.  un mail primit: spam / non spam (Clasificare binară)
+2. Predictionam mișcările pe care le face o persoană, de exemplu: (mai mlte clase!)
+a.Mers pe jos
+b.Alergat
+c. Stând în picioare
+d.Stând jos
+e.Urcat scări
+f.Coborât scări
+g.Întins pe jos
+
+Datele sunt colectate de la senzori (de obicei de pe smartphone-uri sau brățări fitness) — cum ar fi: (	Accelerometru, 	Giroscop).
+Aceste dispozitive înregistrează mișcările corpului în timp, iar pe baza acestor date, un algoritm de clasificare poate estima ce activitate face persoana la un moment dat.
+
+Fiecare arbore face o predicție.
+Se face vot majoritar pentru clasificare: clasa cea mai frecvent prezisă de toți arborii este aleasă ca rezultat final.
+
+Exemplu:
+Daca vrem sa clasificam un email ca SPAM sau NON-SPAM si daca avem  3 arbori:
+Arbore 1: spune SPAM
+Arbore 2: spune NON-SPAM
+Arbore 3: spune SPAM
+Random Forest spune: SPAM (deoarece 2 din 3 arbori au votat SPAM)
+
+
+Să presupunem că vrem să construim un sistem care decide dacă un elev va promova un examen sau va pica (aceasta este predictia), în funcție de 3 caracteristici (features):
+1.Numărul de ore de studiu la disciplina respectiva, pe săptămână
+2.Numarul de cursuri la care a participat
+3.Nota la partial
+Setul de date de antrenare (foarte simplificat):
+1.Ore studiu    2.Nr cursuri   3.Nota de la   DECIZIA: 
+pe saptamana	audiate	       partial         Promovează?
+10		8		8		Da
+2		5		4		Nu
+6		7		7		Da
+1		6		2		Nu
+8		8		9		Da
+3		4		7		Nu 
+
+Problema:
+ Un elev ce studiaza 4 ore pe saptamana, a fost la 5 cursuri si a luat 5 la partial, va promova examenul?
+
+Am putea folosi si algo. KNN?
+Da!
+
+Etapele algoritmului Random Forest:
+1. Se generează mai mulți arbori de decizie
+Să zicem că alegem să construim 3 arbori. (nr. impar, ca si la KNN)
+2. Pentru fiecare arbore:
+ -Se foloseste doar un subset din datele de antrenare, subset extras aleator
+  (Aceasta este metoda "bootstrap". Fiecare arbore primește un set diferit de date de antrenare.)
+ -Se alege aleator doar un subset de caracteristici (features)
+  Un arbore poate vedea doar, de exemplu, "ore de învățat" și "nr. cursuri", dar nu "nota partial".
+ -Se construiește un arbore de decizie mai simplu (avand mai putine caracteristici) 
+   Fiecare arbore învață regulile în felul său (poate face greșeli, dar sunt greșeli diferite).
+3. Predicția finală:
+Pentru clasificare (Da/Nu) – fiecare arbore votează, iar clasa cu cele mai multe voturi este aleasă.
+
+Exemplu de utilizare:
+Vine un nou elev cu următorul profil:
+Ore învățat: 4
+Nr. cursuri: 5
+Nota la partial: 5
+Fiecare arbore este întrebat: "Va promova elevul?"
+Arbore 1: Da
+Arbore 2: Nu
+Arbore 3: Da
+
+ Majoritatea spune "Da" → decizia finală: Promovează
+
+
+Set de date de antrenament (exemplu)
+ID	Ore_învățate (pe săptămână)	Cursuri_participate	Nota_parțial	Rezultat (Țintă)
+1		4			3			4.0		Pică
+2		6			5			5.0		Pică
+3		8			7			6.0		Promovează
+4		12			4			7.0		Promovează
+5		9			6			5.0		Pică
+6		11			8			6.5		Promovează
+7		7			6			5.5		Pică
+8		10			7			6.0		Promovează
+9		3			2			3.5		Pică
+10		14			9			8.0		Promovează
+
+//////////
+Ce observăm din date?
+
+Cei cu nota la parțial mică (sub 5.5) tind să pice, indiferent de restul.
+
+Cei cu nota > 5.5, dar care au învățat puțin și au lipsit de la multe cursuri, au șanse mai mici să promoveze.
+
+Cei care au învățat peste 10 ore/săptămână sau au frecventat mai multe cursuri tind să promoveze.
+
+Algoritmul a învățat din datele de antrenament următoarele reguli:
+
+                     [Nota_parțial <= 5.5]
+                         da /      \nu
+                           /        \
+              [Pică]                    [Ore_învățate <= 10]
+                                      da    /          \nu
+                                           /            \
+                              [Cursuri_participate <= 6]    [Promovează]
+                                da   /         \ nu
+                                    /           \
+                              [Pică]           [Promovează]
+
+Nodurile interne (de exemplu, „Nota_parțial <= 5.5”) sunt condiții de decizie.
+Ramurile ("da" / "nu") arată care cale se urmează în funcție de rezultat.
+Nodurile terminale (frunzele) (de exemplu, "Promovează" sau "Pică") reprezintă predicția finală.
+
+Un Random Forest nu are doar un arbore, ci mai mulți (de obicei zeci sau sute).
+Fiecare arbore este antrenat pe un subset aleator de date și caracteristici.
+Predicția finală este rezultatul votului majoritar al arborilor:
+
+Dacă majoritatea arborilor spun „Promovează”, atunci sistemul decide că elevul promovează.
+Dacă majoritatea spun „Pică”, atunci elevul e clasificat ca „Pică”.
+
+
+Pasul 1: Alegerea subseturilor de date și features
+   Să spunem că vrem să construim 3 arbori pentru exemplu:
+
+Arborele 1
+Subset de date: rândurile 1, 2, 3, 5, 6, 7, 10 (aleator)
+Subset de features la fiecare nod: Nota_parțial și Ore_învățate (aleator)
+
+Arborele 2
+Subset de date: rândurile 2, 3, 4, 5, 8, 9
+Subset de features la fiecare nod: Cursuri_participate și Ore_învățate
+
+Arborele 3
+Subset de date: rândurile 1, 3, 4, 6, 7, 8, 10
+Subset de features: Nota_parțial și Cursuri_participate
+
+ Pasul 2: Construirea arborilor
+Fiecare arbore se construiește ca un arbore de decizie dar:
+La fiecare nod se caută cea mai bună împărțire, doar din subsetul de features ales.
+
+Exemplu simplificat pentru Arborele 1:
+Nod rădăcină: Nota_parțial <= 5.5 → similar cu arborele prezentat anterior
+Noduri intermediare folosesc doar Ore_învățate pentru decizie.
+
+ Pasul 3: Predicția pentru un elev necunoscut
+Să spunem că avem un elev:
+
+Ore_învățate	Cursuri_participate	Nota_parțial
+8		7			6.0
+
+Predicția fiecărui arbore:
+
+Arbore	Predicție
+1	Promovează
+2	Promovează
+3	Promovează
+
+Vot majoritar: Promovează → decizia finală: Promovează
+
+ Avantaje vizibile
+Dacă un arbore greșește din cauza unei alegeri proaste de subset de date sau de trasaturi alese, ceilalți arbori pot corecta prin vot.
+Rezultatul final este mai robust decât dacă aveam un singur arbore.
+
+Algo Random Forest invata sa clasifice pe baza unor exemple de antrenare.
+Se dau datele de intrare dar si clasificarea pt aceste date (pica/promoveaza).
+Este o invatare SUPERVIZATA. La fel ca si la KNN.
+
+Analogie:
+Vrem să decidem dacă un elev va promova examenul de admitere la o anumita facultate. Întrebam 1 profesor (arbore simplu). Răspunsul poate fi părtinitor.
+Dar dacă întrebam 10 de profesori (random forest), care l-au avut elev la alte materii (echivalent: set diferit de caracteristici ale elevului -abilitati- si set diferit de date de antrenare -alte note la fiecare materie, etc. și majoritatea spun "Da", avem o decizie mult mai de încredere!
+
+Alta analogie:
+100 de oameni se uită la aceeași poză și decid mai bine, prin vot majoritar dacă este pisică sau câine.
+
+
+Implementare in Java:
+ Se poate folosi biblioteca Weka ce are algoritmi de invatare automata (Machine Learning), inclusiv KNN si Random Forest.
+
+RETELE NEURONALE
+Evolutie:
+Retelele neuronale incep din anii 1940, cu primul model de neuron artificial:
+modelul McCulloch-Pitts.
+Astazi sunt aplicatii in toate domeniile ale RN.
+In primul rand in clasificari. 
+Ex: 
+-diagnoza unei boli pe baza simptomelor
+-recunoasterea tintelor in domeniul militar
+-recunosterea de persoane 
+-diagnoza de produse bune/defecte
+-motorul de cautare de la Google foloseste o RN pentru procesarea 
+limbajului natural
+-AlphaGo foloseste RN pt a calcula urmatoarea mutare
+-DeepBlue programul ce a invins campionul mondial la sah, foloseste RN
+-recunoasterea numerelor la masini
+etc.
+
+Istoric
+ In 1943 : primul model de neuron artificial , modelul McCulloch-Pitts.
+O aproximare a neuronului biologic. 
+Neuron biologic : are mai multe intrari (dendrite), are un axon si influxul nervos 
+este condus prin axon catre dendritele neuronilor cu care are legatura, daca DEPASESTE un 
+anumit prag.
+Neuronul McCulloch-Pitts  este un dispozitiv cu prag ce are mai multe intrari (N intrari).
+Le notam: x1,x2,...
+Fiecare intrare are asociata o pondere (tarie a conexiunii - dupa modelul biologic): un numar real 
+pozitiv sau negativ.
+In creierul uman: avem conexiuni excitatoare (corespund ponderilor pozitive) si conexiuni
+inhibitoare (corespund ponderilor negative).
+Ponderile le notam: w1,w2,... (w - weight eng.)
+Nueuronul McCulloch Pitts (MP) are o singura iesire y, care se calculeaza astfel:
+Efectul cumulat al intrarilor: activare neuron
+Activare neuron= Suma ponderata a intrarilor
+a=x1*w1+x2*w2+....+xN*wN
+(este produsul SCALAR intre vectorul x si vectorul w)
+Daca a>=0 atunci y=1
+Daca a<0 atunci y=0
+Observatie: unii autori înțeleg prin ACTIVARE, ieșirea neuronului !
+Neuron MP: este un dispozitiv cu prag (aici pragul este 0), ce are functia de transfer treapta unitate.
+
+Implementare hard: amplific. operational + rezistente
+
+Simulam soft un Neuron MP cu 2 intrari:
+Implementare procedural (nu cu obiecte)
+import java.util.Scanner;
+
+public class Main {
+
+	public static void main(String[] args) {
+		double x1,x2;
+		double w1,w2;
+		Scanner sc=new Scanner(System.in);
+		System.out.print("x1=");
+		x1=sc.nextDouble();
+		System.out.print("x2=");
+		x2=sc.nextDouble();
+		System.out.print("w1=");
+		w1=sc.nextDouble();
+		System.out.print("w2=");
+		w2=sc.nextDouble();
+		double a=x1*w1+x2*w2;
+		int y;
+		if(a>=0)y=1;
+		else y=0;
+		System.out.println("y="+y);
+		
+	}
+
+}
+
+In general, putem folosi POO (obiecte) pentru a simula retelele neuronale.
+De exemplu, sa scriem o clasa prin care modelam un neuron McCulloch-Pitts cu 2 intrari:
+
+public class Neuron {
+	private double x1;
+	private double x2;
+	private double w1;
+	private double w2;
+	public Neuron(double x1, double x2, double w1, double w2) {
+		this.x1 = x1;
+		this.x2 = x2;
+		this.w1 = w1;
+		this.w2 = w2;
+	}
+	public double getX1() {
+		return x1;
+	}
+	public void setX1(double x1) {
+		this.x1 = x1;
+	}
+	public double getX2() {
+		return x2;
+	}
+	public void setX2(double x2) {
+		this.x2 = x2;
+	}
+	public double getW1() {
+		return w1;
+	}
+	public void setW1(double w1) {
+		this.w1 = w1;
+	}
+	public double getW2() {
+		return w2;
+	}
+	public void setW2(double w2) {
+		this.w2 = w2;
+	}
+	public double activare() {
+		return x1*w1+x2*w2;
+	}
+	public int iesire() {
+		double a=activare();
+		if(a>=0)return 1;
+		else return 0;
+	}
+}
+
+
+import java.util.Scanner;
+
+public class Main {
+
+	public static void main(String[] args) {
+		double x1,x2;
+		double w1,w2;
+		Scanner sc=new Scanner(System.in);
+		System.out.print("x1=");
+		x1=sc.nextDouble();
+		System.out.print("x2=");
+		x2=sc.nextDouble();
+		System.out.print("w1=");
+		w1=sc.nextDouble();
+		System.out.print("w2=");
+		w2=sc.nextDouble();
+		Neuron n=new Neuron(x1,x2,w1,w2);
+		int y=n.iesire();
+		System.out.println("y="+y);
+	}
+
+}
+Mai departe in acest curs pt a ne concentra pe algoritmi, 
+vom folosi varianta procedurala.
+Simulam un neuron MP cu N intrari.
+import java.util.Scanner;
+
+public class Main {
+
+	public static void main(String[] args) {
+		int N;
+		Scanner sc=new Scanner(System.in);
+		System.out.print("N=");N=sc.nextInt();
+		double x[]=new double[N];
+		double w[]=new double[N];
+		//Citim cele N intrari si ponderi:
+		
+		for(int i=0;i<N;i++) {
+			System.out.print("x=");
+			x[i]=sc.nextDouble();
+			System.out.print("w=");
+			w[i]=sc.nextDouble();
+		}
+		
+		double a=activare(x,w);
+		double y;
+		if(a>=0)y=1;
+		else y=0;
+		System.out.println("y="+y);
+	}
+	static double activare(double x[], double w[]) {
+		double ps=0;//produs scalar
+		for(int i=0;i<x.length;i++)
+			ps=ps+x[i]*w[i];
+		return ps;
+	}
+}
+
